@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1424">
+<title>Plataforma de Treinamentos Incerti · Delumo + Incerti Automotivos</title>
+<meta name="description" content="Proposta Delumo para a Incerti Automotivos: plataforma de treinamentos com teoria, prática imersiva e certificação, migração da LECTOR, gamificação e tutor com IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Proposta Delumo × Incerti Automotivos
+   Seções alternam Noite (ink) e Dia (paper). Azul da Incerti como cor de destaque,
+   Plus Jakarta Sans nos títulos e Inter no texto. */
+:root{
+  --ink:#0A1424; --ink-2:#111D31; --ink-3:#16243B; --ink-line:#24344F; --ink-strong:#4C6082;
+  --paper:#F4F6FA; --branco:#FFFFFF; --paper-line:#DDE3EC; --paper-strong:#97A3B6;
+  --azul:#62A2FF; --azul-2:#4A90F5; --azul-dia:#174580;
+  --muted-n:#AAB7CB; --muted-d:#4E5A6C;
+  --display:'Plus Jakarta Sans','Inter',ui-sans-serif,system-ui,sans-serif;
+  --body:'Inter',ui-sans-serif,system-ui,'Segoe UI',Arial,sans-serif;
+  --wrap:1120px;
+  --gutter:clamp(20px,5vw,56px);
+  --r-lg:14px; --r-md:10px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 17px/1.6 var(--body);background:var(--ink);color:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.dia :focus-visible{outline-color:var(--azul-dia)}
+
+/* Temas */
+.noite{background:var(--ink);color:#fff;--brand:var(--azul);--muted:var(--muted-n);--line:var(--ink-line);--raised:var(--ink-2);--strong:var(--ink-strong);--text:#fff;--tint:rgba(98,162,255,.12)}
+.dia{background:var(--paper);color:var(--ink);--brand:var(--azul-dia);--muted:var(--muted-d);--line:var(--paper-line);--raised:var(--branco);--strong:var(--paper-strong);--text:var(--ink);--tint:rgba(23,69,128,.09);color-scheme:light}
+
+/* Margens laterais: o conteúdo nunca encosta na borda */
+.wrap{max-width:calc(var(--wrap) + 2 * var(--gutter));padding-inline:var(--gutter);margin-inline:auto}
+.sec{padding:clamp(64px,9vw,104px) 0}
+
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--azul);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,20,36,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--ink-line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.top .logo img{width:124px;height:auto}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.top nav a{font:600 15px/1 var(--body);text-decoration:none;color:#fff;padding:12px;border-radius:999px}
+.top nav a:hover{color:var(--azul)}
+.btn-print{font:600 15px/1 var(--body);background:transparent;color:#fff;border:1.5px solid var(--ink-strong);border-radius:999px;padding:11px 16px;cursor:pointer;min-height:44px;margin-left:6px}
+.btn-print:hover{border-color:var(--azul);color:var(--azul)}
+@media (max-width:760px){.top nav a{display:none}}
+
+/* Rótulo com traço */
+.kicker{display:flex;align-items:center;gap:12px;font:700 13px/16px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor;flex:none}
+
+/* Tipografia */
+h1{font:800 clamp(40px,6.2vw,72px)/1 var(--display);letter-spacing:-.035em;text-wrap:balance;max-width:16ch}
+h2{font:700 clamp(32px,4.4vw,46px)/1.08 var(--display);letter-spacing:-.025em;text-wrap:balance;margin-top:18px;max-width:22ch}
+h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
+.g{display:block;color:var(--brand)}
+.lead{font:400 clamp(18px,1.6vw,20px)/1.55 var(--body);color:var(--muted);max-width:60ch;margin-top:20px;text-wrap:pretty}
+.sub{color:var(--muted);max-width:62ch;margin-top:8px}
+.note{font:500 15px/1.5 var(--body);color:var(--muted);margin-top:20px;max-width:66ch}
+
+/* Botões */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;cursor:pointer;border:1.5px solid transparent;text-align:center}
+.btn-primary{background:var(--azul);color:var(--ink)}
+.btn-primary:hover{background:var(--azul-2)}
+.btn-ghost{border-color:var(--strong);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+/* Abertura */
+.hero{padding:clamp(64px,10vw,112px) 0 clamp(56px,8vw,88px);border-bottom:1px solid var(--ink-line);background:radial-gradient(900px 420px at 85% 0%,rgba(98,162,255,.12),transparent 70%),var(--ink)}
+.hero h1{margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--ink-line)}
+.stats li{padding:22px 24px 0 0}
+.stats li + li{padding-left:24px;border-left:1px solid var(--ink-line)}
+.stats b{display:block;font:800 clamp(26px,3vw,34px)/1.05 var(--display);letter-spacing:-.02em;color:var(--azul)}
+.stats span{display:block;font:500 15px/1.4 var(--body);color:var(--muted-n);margin-top:6px}
+@media (max-width:640px){.stats{grid-template-columns:minmax(0,1fr)}.stats li,.stats li + li{padding:18px 0;border-left:0;border-bottom:1px solid var(--ink-line)}}
+
+/* Cartões */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media (max-width:900px){.grid-3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px}
+.card h3{font-size:20px}
+.card p{color:var(--muted);margin-top:8px;font-size:16px;line-height:1.5}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--brand);margin-bottom:18px}
+.ico svg{width:22px;height:22px}
+.panel{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px)}
+
+/* Blocos internos */
+.block{margin-top:clamp(56px,7vw,80px)}
+.block-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+
+.list-check li{position:relative;padding-left:30px;margin-top:12px;color:var(--text)}
+.list-check li:first-child{margin-top:0}
+.list-check li::before{content:"";position:absolute;left:2px;top:8px;width:14px;height:8px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
+.list-check.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px}
+.list-check.cols li{margin-top:0}
+@media (max-width:760px){.list-check.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* Sanfona dos módulos */
+.btn-toggle{font:600 15px/1 var(--body);background:transparent;color:var(--text);border:1.5px solid var(--strong);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px}
+.btn-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.acc{margin-top:28px;display:grid;gap:10px}
+.acc details{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-md);transition:border-color .2s ease}
+.acc details[open]{border-color:var(--strong)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 28px;align-items:center;gap:14px;padding:18px 20px;min-height:64px;border-radius:var(--r-md)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:hover .t{color:var(--brand)}
+.acc .n{font:800 15px/1 var(--display);color:var(--brand);font-variant-numeric:tabular-nums}
+.acc .t{font:700 18px/1.3 var(--display);letter-spacing:-.01em;transition:color .2s ease}
+.acc .pm{position:relative;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--strong)}
+.acc .pm::before,.acc .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;background:var(--brand);border-radius:2px;transition:transform .2s ease}
+.acc .pm::after{transform:rotate(90deg)}
+.acc details[open] .pm::after{transform:rotate(0)}
+.acc .in{padding:0 20px 22px 74px}
+.acc .in li{position:relative;padding-left:18px;margin-top:8px;font:400 16px/1.5 var(--body);color:var(--muted)}
+.acc .in li:first-child{margin-top:0}
+.acc .in li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+@media (max-width:560px){.acc summary{grid-template-columns:30px minmax(0,1fr) 28px;gap:10px;padding:16px}.acc .in{padding:0 16px 20px 56px}.acc .t{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.acc .pm::before,.acc .pm::after,.acc details,.acc .t{transition:none}}
+
+/* Chips de formato */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font:600 15px/1 var(--body);padding:12px 16px;border-radius:999px;border:1.5px solid var(--strong);color:var(--text)}
+
+/* Níveis */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media (max-width:760px){.levels{grid-template-columns:minmax(0,1fr)}}
+.level{border:1.5px solid var(--line);border-radius:var(--r-md);padding:22px;background:var(--raised);display:flex;flex-direction:column;gap:10px}
+.level.on{border-color:var(--brand)}
+.level small{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.level strong{font:700 19px/1.25 var(--display)}
+.level em{margin-top:auto;align-self:flex-start;font:600 13px/1 var(--body);font-style:normal;color:var(--muted);padding:7px 10px;border-radius:999px;border:1px solid var(--line)}
+.level.on em{color:var(--ink);background:var(--brand);border-color:var(--brand)}
+
+/* Tabela */
+.tbl-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--raised)}
+.tbl{width:100%;border-collapse:collapse;font:400 16px/1.45 var(--body);min-width:460px}
+.tbl th,.tbl td{padding:15px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{font:700 12.5px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tbl th:last-child,.tbl td:last-child{text-align:right}
+.tbl td.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.tbl tfoot td{border-bottom:0;font-weight:700;color:var(--brand)}
+
+/* Investimento */
+.invest{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,4vw,48px);margin-top:44px;align-items:start}
+@media (max-width:900px){.invest{grid-template-columns:minmax(0,1fr)}}
+.total{background:var(--ink-3);border:1px solid var(--ink-line);border-top:3px solid var(--azul);border-radius:var(--r-lg);padding:30px;position:sticky;top:96px}
+.total small{display:block;font:700 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--azul)}
+.total .val{display:block;font:800 clamp(30px,3.1vw,40px)/1 var(--display);letter-spacing:-.03em;margin-top:14px;white-space:nowrap}
+.total p{color:var(--muted-n);font-size:15.5px;margin-top:12px}
+.total ol{margin-top:20px;display:grid;gap:10px}
+.total li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ink-line);padding-top:10px;font:500 15px/1.4 var(--body);color:#D5DDEA}
+.total li b{color:#fff;white-space:nowrap}
+.total .btn{margin-top:22px;width:100%}
+.total .btn + .btn{margin-top:10px}
+@media (max-width:900px){.total{position:static}}
+
+/* Rodapé */
+.foot{padding:64px 0 40px;border-top:1px solid var(--ink-line)}
+.foot .wrap{display:grid;gap:28px}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.foot-top img{width:140px}
+.contacts{display:flex;flex-wrap:wrap;gap:10px 24px;font:500 15px/1.4 var(--body);color:var(--muted-n)}
+.contacts a{text-decoration:none;color:#fff}
+.contacts a:hover{color:var(--azul)}
+.legal{font:400 13px/1.6 var(--body);color:var(--muted-n);border-top:1px solid var(--ink-line);padding-top:22px}
+
+/* Impressão */
+@media print{
+  @page{margin:14mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;color:#111;font-size:11pt}
+  .top,.skip,.btn,.btn-print,.btn-toggle{display:none!important}
+  .noite,.dia,.hero{background:#fff!important;color:#111!important;--brand:#174580;--muted:#3F4A5A;--line:#DDE3EC;--raised:#fff;--strong:#97A3B6;--text:#111;--tint:rgba(23,69,128,.09)}
+  .sec,.hero{padding:24px 0}
+  .stats b{color:#174580}.stats span{color:#3F4A5A}.stats,.stats li,.stats li + li{border-color:#DDE3EC}
+  .total{position:static;background:#fff;color:#111;border:1px solid #DDE3EC;border-top:3px solid #174580}
+  .total small{color:#174580}.total p,.total li{color:#3F4A5A}.total li b{color:#111}.total li{border-color:#DDE3EC}
+  .acc details,.card,.panel,.level{break-inside:avoid}
+  .acc .pm{display:none}
+  h2,h3{break-after:avoid}
+  .contacts,.contacts a,.legal{color:#111}
+}
+
+/* Fórmula: teoria + prática + certificação */
+.formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:14px;margin-top:40px}
+.formula .op{align-self:center;font:800 30px/1 var(--display);color:var(--brand)}
+.formula .card.res{grid-column:1/-1;display:flex;align-items:center;gap:18px;border-color:var(--brand);background:var(--tint)}
+.formula .card.res .ico{margin:0;flex:none}
+.formula .card.res h3{font-size:22px}
+.formula .card.res p{margin-top:4px}
+@media (max-width:900px){.formula{grid-template-columns:minmax(0,1fr)}.formula .op{justify-self:center;font-size:24px}}
+
+/* Passos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:passo}
+.steps li{counter-increment:passo;border:1.5px solid var(--line);border-radius:var(--r-md);padding:20px;background:var(--raised)}
+.steps li::before{content:counter(passo,decimal-leading-zero);display:block;font:800 15px/1 var(--display);color:var(--brand);margin-bottom:12px}
+.steps strong{display:block;font:700 18px/1.25 var(--display)}
+.steps p{color:var(--muted);font-size:15.5px;line-height:1.5;margin-top:8px}
+.steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1000px){.steps,.steps.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps,.steps.five{grid-template-columns:minmax(0,1fr)}}
+
+/* Imagens */
+.shot{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--raised)}
+.shot img{width:100%;height:auto}
+.shot figcaption{padding:14px 18px;font:500 15px/1.5 var(--body);color:var(--muted)}
+.shot figcaption strong{color:var(--text)}
+.sim{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.6fr);gap:16px;margin-top:28px;align-items:stretch}
+.sim .tall{position:relative;min-height:240px}
+.sim .tall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}.sim .tall{display:none}}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+@media (max-width:900px){.shots{grid-template-columns:minmax(0,1fr)}}
+
+/* Dois painéis */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.two .panel h3{margin-bottom:20px}
+.tag{display:inline-block;font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+
+/* Brutus */
+.mascot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center}
+.mascot figure{margin:0;display:grid;place-items:center;position:relative}
+.mascot figure::before{content:"";position:absolute;inset:8% 6%;border-radius:50%;background:radial-gradient(circle,rgba(98,162,255,.28),transparent 68%)}
+.mascot img{position:relative;width:min(100%,380px);height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+@media (max-width:900px){.mascot{grid-template-columns:minmax(0,1fr)}.mascot figure{order:-1}.mascot img{width:min(62%,260px)}}
+
+/* Destaque da Delumo */
+.highlight{margin-top:40px;border:1.5px solid var(--brand);border-left-width:6px;border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);background:var(--tint)}
+.highlight p{font:500 clamp(18px,1.7vw,21px)/1.55 var(--body);color:var(--text);max-width:70ch}
+.highlight p + p{margin-top:12px;font-size:17px;color:var(--muted)}
+.tbl.resp th:last-child,.tbl.resp td:last-child{text-align:left}
+.tbl.resp td:first-child{font-weight:600}
+
+/* Fluxo da infraestrutura */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+.flow span{font:600 15px/1.2 var(--body);padding:12px 16px;border-radius:var(--r-md);border:1.5px solid var(--strong);background:var(--raised)}
+.flow span.on{border-color:var(--brand);color:var(--brand);background:var(--tint)}
+.flow i{font-style:normal;color:var(--brand);font-weight:800}
+.desc{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+@media (max-width:640px){
+  .tbl.resp,.tbl.plain,.tbl.price{min-width:0}
+  .tbl.resp th,.tbl.resp td{padding:12px}
+  .tbl.price thead{display:none}
+  .tbl.price tr{display:block;border-bottom:1px solid var(--line)}
+  .tbl.price tr:last-child{border-bottom:0}
+  .tbl.price td{display:block;border:0;text-align:left!important;padding:16px 18px 0}
+  .tbl.price td.n{padding:10px 18px 16px;font-size:19px;color:var(--brand)}
+}
+
+@media print{
+  .formula .card.res,.highlight,.flow span.on{background:#fff!important}
+  .steps li,.shot,.two .panel,.highlight,.formula{break-inside:avoid}
+  .mascot img{filter:none;width:220px}
+  .mascot figure::before{display:none}
+  .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sim{grid-template-columns:minmax(0,1fr)}.sim .tall{display:none}
+  .kicker,h2,.block-head{break-after:avoid}
+  .keep{break-inside:avoid}
+  .foot{padding:20px 0 0}.foot .wrap{gap:14px}.legal{padding-top:12px}
+  .sec{break-before:auto}
+  #plataforma,#gamificacao,#delumo,#migracao,#seguranca,#investimento{break-before:page}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#proposta">Pular para a proposta</a>
+
+<header class="top noite">
+  <div class="wrap">
+    <a class="logo" href="https://www.delumo.com.br" aria-label="Delumo, página inicial"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM0IC03MjAgMzg1NS4xIDc1OC4xIiB3aWR0aD0iMzg1LjUiIGhlaWdodD0iNzUuOCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEZWx1bW8iPjx0aXRsZT5EZWx1bW88L3RpdGxlPjxwYXRoIGZpbGw9IiNBOEZGMEEiIGQ9Ik0yNTUgMTRRMTg5IDE0IDEzOS41IC0xOS41UTkwIC01MyA2MiAtMTE1LjVRMzQgLTE3OCAzNCAtMjY1UTM0IC0zNDUgNTggLTQwN1E4MiAtNDY5IDEyOS41IC01MDQuNVExNzcgLTU0MCAyNDcgLTU0MFEyOTcgLTU0MCAzMzEuNSAtNTIyUTM2NiAtNTA0IDM4OSAtNDY4UTQxMiAtNDMyIDQyNiAtMzc3SDQ1MVE0NDQgLTQxMSA0MzggLTQ0MS41UTQzMiAtNDcyIDQyOC41IC00OTguNVE0MjUgLTUyNSA0MjUgLTU0NVYtNzIwSDU4N1YwSDQ1NUw0NTMgLTE1Nkg0MzFRNDIwIC05NiAzOTYuNSAtNTguNVEzNzMgLTIxIDMzNy41IC0zLjVRMzAyIDE0IDI1NSAxNFpNMzEzIC0xMTZRMzQ0IC0xMTYgMzY1LjUgLTEyOS41UTM4NyAtMTQzIDQwMCAtMTY0UTQxMyAtMTg1IDQxOSAtMjA5UTQyNSAtMjMzIDQyNSAtMjU0Vi0yNzVRNDI1IC0yOTQgNDIwIC0zMTNRNDE1IC0zMzIgNDA1LjUgLTM1MFEzOTYgLTM2OCAzODIgLTM4MlEzNjggLTM5NiAzNDkuNSAtNDA0UTMzMSAtNDEyIDMwOSAtNDEyUTI3NiAtNDEyIDI1Mi41IC0zOTRRMjI5IC0zNzYgMjE2LjUgLTM0M1EyMDQgLTMxMCAyMDQgLTI2NVEyMDQgLTIyMCAyMTcgLTE4Ni41UTIzMCAtMTUzIDI1NSAtMTM0LjVRMjgwIC0xMTYgMzEzIC0xMTZaIE05NjIgMTRRODk2IDE0IDg0NCAtMy41UTc5MiAtMjEgNzU1LjUgLTU1UTcxOSAtODkgNzAwIC0xMzlRNjgxIC0xODkgNjgxIC0yNTRRNjgxIC0zMTcgNjk5LjUgLTM3MFE3MTggLTQyMyA3NTIuNSAtNDYxLjVRNzg3IC01MDAgODM3LjUgLTUyMVE4ODggLTU0MiA5NTEgLTU0MlExMDE1IC01NDIgMTA2My41IC01MjEuNVExMTEyIC01MDEgMTE0My41IC00NjFRMTE3NSAtNDIxIDExOTAgLTM2My41UTEyMDUgLTMwNiAxMjAwIC0yMzJMODM2IC0yMjlRODQxIC0xNjggODcxIC0xMzhROTA2IC0xMDEgOTYxIC0xMDFROTg4IC0xMDEgMTAwNiAtMTA4LjVRMTAyNCAtMTE2IDEwMzUuNSAtMTI3LjVRMTA0NyAtMTM5IDEwNTMuNSAtMTUzUTEwNjAgLTE2NyAxMDY0IC0xODBMMTIwNCAtMTUwUTExOTYgLTExMyAxMTc4LjUgLTgzUTExNjEgLTUzIDExMzEuNSAtMzFRMTEwMiAtOSAxMDYwLjUgMi41UTEwMTkgMTQgOTYyIDE0Wk04NDAgLTMxMyAxMDUzIC0zMTVRMTA1MyAtMzQwIDEwNDUgLTM1OVExMDMyIC0zOTAgMTAwNyAtNDA0LjVROTgyIC00MTkgOTUzIC00MTlROTE4IC00MTkgODkxLjUgLTQwMFE4NjUgLTM4MSA4NTAgLTM0NVE4NDQgLTMzMSA4NDAgLTMxM1ogTTEyOTggMFYtNzIwSDE0NTZWMFogTTE3NjIgMTRRMTY2OCAxNCAxNjIwLjUgLTQ5LjVRMTU3MyAtMTEzIDE1NzMgLTI0M1YtNTI4SDE3MzVWLTI2NFExNzM1IC0xOTAgMTc1NyAtMTUzLjVRMTc3OSAtMTE3IDE4MjQgLTExN1ExODUxIC0xMTcgMTg3MC41IC0xMzAuNVExODkwIC0xNDQgMTkwMy41IC0xNjguNVExOTE3IC0xOTMgMTkyMy41IC0yMjVRMTkzMCAtMjU3IDE5MzAgLTI5NVYtNTI4SDIwOTFWMEgxOTYzTDE5NjAgLTE2M0gxOTQwUTE5MjUgLTEwMSAxOTAyLjUgLTYxLjVRMTg4MCAtMjIgMTg0NiAtNFExODEyIDE0IDE3NjIgMTRaIE0yMjE1IDBWLTUyOEgyMzQyTDIzNDQgLTM3M0gyMzY0UTIzNzggLTQzMCAyNDAxIC00NjcuNVEyNDI0IC01MDUgMjQ1NyAtNTIzLjVRMjQ5MCAtNTQyIDI1MzQgLTU0MlEyNTgwIC01NDIgMjYxMC41IC01MjIuNVEyNjQxIC01MDMgMjY1OSAtNDY1LjVRMjY3NyAtNDI4IDI2ODMgLTM3M0gyNzAwUTI3MTYgLTQzMiAyNzQyIC00NjkuNVEyNzY4IC01MDcgMjgwNCAtNTI0LjVRMjg0MCAtNTQyIDI4ODIgLTU0MlEyOTI3IC01NDIgMjk2MC41IC01MjQuNVEyOTk0IC01MDcgMzAxNi41IC00NzIuNVEzMDM5IC00MzggMzA1MCAtMzg2LjVRMzA2MSAtMzM1IDMwNjEgLTI2N1YwSDI4OTlWLTI0N1EyODk5IC0zMDAgMjg5MC41IC0zMzVRMjg4MiAtMzcwIDI4NjQgLTM4Ny41UTI4NDYgLTQwNSAyODE4IC00MDVRMjc4NiAtNDA1IDI3NjMuNSAtMzg0UTI3NDEgLTM2MyAyNzI5IC0zMjUuNVEyNzE3IC0yODggMjcxNyAtMjQxVjBIMjU1OVYtMjQ0UTI1NTkgLTI5OSAyNTQ5LjUgLTMzNFEyNTQwIC0zNjkgMjUyMS41IC0zODdRMjUwMyAtNDA1IDI0NzUgLTQwNVEyNDQzIC00MDUgMjQyMSAtMzg0UTIzOTkgLTM2MyAyMzg3LjUgLTMyNS41UTIzNzYgLTI4OCAyMzc2IC0yNDFWMFoiPjwvcGF0aD48cGF0aCBmaWxsPSIjQThGRjBBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0zODIyLjYgLTExOC45QTM2OC4xIDM2OC4xIDAgMCAxIDMxODYuNyAtNDg0LjJBNDcuNSA0Ny41IDAgMCAxIDMyNzMgLTQ0NC40QTI3My4xIDI3My4xIDAgMCAwIDM3NDQuNyAtMTczLjNBNDcuNSA0Ny41IDAgMCAxIDM4MjIuNiAtMTE4LjlaTTMzMDcuMSAtNjI5LjZBMzY4LjEgMzY4LjEgMCAwIDEgMzg4OC45IC0zMTguNEE0Ny41IDQ3LjUgMCAwIDEgMzc5NCAtMzIxLjRBMjczLjEgMjczLjEgMCAwIDAgMzM2Mi4zIC01NTIuM0E0Ny41IDQ3LjUgMCAwIDEgMzMwNy4xIC02MjkuNlpNMzI5OC44IC0zNjkuMkEyMjUuNiAyMjUuNiAwIDAgMSAzNzQ2LjIgLTM0NC40QTQxLjYgNDEuNiAwIDAgMSAzNjYzLjIgLTMzOS4xQTE0Mi41IDE0Mi41IDAgMCAwIDMzODAuNyAtMzU0LjdBNDEuNiA0MS42IDAgMCAxIDMyOTguOCAtMzY5LjJaTTM2OTIuMSAtMTgyLjlBMjI1LjYgMjI1LjYgMCAwIDEgMzMzOCAtMTk4QTQxLjYgNDEuNiAwIDAgMSAzNDA1LjQgLTI0Ni42QTE0Mi41IDE0Mi41IDAgMCAwIDM2MjkgLTIzNy4xQTQxLjYgNDEuNiAwIDAgMSAzNjkyLjEgLTE4Mi45Wk0zNTM3LjUgLTIzNi40QTk1IDk1IDAgMSAxIDM2MDUgLTM3NC41QTM1LjYgMzUuNiAwIDAgMSAzNTQyIC0zNDEuMUEyMy44IDIzLjggMCAxIDAgMzUyNS4xIC0zMDYuNkEzNS42IDM1LjYgMCAwIDEgMzUzNy41IC0yMzYuNFoiPjwvcGF0aD48L3N2Zz4=" alt="Delumo" width="124" height="24"></a>
+    <nav aria-label="Seções da proposta">
+      <a href="#solucao">Solução</a>
+      <a href="#plataforma">Plataforma</a>
+      <a href="#migracao">Migração</a>
+      <a href="#investimento">Investimento</a>
+      <button class="btn-print" type="button" data-print>Imprimir</button>
+    </nav>
+  </div>
+</header>
+
+<main id="proposta">
+
+<!-- Abertura -->
+<section class="hero noite" aria-labelledby="titulo">
+  <div class="wrap">
+    <p class="kicker">Delumo + Incerti Automotivos</p>
+    <h1 id="titulo">Plataforma de Treinamentos Incerti</h1>
+    <p class="lead">Teoria, prática imersiva e certificação na mesma plataforma, com a marca da Incerti. A Delumo migra todo o histórico da LECTOR e cuida da plataforma no dia a dia.</p>
+    <ul class="stats">
+      <li><b>Teoria + prática</b><span>Com certificado no fim da trilha</span></li>
+      <li><b>60 dias</b><span>Sem mensalidade na implantação</span></li>
+      <li><b>R$ 5 mil</b><span>Implantação e migração da LECTOR</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 01 · Solução -->
+<section class="sec dia" id="solucao" aria-labelledby="t-solucao">
+  <div class="wrap">
+    <p class="kicker">01 / A solução</p>
+    <h2 id="t-solucao">Teoria, prática e certificação<span class="g">na mesma trilha.</span></h2>
+    <p class="lead">O colaborador estuda, pratica no simulador e só recebe o certificado quando conclui tudo. Profissionais prontos em menos tempo, com o conhecimento comprovado.</p>
+    <div class="formula">
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M10 8.5l5 2.5-5 2.5z"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Teoria interativa</h3>
+        <p>Videoaulas curtas, materiais de apoio e trilhas por função, setor ou unidade.</p>
+      </article>
+      <span class="op" aria-hidden="true">+</span>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4l-2-3h-2l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="11.5" r="1.5"/><circle cx="16" cy="11.5" r="1.5"/></svg></div>
+        <h3>Prática imersiva</h3>
+        <p>O procedimento repetido no simulador, em um ambiente fiel ao da loja e da oficina, sem risco.</p>
+      </article>
+      <span class="op" aria-hidden="true">+</span>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5L7.5 22 12 19.5 16.5 22 15 14.5"/><path d="M9.5 9l2 2 3-3.5"/></svg></div>
+        <h3>Certificação</h3>
+        <p>Provas interativas e certificado com validação online, emitido só com tudo concluído.</p>
+      </article>
+      <article class="card res">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+        <div><h3>= Profissional pronto</h3><p>Conhecimento comprovado na prova e na prática, registrado no histórico de cada colaborador.</p></div>
+      </article>
+    </div>
+
+    <div class="block">
+      <h3>A jornada do colaborador</h3>
+      <ol class="steps">
+        <li><strong>Faz o curso teórico</strong><p>Videoaulas, materiais de apoio e o Brutus para tirar dúvidas na hora.</p></li>
+        <li><strong>Responde às provas</strong><p>Quiz de fixação e prova final com nota mínima; se não alcança, revisa as aulas.</p></li>
+        <li><strong>Pratica no simulador</strong><p>Executa o procedimento passo a passo, com pontuação e retorno a cada etapa.</p></li>
+        <li><strong>Recebe o certificado</strong><p>Com carga horária, aproveitamento e código de verificação.</p></li>
+      </ol>
+    </div>
+
+    <div class="block keep">
+      <h3>A prática acontece no simulador</h3>
+      <p class="sub">“Erra no virtual para acertar no real.” O simulador imersivo entra na trilha como uma etapa: a pontuação da prática vai para o histórico do colaborador e conta para o certificado.</p>
+      <div class="sim">
+        <figure class="shot"><img src="/apresentacao/atacadao-oficina.jpg" alt="Simulador do Atacadão das Baterias: mão virtual diante de um carro na oficina, com a ação Abrir capô e o placar de estações" width="1600" height="746" loading="lazy"><figcaption><strong>Simulador de Segurança na Oficina</strong> · Atacadão das Baterias: EPI, extintores, incêndio, produtos químicos, troca de óleo, garantia e troca de bateria. O certificado só sai com todas as estações completas.</figcaption></figure>
+        <figure class="shot tall"><img src="/apresentacao/atacadao-vr-foto.jpg" alt="Colaborador usa o simulador com óculos de realidade virtual e controles" width="900" height="1600" loading="lazy"></figure>
+      </div>
+      <ul class="chips">
+        <li class="chip">Óculos VR (Meta Quest)</li>
+        <li class="chip">Webcam, sentado ou de pé</li>
+        <li class="chip">Computador, mouse e teclado</li>
+        <li class="chip">Compatível com SCORM 1.2 e 2004</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · Plataforma -->
+<section class="sec noite" id="plataforma" aria-labelledby="t-plataforma">
+  <div class="wrap">
+    <p class="kicker">02 / Plataforma</p>
+    <h2 id="t-plataforma">Tudo em um só lugar,<span class="g">com a marca da Incerti.</span></h2>
+    <p class="lead">A plataforma já está no ar com 26 cursos em Baterias, Garantia de Bateria, Lubrificantes, RH e Segurança do Trabalho, e a trilha O Especialista em Lubrificantes.</p>
+    <div class="shots">
+      <figure class="shot"><img src="/media/plataforma/home-catalogo.webp" alt="Página inicial da plataforma da Incerti com banners e cursos" width="1600" height="1000" loading="lazy"><figcaption>Página inicial com a identidade da Incerti</figcaption></figure>
+      <figure class="shot"><img src="/media/plataforma/trilha.webp" alt="Mapa da trilha com etapas, medalha e missões" width="1600" height="1000" loading="lazy"><figcaption>Trilha em mapa, com medalha e missões</figcaption></figure>
+      <figure class="shot"><img src="/media/plataforma/admin-certificado.webp" alt="Modelo do certificado de conclusão" width="1600" height="1000" loading="lazy"><figcaption>Certificado com validação online</figcaption></figure>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <div>
+          <h3>Funcionalidades</h3>
+          <p class="sub">Clique em uma área para ver o que ela entrega.</p>
+        </div>
+        <button class="btn-toggle" type="button" data-toggle-all aria-controls="modulos">Abrir todos</button>
+      </div>
+      <div class="acc" id="modulos">
+        <details>
+          <summary><span class="n">01</span><span class="t">Catálogo no estilo streaming</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Cursos por categoria, capas, destaques e “continuar assistindo”</li>
+            <li>Minha lista e busca em todo o conteúdo, inclusive nos materiais de apoio</li>
+            <li>Prévia “Em breve” para cursos em preparação</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">02</span><span class="t">Aulas e avaliações</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Vídeos do Google Drive, YouTube e Vimeo, conteúdos e pacotes SCORM 1.2 e 2004</li>
+            <li>Quiz de fixação e prova final com nota mínima e tentativas</li>
+            <li>Perguntas e alternativas embaralhadas; as aulas voltam para revisão quando a nota não alcança</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">03</span><span class="t">Trilhas gamificadas</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Mapa com etapas em sequência, missões que valem pontos e medalha no fim</li>
+            <li>Trilhas obrigatórias por setor, com prazo e lembretes</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">04</span><span class="t">Certificados</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Emitidos automaticamente ao concluir o curso ou a trilha</li>
+            <li>Marca da Incerti, carga horária, aproveitamento na avaliação final e conteúdo programático no verso</li>
+            <li>Código e endereço de verificação online</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">05</span><span class="t">Filiais, setores e pessoas</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Cursos liberados por unidade (Incerti Automotivos e Atacadão das Baterias) e por setor</li>
+            <li>Importação de até 3.000 pessoas por planilha, com conferência antes de gravar</li>
+            <li>Gestor de setor acompanha a própria equipe</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">06</span><span class="t">Conformidade com as NRs</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Matriz de treinamentos obrigatórios por cargo</li>
+            <li>Validade e reciclagem de certificados, com avisos de vencimento</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">07</span><span class="t">Relatórios</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Painel com gráficos por período, setor e curso</li>
+            <li>Relatórios montados com arrastar e soltar, exportados para o Excel</li>
+            <li>Registro de acessos e horas de estudo por pessoa</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">08</span><span class="t">Comunicação</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Comunicados, lembretes e informativos em destaque na página inicial</li>
+            <li>Agenda com calendário e biblioteca de manuais e materiais de apoio</li>
+            <li>Avisos na plataforma e por e-mail; WhatsApp opcional, com o aceite do colaborador</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">09</span><span class="t">Acesso</span><span class="pm" aria-hidden="true"></span></summary>
+          <ul class="in">
+            <li>Computador, tablet e celular, sem instalar aplicativo</li>
+            <li>Entrada com e-mail ou usuário pelo endereço da Incerti, com recuperação de senha</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · Gamificação -->
+<section class="sec dia" id="gamificacao" aria-labelledby="t-gami">
+  <div class="wrap">
+    <p class="kicker">03 / Gamificação</p>
+    <h2 id="t-gami">Do estudo ao balcão:<span class="g">pontos que viram resultado.</span></h2>
+    <p class="lead">O colaborador ganha pontos aprendendo e também nas campanhas de vendas, e as lojas competem entre si.</p>
+    <div class="two">
+      <article class="panel">
+        <span class="tag">Na plataforma</span>
+        <h3>Gamificação do aprendizado</h3>
+        <ul class="list-check">
+          <li>Pontos (XP) por aula, curso, avaliação e trilha concluídos</li>
+          <li>Níveis, conquistas e sequência de dias de estudo</li>
+          <li>Medalhas por trilha e ranking de pessoas e setores</li>
+          <li>Loja de recompensas: pontos viram moedas trocadas por prêmios da Incerti</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <span class="tag">Nas lojas</span>
+        <h3>Campanhas de vendas e ações entre lojas</h3>
+        <ul class="list-check">
+          <li>Campanhas com período, metas e regras de pontuação definidas com a Incerti</li>
+          <li>Pontos lançados a partir dos resultados de vendas de cada colaborador e loja</li>
+          <li>Ranking entre lojas e filiais da Incerti Automotivos e do Atacadão das Baterias</li>
+          <li>Premiação pela loja de recompensas, com aviso para toda a equipe</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">As regras das campanhas, a forma de envio dos resultados de vendas e os prêmios são definidos em conjunto com a Incerti na implantação.</p>
+  </div>
+</section>
+
+<!-- 04 · Tutor com IA -->
+<section class="sec noite" id="tutor" aria-labelledby="t-tutor">
+  <div class="wrap mascot">
+    <div>
+      <p class="kicker">04 / Tutor com IA</p>
+      <h2 id="t-tutor">Brutus, o tutor<span class="g">que nunca descarrega.</span></h2>
+      <p class="lead">O mascote da Incerti é um assistente com inteligência artificial em todas as telas. Tira dúvidas dos alunos e apoia o atendimento no balcão e na oficina, a qualquer hora.</p>
+      <ul class="list-check" style="margin-top:28px">
+        <li>Responde sobre baterias, lubrificantes, garantia, procedimentos e cursos</li>
+        <li>Usa só a base de conhecimento da Incerti: manuais, fichas técnicas e cursos</li>
+        <li>Cita o documento de origem, com o arquivo original para consulta</li>
+        <li>Base isolada: os dados da Incerti não são usados por nenhuma outra empresa</li>
+      </ul>
+    </div>
+    <figure><img src="brutus.webp" alt="Brutus, mascote da Incerti: robô com corpo de bateria acenando" width="534" height="720" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- 05 · A Delumo cuida -->
+<section class="sec dia" id="delumo" aria-labelledby="t-delumo">
+  <div class="wrap">
+    <p class="kicker">05 / Responsabilidades</p>
+    <h2 id="t-delumo">A Delumo cuida<span class="g">de toda a plataforma.</span></h2>
+    <div class="highlight">
+      <p><strong>A Incerti não precisa de equipe técnica nem de servidor próprio.</strong> A Delumo organiza e configura todo o conteúdo da maneira correta e mantém a plataforma ativa em servidor próprio, arcando com as despesas de hospedagem, processamento, segurança e suporte técnico.</p>
+      <p>Ajustes e novas funcionalidades são planejados com a Incerti a partir do uso real da equipe: a plataforma evolui de forma constante durante todo o contrato.</p>
+    </div>
+    <div class="tbl-wrap"><table class="tbl resp">
+      <thead><tr><th scope="col">Responsabilidade</th><th scope="col">Delumo</th><th scope="col">Incerti</th></tr></thead>
+      <tbody>
+        <tr><td>Cursos, trilhas, avaliações e certificados</td><td>Organiza e configura</td><td>Valida</td></tr>
+        <tr><td>Dados da LECTOR</td><td>Importa e confere</td><td>Envia as planilhas</td></tr>
+        <tr><td>Hospedagem, processamento e armazenamento</td><td>Mantém, com custo da Delumo</td><td>—</td></tr>
+        <tr><td>Segurança e atualizações</td><td>Mantém, com custo da Delumo</td><td>—</td></tr>
+        <tr><td>Suporte técnico e correções</td><td>Atende</td><td>Abre o chamado</td></tr>
+        <tr><td>Gamificação e campanhas</td><td>Configura</td><td>Define as regras</td></tr>
+        <tr><td>Novos conteúdos e materiais</td><td>Publica</td><td>Envia o material</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 06 · Migração -->
+<section class="sec noite" id="migracao" aria-labelledby="t-migracao">
+  <div class="wrap">
+    <p class="kicker">06 / Migração da LECTOR</p>
+    <h2 id="t-migracao">Todo o histórico<span class="g">vem junto.</span></h2>
+    <p class="lead">A Incerti exporta os dados da LECTOR em planilha e a Delumo importa, confere e configura tudo. Cada pessoa encontra o seu histórico ao entrar.</p>
+    <div class="block panel">
+      <h3>O que é migrado</h3>
+      <ul class="list-check cols" style="margin-top:20px">
+        <li>Cadastro dos alunos, com setor, cargo e filial</li>
+        <li>Cadastro das filiais</li>
+        <li>Jornada individual: cursos e trilhas realizados, progresso e notas</li>
+        <li>Certificados já emitidos</li>
+        <li>Dados da gamificação, conforme alinhamento com a Incerti</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h3>Como é feita</h3>
+      <ol class="steps five">
+        <li><strong>Exportação</strong><p>A Incerti exporta as planilhas da LECTOR e envia à Delumo.</p></li>
+        <li><strong>Conferência</strong><p>A Delumo aponta o que falta ou está duplicado antes de gravar.</p></li>
+        <li><strong>Importação</strong><p>O histórico de cada aluno é ligado aos cursos e trilhas novos.</p></li>
+        <li><strong>Validação</strong><p>A Incerti confere uma amostra de alunos e certificados.</p></li>
+        <li><strong>Liberação</strong><p>A equipe recebe os acessos e encontra o seu histórico.</p></li>
+      </ol>
+      <p class="note">A migração depende da qualidade e da completude das planilhas enviadas. Informações que não constarem na exportação da LECTOR não podem ser recriadas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · Infraestrutura e segurança -->
+<section class="sec dia" id="seguranca" aria-labelledby="t-seg">
+  <div class="wrap">
+    <p class="kicker">07 / Infraestrutura, segurança e LGPD</p>
+    <h2 id="t-seg">Protegida na entrada,<span class="g">de acordo com a LGPD.</span></h2>
+    <p class="lead">Todo acesso passa primeiro pela Cloudflare e só depois chega às telas e aos dados. Os dados pessoais da equipe são tratados conforme a Lei nº 13.709/2018.</p>
+    <div class="flow" aria-label="Caminho de cada acesso">
+      <span>Equipe Incerti</span><i aria-hidden="true">→</i>
+      <span class="on">Cloudflare · DDoS, WAF e SSL</span><i aria-hidden="true">→</i>
+      <span>Telas · Vercel Pro</span><i aria-hidden="true">→</i>
+      <span>API e dados · Railway Pro</span>
+    </div>
+    <div class="tbl-wrap"><table class="tbl plain">
+      <thead><tr><th scope="col">Componente</th><th scope="col">Provedor</th></tr></thead>
+      <tbody>
+        <tr><td>Segurança de entrada<span class="desc">Proteção contra DDoS, firewall de aplicação (WAF) e certificado SSL</span></td><td class="n">Cloudflare</td></tr>
+        <tr><td>Frontend<span class="desc">Telas da plataforma</span></td><td class="n">Vercel Pro</td></tr>
+        <tr><td>API backend</td><td class="n">Railway</td></tr>
+        <tr><td>Banco de dados Postgres</td><td class="n">Railway</td></tr>
+        <tr><td>Cache Redis</td><td class="n">Railway</td></tr>
+        <tr><td>Workers<span class="desc">Importação de dados e cálculo dos rankings</span></td><td class="n">Railway</td></tr>
+        <tr><td>Imagens<span class="desc">Armazenamento (bucket)</span></td><td class="n">Cloudflare R2</td></tr>
+        <tr><td>Tráfego de dados</td><td class="n">Railway</td></tr>
+        <tr><td>Plano da plataforma</td><td class="n">Railway Pro</td></tr>
+      </tbody>
+    </table></div>
+    <div class="two">
+      <article class="panel">
+        <span class="tag">Segurança</span>
+        <h3>Proteção em todas as camadas</h3>
+        <ul class="list-check">
+          <li>Cloudflare contra ataques DDoS, com firewall de aplicação, bloqueio de robôs e SSL</li>
+          <li>Todo o tráfego criptografado (HTTPS)</li>
+          <li>Senhas guardadas só como hash, nunca em texto</li>
+          <li>Link de nova senha de uso único, válido por 1 hora</li>
+          <li>Arquivos privados: cada download confere o login e a empresa</li>
+          <li>Permissões por perfil: aluno, gestor e administrador</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <span class="tag">LGPD</span>
+        <h3>Dados tratados com responsabilidade</h3>
+        <ul class="list-check">
+          <li>A Incerti é a controladora dos dados; a Delumo atua como operadora</li>
+          <li>Coleta mínima: só o necessário ao treinamento</li>
+          <li>WhatsApp só com o aceite do colaborador, que pode desligar quando quiser</li>
+          <li>Acesso, correção e exclusão de dados a pedido da Incerti</li>
+          <li>Comunicação à Incerti em caso de incidente com dados pessoais</li>
+          <li>Ao fim do contrato, dados entregues em planilha e excluídos da plataforma</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · Investimento -->
+<section class="sec noite" id="investimento" aria-labelledby="t-invest">
+  <div class="wrap">
+    <p class="kicker">08 / Investimento</p>
+    <h2 id="t-invest">Implantação com<span class="g">60 dias sem mensalidade.</span></h2>
+    <p class="lead">Um valor único para importar, ajustar e configurar tudo. A mensalidade só começa no 61º dia.</p>
+    <div class="invest">
+      <div>
+        <div class="tbl-wrap"><table class="tbl price">
+          <thead><tr><th scope="col">Item</th><th scope="col">Investimento</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Implantação e migração</strong><span class="desc">Importação de todos os dados da LECTOR enviados em planilha; adequação ao histórico de trilhas já realizadas pelos alunos; cadastro das filiais e de todos os usuários; cadastros e configuração da gamificação conforme alinhamento com a Incerti; todos os ajustes e adequações da implantação; 60 dias sem mensalidade.</span></td><td class="n">R$ 5.000,00</td></tr>
+            <tr><td><strong>Mensalidade</strong>, a partir do 61º dia<span class="desc">Hospedagem e infraestrutura, segurança, suporte técnico, correções, se houver, e atualizações da plataforma.</span></td><td class="n">R$ 1.200,00/mês</td></tr>
+          </tbody>
+        </table></div>
+        <div class="block panel" style="margin-top:24px">
+          <h3>Suporte técnico</h3>
+          <p class="sub">De segunda a sexta-feira, em horário comercial, para os administradores da Incerti. Os colaboradores contam ainda com o Brutus e com a recuperação de senha, 24 horas por dia.</p>
+          <ul class="list-check" style="margin-top:18px">
+            <li>Dúvidas de uso da plataforma e do painel</li>
+            <li>Correção de falhas, se houver, sem custo adicional</li>
+            <li>Apoio na publicação de cursos, trilhas, campanhas e cadastros</li>
+            <li>Atualizações de segurança e de versão, sem interromper o uso</li>
+          </ul>
+        </div>
+        <p class="note">Novos simuladores imersivos sob medida têm escopo e investimento definidos com a Incerti. Forma de pagamento a combinar. Proposta válida por 30 dias.</p>
+      </div>
+
+      <aside class="total" aria-label="Resumo do investimento">
+        <small>Implantação</small>
+        <span class="val">R$ 5.000,00</span>
+        <p>Migração completa da LECTOR e configuração da plataforma e da gamificação.</p>
+        <ol>
+          <li>Implantação e migração <b>R$ 5.000,00</b></li>
+          <li>Dias 1 a 60 <b>Sem mensalidade</b></li>
+          <li>A partir do 61º dia <b>R$ 1.200,00/mês</b></li>
+        </ol>
+        <a class="btn btn-primary" href="https://www.delumo.com.br/contato?solucao=treinamentos" target="_blank" rel="noopener">Conversar sobre a proposta</a>
+        <a class="btn btn-ghost" href="https://wa.me/5554981302517" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · Próximos passos -->
+<section class="sec dia" id="passos" aria-labelledby="t-passos">
+  <div class="wrap">
+    <p class="kicker">09 / Próximos passos</p>
+    <h2 id="t-passos">Da aprovação<span class="g">à equipe treinando.</span></h2>
+    <ol class="steps five">
+      <li><strong>Aprovação</strong><p>Aceite da proposta e contrato, com o anexo de LGPD.</p></li>
+      <li><strong>Alinhamento</strong><p>Gamificação, campanhas de vendas, prêmios e filiais.</p></li>
+      <li><strong>Planilhas</strong><p>Envio dos dados exportados da LECTOR.</p></li>
+      <li><strong>Configuração</strong><p>Importação, ajustes e validação com a Incerti.</p></li>
+      <li><strong>Lançamento</strong><p>Acessos liberados; começam os 60 dias sem mensalidade.</p></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot noite">
+  <div class="wrap">
+    <div class="foot-top">
+      <a href="https://www.delumo.com.br" aria-label="Delumo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM0IC03MjAgMzg1NS4xIDc1OC4xIiB3aWR0aD0iMzg1LjUiIGhlaWdodD0iNzUuOCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEZWx1bW8iPjx0aXRsZT5EZWx1bW88L3RpdGxlPjxwYXRoIGZpbGw9IiNBOEZGMEEiIGQ9Ik0yNTUgMTRRMTg5IDE0IDEzOS41IC0xOS41UTkwIC01MyA2MiAtMTE1LjVRMzQgLTE3OCAzNCAtMjY1UTM0IC0zNDUgNTggLTQwN1E4MiAtNDY5IDEyOS41IC01MDQuNVExNzcgLTU0MCAyNDcgLTU0MFEyOTcgLTU0MCAzMzEuNSAtNTIyUTM2NiAtNTA0IDM4OSAtNDY4UTQxMiAtNDMyIDQyNiAtMzc3SDQ1MVE0NDQgLTQxMSA0MzggLTQ0MS41UTQzMiAtNDcyIDQyOC41IC00OTguNVE0MjUgLTUyNSA0MjUgLTU0NVYtNzIwSDU4N1YwSDQ1NUw0NTMgLTE1Nkg0MzFRNDIwIC05NiAzOTYuNSAtNTguNVEzNzMgLTIxIDMzNy41IC0zLjVRMzAyIDE0IDI1NSAxNFpNMzEzIC0xMTZRMzQ0IC0xMTYgMzY1LjUgLTEyOS41UTM4NyAtMTQzIDQwMCAtMTY0UTQxMyAtMTg1IDQxOSAtMjA5UTQyNSAtMjMzIDQyNSAtMjU0Vi0yNzVRNDI1IC0yOTQgNDIwIC0zMTNRNDE1IC0zMzIgNDA1LjUgLTM1MFEzOTYgLTM2OCAzODIgLTM4MlEzNjggLTM5NiAzNDkuNSAtNDA0UTMzMSAtNDEyIDMwOSAtNDEyUTI3NiAtNDEyIDI1Mi41IC0zOTRRMjI5IC0zNzYgMjE2LjUgLTM0M1EyMDQgLTMxMCAyMDQgLTI2NVEyMDQgLTIyMCAyMTcgLTE4Ni41UTIzMCAtMTUzIDI1NSAtMTM0LjVRMjgwIC0xMTYgMzEzIC0xMTZaIE05NjIgMTRRODk2IDE0IDg0NCAtMy41UTc5MiAtMjEgNzU1LjUgLTU1UTcxOSAtODkgNzAwIC0xMzlRNjgxIC0xODkgNjgxIC0yNTRRNjgxIC0zMTcgNjk5LjUgLTM3MFE3MTggLTQyMyA3NTIuNSAtNDYxLjVRNzg3IC01MDAgODM3LjUgLTUyMVE4ODggLTU0MiA5NTEgLTU0MlExMDE1IC01NDIgMTA2My41IC01MjEuNVExMTEyIC01MDEgMTE0My41IC00NjFRMTE3NSAtNDIxIDExOTAgLTM2My41UTEyMDUgLTMwNiAxMjAwIC0yMzJMODM2IC0yMjlRODQxIC0xNjggODcxIC0xMzhROTA2IC0xMDEgOTYxIC0xMDFROTg4IC0xMDEgMTAwNiAtMTA4LjVRMTAyNCAtMTE2IDEwMzUuNSAtMTI3LjVRMTA0NyAtMTM5IDEwNTMuNSAtMTUzUTEwNjAgLTE2NyAxMDY0IC0xODBMMTIwNCAtMTUwUTExOTYgLTExMyAxMTc4LjUgLTgzUTExNjEgLTUzIDExMzEuNSAtMzFRMTEwMiAtOSAxMDYwLjUgMi41UTEwMTkgMTQgOTYyIDE0Wk04NDAgLTMxMyAxMDUzIC0zMTVRMTA1MyAtMzQwIDEwNDUgLTM1OVExMDMyIC0zOTAgMTAwNyAtNDA0LjVROTgyIC00MTkgOTUzIC00MTlROTE4IC00MTkgODkxLjUgLTQwMFE4NjUgLTM4MSA4NTAgLTM0NVE4NDQgLTMzMSA4NDAgLTMxM1ogTTEyOTggMFYtNzIwSDE0NTZWMFogTTE3NjIgMTRRMTY2OCAxNCAxNjIwLjUgLTQ5LjVRMTU3MyAtMTEzIDE1NzMgLTI0M1YtNTI4SDE3MzVWLTI2NFExNzM1IC0xOTAgMTc1NyAtMTUzLjVRMTc3OSAtMTE3IDE4MjQgLTExN1ExODUxIC0xMTcgMTg3MC41IC0xMzAuNVExODkwIC0xNDQgMTkwMy41IC0xNjguNVExOTE3IC0xOTMgMTkyMy41IC0yMjVRMTkzMCAtMjU3IDE5MzAgLTI5NVYtNTI4SDIwOTFWMEgxOTYzTDE5NjAgLTE2M0gxOTQwUTE5MjUgLTEwMSAxOTAyLjUgLTYxLjVRMTg4MCAtMjIgMTg0NiAtNFExODEyIDE0IDE3NjIgMTRaIE0yMjE1IDBWLTUyOEgyMzQyTDIzNDQgLTM3M0gyMzY0UTIzNzggLTQzMCAyNDAxIC00NjcuNVEyNDI0IC01MDUgMjQ1NyAtNTIzLjVRMjQ5MCAtNTQyIDI1MzQgLTU0MlEyNTgwIC01NDIgMjYxMC41IC01MjIuNVEyNjQxIC01MDMgMjY1OSAtNDY1LjVRMjY3NyAtNDI4IDI2ODMgLTM3M0gyNzAwUTI3MTYgLTQzMiAyNzQyIC00NjkuNVEyNzY4IC01MDcgMjgwNCAtNTI0LjVRMjg0MCAtNTQyIDI4ODIgLTU0MlEyOTI3IC01NDIgMjk2MC41IC01MjQuNVEyOTk0IC01MDcgMzAxNi41IC00NzIuNVEzMDM5IC00MzggMzA1MCAtMzg2LjVRMzA2MSAtMzM1IDMwNjEgLTI2N1YwSDI4OTlWLTI0N1EyODk5IC0zMDAgMjg5MC41IC0zMzVRMjg4MiAtMzcwIDI4NjQgLTM4Ny41UTI4NDYgLTQwNSAyODE4IC00MDVRMjc4NiAtNDA1IDI3NjMuNSAtMzg0UTI3NDEgLTM2MyAyNzI5IC0zMjUuNVEyNzE3IC0yODggMjcxNyAtMjQxVjBIMjU1OVYtMjQ0UTI1NTkgLTI5OSAyNTQ5LjUgLTMzNFEyNTQwIC0zNjkgMjUyMS41IC0zODdRMjUwMyAtNDA1IDI0NzUgLTQwNVEyNDQzIC00MDUgMjQyMSAtMzg0UTIzOTkgLTM2MyAyMzg3LjUgLTMyNS41UTIzNzYgLTI4OCAyMzc2IC0yNDFWMFoiPjwvcGF0aD48cGF0aCBmaWxsPSIjQThGRjBBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0zODIyLjYgLTExOC45QTM2OC4xIDM2OC4xIDAgMCAxIDMxODYuNyAtNDg0LjJBNDcuNSA0Ny41IDAgMCAxIDMyNzMgLTQ0NC40QTI3My4xIDI3My4xIDAgMCAwIDM3NDQuNyAtMTczLjNBNDcuNSA0Ny41IDAgMCAxIDM4MjIuNiAtMTE4LjlaTTMzMDcuMSAtNjI5LjZBMzY4LjEgMzY4LjEgMCAwIDEgMzg4OC45IC0zMTguNEE0Ny41IDQ3LjUgMCAwIDEgMzc5NCAtMzIxLjRBMjczLjEgMjczLjEgMCAwIDAgMzM2Mi4zIC01NTIuM0E0Ny41IDQ3LjUgMCAwIDEgMzMwNy4xIC02MjkuNlpNMzI5OC44IC0zNjkuMkEyMjUuNiAyMjUuNiAwIDAgMSAzNzQ2LjIgLTM0NC40QTQxLjYgNDEuNiAwIDAgMSAzNjYzLjIgLTMzOS4xQTE0Mi41IDE0Mi41IDAgMCAwIDMzODAuNyAtMzU0LjdBNDEuNiA0MS42IDAgMCAxIDMyOTguOCAtMzY5LjJaTTM2OTIuMSAtMTgyLjlBMjI1LjYgMjI1LjYgMCAwIDEgMzMzOCAtMTk4QTQxLjYgNDEuNiAwIDAgMSAzNDA1LjQgLTI0Ni42QTE0Mi41IDE0Mi41IDAgMCAwIDM2MjkgLTIzNy4xQTQxLjYgNDEuNiAwIDAgMSAzNjkyLjEgLTE4Mi45Wk0zNTM3LjUgLTIzNi40QTk1IDk1IDAgMSAxIDM2MDUgLTM3NC41QTM1LjYgMzUuNiAwIDAgMSAzNTQyIC0zNDEuMUEyMy44IDIzLjggMCAxIDAgMzUyNS4xIC0zMDYuNkEzNS42IDM1LjYgMCAwIDEgMzUzNy41IC0yMzYuNFoiPjwvcGF0aD48L3N2Zz4=" alt="Delumo" width="140" height="28"></a>
+      <button class="btn-print" type="button" data-print>Imprimir proposta</button>
+    </div>
+    <div class="contacts">
+      <a href="https://wa.me/5554981302517" target="_blank" rel="noopener">WhatsApp (54) 98130-2517</a>
+      <a href="mailto:agenciadelumo@gmail.com">agenciadelumo@gmail.com</a>
+      <a href="https://www.delumo.com.br" target="_blank" rel="noopener">delumo.com.br</a>
+      <span>Rua Anita Garibaldi, 1473 · Erechim (RS)</span>
+    </div>
+    <p class="legal">Proposta para Incerti Automotivos e Atacadão das Baterias · Dezembro de 2026</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var all = function () { return document.querySelectorAll('#modulos details'); };
+
+  // Abrir ou fechar todos os módulos
+  var toggle = document.querySelector('[data-toggle-all]');
+  function sync() {
+    var list = all(), open = 0;
+    list.forEach(function (d) { if (d.open) open++; });
+    var allOpen = open === list.length;
+    toggle.textContent = allOpen ? 'Fechar todos' : 'Abrir todos';
+    toggle.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function () {
+    var allOpen = toggle.getAttribute('aria-expanded') === 'true';
+    all().forEach(function (d) { d.open = !allOpen; });
+    sync();
+  });
+  all().forEach(function (d) { d.addEventListener('toggle', sync); });
+  sync();
+
+  // Imprimir: abre os módulos antes e restaura depois
+  var opened = [];
+  function openAll() {
+    opened = [];
+    all().forEach(function (d) { if (!d.open) { d.open = true; opened.push(d); } });
+  }
+  function restore() { opened.forEach(function (d) { d.open = false; }); opened = []; sync(); }
+  window.addEventListener('beforeprint', openAll);
+  window.addEventListener('afterprint', restore);
+  document.querySelectorAll('[data-print]').forEach(function (b) {
+    b.addEventListener('click', function () { openAll(); window.print(); });
+  });
+})();
+</script>
+</body>
+</html>
