@@ -38,6 +38,11 @@
       "source": "/castelinho1",
       "destination": "/castelinho1/",
       "permanent": false
+    },
+    {
+      "source": "/metatrade",
+      "destination": "/metatrade/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -96,6 +101,14 @@
     {
       "source": "/droperechim/:path*",
       "destination": "https://droperechim.vercel.app/droperechim/:path*"
+    },
+    {
+      "source": "/metatrade/",
+      "destination": "https://metatrade-two.vercel.app/metatrade/"
+    },
+    {
+      "source": "/metatrade/:path*",
+      "destination": "https://metatrade-two.vercel.app/metatrade/:path*"
     }
   ],
   "headers": [
