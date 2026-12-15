@@ -40,7 +40,14 @@ const MobileMenus = ({ onNavigate }: MobileMenusProps) => {
                         aria-label={`${navTitle === menu.title ? "Fechar" : "Abrir"} submenu ${menu.title}`}
                         aria-expanded={navTitle === menu.title}
                         className={`dropdown-btn ${navTitle === menu.title ? "open" : ""}`}
-                        onClick={() => toggleSubMenu(menu.title)} >
+                        tabIndex={0}
+                        onClick={() => toggleSubMenu(menu.title)}
+                        onKeyDown={(e) => {
+                           if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              toggleSubMenu(menu.title);
+                           }
+                        }} >
                         <span className="plus-line"></span>
                      </div>
                      {menu.sub_menus && menu.sub_menus.length > 0 && (

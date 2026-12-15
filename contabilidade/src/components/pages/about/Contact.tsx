@@ -1,5 +1,6 @@
 import AboutContact from "@/components/forms/AboutContact"
 import site from "@/data/site"
+import EmailText from "@/components/common/EmailText"
 import { EnvelopeIcon, LocationIcon, PhoneIcon } from "@/components/pages/services/shared/icons"
 
 const Contact = () => {
@@ -13,7 +14,7 @@ const Contact = () => {
                                 <span className="sub-title">Fale conosco</span>
                                 <h2 className="title">Vamos conversar sobre a sua empresa?</h2>
                             </div>
-                            <p>Conte o momento do seu negócio e retornamos com a melhor solução. Atendimento de segunda a sexta, das 7h30 às 18h, no escritório em Erechim ou de forma 100% online.</p>
+                            <p>Conte o momento da sua empresa e retornamos com uma orientação para o seu caso. Atendimento de segunda a sexta, das 7h30 às 18h, no escritório em Erechim (RS) ou on-line.</p>
                             <div className="contact__info-list contact__info-list-two">
                                 <div className="contact__info-item contact__info-item-two">
                                     <div className="icon">
@@ -28,7 +29,7 @@ const Contact = () => {
                                         <EnvelopeIcon />
                                     </div>
                                     <div className="content">
-                                        <h4 className="title"><a href={site.emailHref} style={{ textTransform: "none", overflowWrap: "anywhere" }}>{site.email}</a></h4>
+                                        <h4 className="title"><a href={site.emailHref} style={{ textTransform: "none", overflowWrap: "anywhere" }}><EmailText /></a></h4>
                                     </div>
                                 </div>
                                 <div className="contact__info-item contact__info-item-two">

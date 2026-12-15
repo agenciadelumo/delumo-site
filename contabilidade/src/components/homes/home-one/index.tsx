@@ -13,6 +13,8 @@ import Testimonial from "./Testimonial"
 import Contact from "./Contact"
 import Service from "./Service"
 import EscalaBanner from "./EscalaBanner"
+import Process from "./Process"
+import Faq from "./Faq"
 
 const HomeOne = () => {
     return (
@@ -24,6 +26,7 @@ const HomeOne = () => {
                 <About />
                 <Counter />
                 <Service />
+                <Process />
                 <Choose />
                 <CounterTwo />
                 <div className="section__line">
@@ -36,6 +39,7 @@ const HomeOne = () => {
                 <Project />
                 <MarqueeArea />
                 <Testimonial />
+                <Faq />
                 <EscalaBanner />
                 <Contact />
             </main>

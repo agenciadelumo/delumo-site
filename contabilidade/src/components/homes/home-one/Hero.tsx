@@ -48,7 +48,7 @@ const hero_data: DataType[] = [
         bg_img: bg_img2,
         bg_alt: "Reunião em escritório moderno para planejar a troca de contador da empresa",
         sub_title: "Troca de contador",
-        title: "Trocar de contador é simples, seguro e sem dor de cabeça",
+        title: "Trocar de contador pode ser simples e seguro",
         desc: "Cuidamos de toda a transição: auditoria do balanço de entrada, migração dos registros e contato com o contador anterior, sem interromper a rotina da sua empresa.",
         btn_primary: { label: "Quero trocar de contador", href: "/servicos/troca-de-contador" },
         btn_secondary: {
@@ -61,11 +61,11 @@ const hero_data: DataType[] = [
         id: 3,
         bg_img: bg_img3,
         bg_alt: "Profissionais analisando gráficos e relatórios financeiros de gestão empresarial",
-        sub_title: "Zambon Contabilidade",
-        title: "Soluções contábeis para facilitar sua gestão e acelerar seu sucesso",
-        desc: "Mais do que serviços contábeis: somos parceiros do seu negócio. Tecnologia, experiência e atendimento personalizado para sua empresa prosperar.",
-        btn_primary: { label: "Conheça nossos serviços", href: "/servicos" },
-        btn_secondary: { label: "Quem somos", href: "/quem-somos" },
+        sub_title: "Contabilidade em Erechim desde 2010",
+        title: "Contabilidade próxima, no escritório e no digital",
+        desc: "Atendimento presencial em Erechim e on-line para todo o Brasil, com Portal do Cliente para documentos, guias e relatórios. Do primeiro CNPJ à rotina fiscal, sua empresa acompanhada de perto.",
+        btn_primary: { label: "Abrir minha empresa", href: "/servicos/abertura-de-empresas" },
+        btn_secondary: { label: "Ver todos os serviços", href: "/servicos" },
     },
 ];
 

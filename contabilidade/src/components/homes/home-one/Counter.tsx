@@ -12,7 +12,7 @@ const Counter = ({ style }: StyleType) => {
         <section className={`counter__area fix ${style ? "" : "section-pb-140"}`}>
             <div className="container">
                 <div className="counter__item-wrap">
-                    <div className="row gutter-y-40">
+                    <div className="row gutter-y-40 justify-content-center">
                         {home_counters.map((item) => (
                             <div key={item.id} className="col-lg-4 col-md-4 col-6">
                                 <div className="counter__item">

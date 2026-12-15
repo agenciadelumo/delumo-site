@@ -8,7 +8,7 @@ export const isActiveRoute = (pathname: string | null, link: string) => {
    return path === link || path.startsWith(`${link}/`);
 };
 
-// Para itens de submenu: correspondência exata (evita "Todos os Serviços" ativo em /servicos/xxx).
+// Para itens de submenu: correspondência exata (evita "Todos os serviços" ativo em /servicos/xxx).
 export const isExactRoute = (pathname: string | null, link: string) => {
    if (!pathname) return false;
    const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;

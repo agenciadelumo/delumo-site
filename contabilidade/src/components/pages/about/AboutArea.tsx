@@ -10,12 +10,13 @@ import shape_1 from "@/assets/img/images/inner_about_shape01.svg"
 import shape_2 from "@/assets/img/images/inner_about_shape02.svg"
 import EdisonVideo from "@/components/common/EdisonVideo"
 
-// Diferenciais da Zambon (site atual: "Por que escolher a Zambon").
+// Diferenciais da Zambon: apenas fatos verificáveis (sem superlativos).
+// TODO: incluir o número de registro no CRC do escritório e do responsável técnico quando o cliente informar.
 const list_data: string[] = [
-    "Atendimento próximo e personalizado",
-    "Integração com conta digital e emissão de notas fiscais",
-    "Profissionais preparados para as demandas do mercado",
-    "Foco na economia e no crescimento sustentável",
+    "Atendimento no escritório, em Erechim, e a distância",
+    "Portal do Cliente, emissor de notas e conta digital integrados",
+    "Equipe que acompanha as mudanças da legislação",
+    "Planejamento tributário dentro da lei",
 ];
 
 // Iniciais dos depoimentos reais (sem fotos: não temos imagens autorizadas dos clientes).
@@ -35,12 +36,6 @@ const initialsStyle = (i: number) => ({
     fontSize: "15px",
     marginLeft: i === 0 ? 0 : "-20px",
 });
-
-const Star = () => (
-    <svg aria-hidden="true" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M8.20504 0.5L10.6419 5.43691L16.0915 6.23344L12.1483 10.0741L13.0789 15.5L8.20504 12.9369L3.33122 15.5L4.26182 10.0741L0.318604 6.23344L5.76813 5.43691L8.20504 0.5Z" fill="currentColor" />
-                                                </svg>
-);
 
 const AboutArea = () => {
     return (
@@ -65,11 +60,11 @@ const AboutArea = () => {
                     <div className="col-lg-6">
                         <div className="about__content-four">
                             <div className="section__title section__title-two mb-15">
-                                <span className="sub-title">Quem Somos nós?</span>
+                                <span className="sub-title">Quem somos</span>
                                 <h2 className="title">Uma contabilidade além do convencional</h2>
                             </div>
-                            <p>Somos uma empresa especializada em oferecer conhecimento e experiências para nossos clientes, com uma abordagem de trabalho proativa e inovadora, que vai além das expectativas convencionais da contabilidade para impulsionar o desenvolvimento e o progresso dos negócios que atendemos.</p>
-                            <p>Entendemos que cada negócio é único, com desafios e oportunidades específicos. Por isso, trabalhamos de perto com nossos clientes, conhecendo profundamente suas necessidades, metas e visões de futuro. Nossos clientes são nossos parceiros: estamos sempre um passo à frente, antecipando demandas, identificando soluções e otimizando processos para garantir o crescimento sustentável e a prosperidade de cada um deles. Desde {site.foundedYear}.</p>
+                            <p>A Zambon Contabilidade nasceu em {site.foundedYear}, em Erechim, com a proposta de fazer uma contabilidade que vai além de cumprir prazos: entender cada negócio e ajudar o empresário a decidir com segurança. À frente do escritório está o sócio-proprietário Edison Zambon, que acompanha de perto a rotina dos clientes.</p>
+                            <p>Atendemos no escritório da Rua Itália e também a distância, com Portal do Cliente, emissor de notas e conta digital integrados à contabilidade. Da abertura da empresa à migração de MEI para ME, da troca de contador à gestão fiscal, ao imposto de renda e ao planejamento previdenciário, cuidamos de cada etapa com atendimento direto e linguagem clara.</p>
                             <div className="about__content-inner-three">
                                 <ul className="choose__list choose__list-three list-wrap" data-sal="slide-right" data-sal-duration="700" data-sal-delay="100">
                                     {list_data.map((list, i) => (
@@ -93,10 +88,7 @@ const AboutArea = () => {
                                             ))}
                                         </div>
                                         <div className="content">
-                                            <div className="rating" role="img" aria-label="Avaliação de 5 estrelas">
-                                                <Star /><Star /><Star /><Star /><Star />
-                                            </div>
-                                            <span style={{ textTransform: "none" }}>Recomendada por nossos clientes</span>
+                                            <Link href="#depoimentos"><span style={{ textTransform: "none" }}>Veja o que dizem nossos clientes</span></Link>
                                         </div>
                                     </div>
                                 )}

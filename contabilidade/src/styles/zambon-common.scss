@@ -3,7 +3,7 @@
    (não altera os SCSS do template; apenas acrescenta)
    ========================================================= */
 
-/* Botão flutuante de WhatsApp (inferior esquerdo) */
+/* Botão flutuante de WhatsApp (inferior esquerdo; no celular, inferior direito) */
 .whatsapp-float {
    position: fixed;
    left: 30px;
@@ -43,11 +43,13 @@
       outline-offset: 3px;
    }
 
+   /* No celular fica à direita, empilhado sobre o "voltar ao topo", longe do início das linhas */
    @media (max-width: 767.98px) {
-      left: 18px;
-      bottom: 18px;
-      width: 54px;
-      height: 54px;
+      left: auto;
+      right: 16px;
+      bottom: 76px;
+      width: 52px;
+      height: 52px;
 
       & svg {
          width: 28px;
@@ -156,10 +158,10 @@ body:has(.mobile-menu-visible) .whatsapp-float {
       }
    }
 }
-/* No mobile o copyright é a última linha: reserva espaço para os botões fixos */
+/* No mobile o copyright é a última linha: reserva espaço para os 2 botões fixos empilhados */
 @media (max-width: 575.98px) {
    .footer__bottom {
-      padding-bottom: 84px;
+      padding-bottom: 140px;
    }
 }
 
@@ -326,4 +328,370 @@ input[type=text]::placeholder,
         font-size: 17px;
         letter-spacing: 0.1px;
     }
+}
+
+/* =========================================================
+   Mobile e tablet
+   Ajustes de responsividade sobre o template (desktop inalterado).
+   Breakpoints do template (assets/scss/utils/_breakpoints.scss):
+   $lg ≤ 1199.98px · $md ≤ 991.98px · $xs ≤ 767.98px · $sm 576–767px
+   ========================================================= */
+
+/* --- Correções que valem para todas as larguras (o desktop não muda) --- */
+
+/* "Como funciona": o brilho decorativo (::before, right:-180px) criava rolagem lateral
+   na página inicial. overflow-x: clip corta só na horizontal e mantém o brilho vertical. */
+.work__area {
+   overflow-x: clip;
+}
+
+/* Marquee de segmentos (Brand.tsx) */
+.brand__segment {
+   color: #9a9ea6;
+   font-size: clamp(13px, 1.2vw, 17px);
+   @media (max-width: 767.98px) {
+      font-size: 14px;
+      color: var(--tg-body-color);
+   }
+}
+
+/* Contato da home: o e-mail pode encolher e quebrar dentro do item */
+.contact__info-item .content {
+   min-width: 0;
+   flex: 1 1 auto;
+   & a[href^="mailto"] {
+      overflow-wrap: anywhere;
+   }
+}
+
+
+/* Cards sem o link "Saiba mais" (Impactos da escala): sem a linha divisória solta no fim */
+.services__area .services__content > p:last-child {
+   border-bottom: 0;
+   padding-bottom: 0;
+   margin-bottom: 0;
+}
+
+/* Cards de benefícios (detalhe do serviço): título de 1 linha ocupa a altura de 2,
+   para o texto começar abaixo do canto recortado do ícone (o "C" de "Conduzimos" sumia
+   sob o canto também no desktop) */
+.services__details-inner-item .content .title {
+   min-height: 43px;
+}
+
+/* Comparativo da escala: o ícone de check não encolhe em itens longos */
+.pricing__list .list-wrap li svg {
+   flex: 0 0 20px;
+   width: 20px;
+   height: 20px;
+   margin-top: 4px;
+}
+
+/* Cronograma da Reforma: ano com intervalo ("2029–2032") menor, para não invadir o ícone */
+.counter__item-four .count--range {
+   font-size: 36px;
+   @media (max-width: 1199.98px) {
+      font-size: 28px;
+   }
+   @media (min-width: 992px) and (max-width: 1199.98px) {
+      font-size: 24px;
+   }
+}
+
+/* Lateral "Fale com um especialista": telefone numa linha só */
+.sidebar__contact .cta__contact .content {
+   & a {
+      font-size: 26px;
+      white-space: nowrap;
+   }
+   & span {
+      @media (max-width: 991.98px) {
+         line-height: 1.25;
+      }
+   }
+}
+
+
+/* Foto dos benefícios: altura acompanha a coluna de cards no tablet/desktop */
+@media (min-width: 768px) {
+   .services__details-inner .thumb img {
+      height: 100%;
+   }
+}
+
+
+/* Depoimentos (Quem Somos): marcadores só quando há mais de 1 página */
+.testimonial-two-pagination {
+   margin-top: 40px;
+   &.swiper-pagination-lock {
+      display: none;
+   }
+}
+
+/* --- Menu mobile (sidebar) --- */
+.tgmobile__menu {
+   /* fechado: fora da tela e fora da navegação por teclado */
+   visibility: hidden;
+   & .close-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      top: 20px;
+      right: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+   }
+   & .navigation li.menu-item-has-children .dropdown-btn {
+      width: 40px;
+      height: 40px;
+      top: 3px;
+   }
+   & .navigation li > a {
+      padding-top: 12px;
+      padding-bottom: 12px;
+   }
+}
+.mobile-menu-visible .tgmobile__menu {
+   visibility: visible;
+}
+.tgmobile__menu-box {
+   overscroll-behavior: contain;
+}
+/* Contatos rápidos no fim do menu */
+.tgmobile__menu-contact {
+   padding: 25px 25px 0;
+   & .list-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      & li {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         color: var(--tg-body-color);
+         font-size: 15px;
+         font-weight: 500;
+         line-height: 1.35;
+         & svg {
+            flex: 0 0 20px;
+            color: var(--tg-theme-primary);
+         }
+         & a {
+            color: var(--tg-heading-color);
+            font-weight: 700;
+            display: inline-block;
+            padding: 4px 0;
+            &:hover {
+               color: var(--tg-theme-primary);
+            }
+         }
+      }
+   }
+}
+
+/* --- Tablet (768–991px) --- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+   /* Barra superior em 1 linha: endereço e telefone (o e-mail está no rodapé e no contato) */
+   .tg-header__top-menu {
+      padding: 0;
+      & .list-wrap {
+         justify-content: center;
+         & li:nth-child(3) {
+            display: none;
+         }
+         & li:nth-child(2)::before {
+            display: none;
+         }
+      }
+   }
+}
+
+/* --- Até 1199px (menu mobile ativo) --- */
+@media (max-width: 1199.98px) {
+   /* Cards de serviço (/servicos e Impactos da escala): mesmo ajuste do canto do ícone */
+   .services__item .services__content > .title {
+      min-height: 48px;
+   }
+}
+
+/* --- Tablet e celular (≤ 991px) --- */
+@media (max-width: 991.98px) {
+   /* Áreas de toque mínimas (telas de toque) */
+   .services__content .tg-text-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+   }
+   .breadcrumb a {
+      display: inline-block;
+      padding: 10px 0;
+      margin: -10px 0;
+   }
+   .cta__contact .content a {
+      display: inline-block;
+      padding: 6px 0;
+   }
+   .footer__social .list-wrap li a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      min-height: 40px;
+   }
+   /* Lista "Nossos Serviços" da lateral: respiro entre linhas nos nomes que quebram */
+   .sidebar__cat-list .list-wrap li a {
+      line-height: 1.3;
+      padding-top: 18px;
+      padding-bottom: 18px;
+   }
+   /* Marca d'água "Reforma" ficava sob os marcadores do carrossel */
+   .project__area .overlay__text {
+      display: none;
+   }
+   .project-pagination {
+      position: relative;
+      z-index: 1;
+   }
+   /* background-attachment: fixed não funciona no iOS e pesa na rolagem do Android */
+   .video__bg {
+      background-attachment: scroll;
+   }
+}
+
+/* --- Celular (≤ 767px) --- */
+@media (max-width: 767.98px) {
+   /* Formulários: 16px evita o zoom automático do iOS ao focar o campo
+      (:is() herda a especificidade do seletor de input e vence .contact__form-two textarea;
+      o select usa !important por causa do estilo inline em ContactForm/AboutContact) */
+   form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+      font-size: 16px;
+      &::placeholder {
+         font-size: 16px;
+      }
+   }
+   form select {
+      font-size: 16px !important;
+   }
+
+   /* "Voltar ao topo" maior, com borda branca para aparecer sobre as faixas azuis
+      (o WhatsApp fica logo acima dele: ver .whatsapp-float no início do arquivo) */
+   .scroll__top {
+      width: 44px;
+      height: 44px;
+      right: 20px;
+      border: 2px solid var(--tg-color-white-default);
+      box-shadow: 0 6px 18px rgba(25, 36, 69, 0.25);
+      &.open {
+         bottom: 20px;
+      }
+   }
+
+   /* Banner da escala 6x1 (home): texto longo fica mais legível alinhado à esquerda;
+      título, botão e telefone acompanham o alinhamento */
+   .cta__area-two .cta__content-four {
+      text-align: left;
+      & > p {
+         font-size: 15px;
+         line-height: 1.6;
+      }
+      & .cta__content-bottom,
+      & .cta__contact {
+         justify-content: flex-start;
+      }
+   }
+
+   /* "Como funciona": o template estreita o card no celular (margem 30px + padding 40px) */
+   .work__item {
+      margin: 0;
+      padding: 70px 28px 45px;
+   }
+
+   /* Vídeo do Edison (Quem Somos): miniatura com proporção, sem cortar o rosto */
+   .about__content-video-two img {
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 30%;
+   }
+
+   /* "Pesquisar > Orientação" (Reforma): foto visível acima da caixa azul */
+   .video__area-two {
+      & .video__inner-wrap {
+         height: auto;
+         padding-top: 220px;
+      }
+      & .video__bg {
+         top: 0;
+         left: 0;
+      }
+      & .video__contact-wrap {
+         position: relative;
+      }
+   }
+
+   /* Foto dos benefícios (detalhe do serviço): mesma proporção em todas as páginas */
+   .services__details-inner .thumb img {
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+   }
+
+   /* Parágrafo de abertura do serviço */
+   .services__details-content .text-bold {
+      font-size: 18px;
+      line-height: 1.45;
+   }
+
+   /* Comparativo da escala: caixa mais justa */
+   .pricing__area .pricing__box {
+      padding: 45px 24px 40px;
+   }
+}
+
+/* --- Celular pequeno (≤ 575px) --- */
+@media (max-width: 575.98px) {
+   /* Profissionais liberais: retratos mais baixos (1 por linha) */
+   .team__thumb img {
+      height: 340px;
+      width: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+   }
+}
+@media (max-width: 767.98px) {
+   /* Subtítulo do card de profissional: as 2 linhas não se encostam */
+   .team__content span {
+      line-height: 1.4;
+   }
+}
+
+/* --- Celular estreito (≤ 399px) --- */
+@media (max-width: 399.98px) {
+   .slider__content .title {
+      font-size: 34px;
+      line-height: 1.15;
+   }
+   .contact__info-item {
+      gap: 14px;
+      & .icon {
+         width: 54px;
+         height: 54px;
+         flex: 0 0 54px;
+      }
+      & .content a[href^="mailto"] {
+         font-size: 15px;
+      }
+   }
+   .sidebar__contact .cta__contact {
+      gap: 12px;
+      & .icon svg {
+         width: 40px;
+         height: 40px;
+      }
+      & .content a {
+         font-size: 22px;
+      }
+   }
 }

@@ -90,7 +90,7 @@ const Project = () => {
                 </div>
             </div>
             <div className="project-pagination"></div>
-            <h2 className="overlay__text" data-sal="slide-up" data-sal-duration="700" data-sal-delay="200">Reforma</h2>
+            <h2 className="overlay__text" aria-hidden="true" data-sal="slide-up" data-sal-duration="700" data-sal-delay="200">Reforma</h2>
         </section>
     )
 }

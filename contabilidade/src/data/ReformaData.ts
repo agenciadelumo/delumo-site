@@ -46,7 +46,7 @@ export interface ReformaTopic {
    summary: string; // 1 a 2 frases para o card da home
    image: StaticImageData;
    image_position?: string; // object-position opcional da imagem recortada em 4:3 (ex.: "center 10%")
-   text: string; // parágrafo explicativo na página interna
+   text: string; // texto explicativo na página interna ("\n\n" separa parágrafos, para facilitar a leitura no celular)
    points: string[]; // 3 a 5 tópicos objetivos
 }
 
@@ -64,14 +64,14 @@ export interface ReformaFaq {
 export const reforma_intro = {
    sub_title: "Reforma Tributária",
    title: "A Reforma Tributária já começou. Sua empresa está preparada?",
-   text: "A Reforma Tributária do consumo (Emenda Constitucional 132/2023 e Leis Complementares 214/2025 e 227/2026) substitui PIS, Cofins, ICMS e ISS por um IVA dual: a CBS, federal, e o IBS, de estados e municípios. A partir de 2027, o IPI passa a ter alíquota zero, exceto para produtos com industrialização incentivada na Zona Franca de Manaus. Depois do ano-teste de 2026, a CBS passa a ser cobrada de forma efetiva em janeiro de 2027, com a extinção do PIS e da Cofins. A transição vai até 2033 e afeta preços, margens, fluxo de caixa, sistemas e contratos. A Zambon Contabilidade acompanha cada etapa e orienta sua empresa com base na legislação vigente.",
+   text: "A Reforma Tributária do consumo (Emenda Constitucional 132/2023 e Leis Complementares 214/2025 e 227/2026) substitui PIS, Cofins, ICMS e ISS por um IVA dual: a CBS, federal, e o IBS, de estados e municípios. Depois do ano-teste de 2026, a CBS começa a ser cobrada de forma efetiva em janeiro de 2027, quando o PIS e a Cofins são extintos e o IPI tem a alíquota zerada, exceto para produtos com industrialização incentivada na Zona Franca de Manaus.\n\nA transição vai até 2033 e afeta preços, margens, fluxo de caixa, sistemas e contratos. A Zambon Contabilidade acompanha cada etapa e orienta sua empresa com base na legislação vigente.",
    checklist: [
       "Acompanhamento contínuo da legislação e da regulamentação",
       "Simulação do impacto da CBS e do IBS no seu negócio",
       "Orientação sobre crédito, preços e emissão de notas fiscais",
       "Análise da melhor opção para empresas do Simples Nacional",
    ] as string[], // 4 itens curtos
-   seo_title: "Reforma Tributária: o que muda para sua empresa | Zambon Contabilidade",
+   seo_title: "Reforma Tributária para empresas | Zambon Contabilidade",
    seo_description: "CBS e IBS, fim do PIS/Cofins em 2027 e transição até 2033: veja os impactos da Reforma Tributária para quem vende ao consumidor final e B2B.",
 };
 
@@ -80,10 +80,10 @@ export const reforma_topics: ReformaTopic[] = [
       id: 1,
       slug: "mudanca",
       tag: "Mudança",
-      title: "Mudança – Reforma Tributária",
+      title: "O que muda com a Reforma Tributária",
       summary: "CBS e IBS substituem PIS, Cofins, ICMS e ISS. Em 2027, a CBS passa a ser cobrada de forma efetiva e o PIS e a Cofins deixam de existir.",
       image: img_1,
-      text: "A Reforma Tributária cria um IVA dual: a Contribuição sobre Bens e Serviços (CBS), de competência federal, e o Imposto sobre Bens e Serviços (IBS), compartilhado por estados e municípios. Juntos, eles substituem PIS, Cofins, ICMS e ISS. A partir de 2027, o IPI tem alíquota zero (exceto para produtos com industrialização incentivada na Zona Franca de Manaus) e passa a ser cobrado o Imposto Seletivo, que incide sobre bens e serviços prejudiciais à saúde ou ao meio ambiente. O novo modelo adota a não cumulatividade, com crédito amplo do imposto pago nas etapas anteriores (salvo exceções previstas em lei, como as aquisições de uso ou consumo pessoal), e a cobrança no destino, ou seja, pelas alíquotas do estado e do município de destino da operação. Em 2026, os novos tributos foram testados com alíquotas reduzidas (0,9% de CBS e 0,1% de IBS); a partir de 2027, a mudança passa a pesar no caixa das empresas.",
+      text: "A Reforma Tributária cria um IVA dual: a Contribuição sobre Bens e Serviços (CBS), de competência federal, e o Imposto sobre Bens e Serviços (IBS), compartilhado por estados e municípios. Juntos, eles substituem PIS, Cofins, ICMS e ISS.\n\nA partir de 2027, o IPI tem alíquota zero (exceto para produtos com industrialização incentivada na Zona Franca de Manaus) e passa a ser cobrado o Imposto Seletivo, que incide sobre bens e serviços prejudiciais à saúde ou ao meio ambiente.\n\nO novo modelo adota a não cumulatividade, com crédito amplo do imposto pago nas etapas anteriores (salvo exceções previstas em lei, como as aquisições de uso ou consumo pessoal), e a cobrança no destino, ou seja, pelas alíquotas do estado e do município de destino da operação.\n\nEm 2026, os novos tributos foram testados com alíquotas reduzidas (0,9% de CBS e 0,1% de IBS); a partir de 2027, a mudança passa a pesar no caixa das empresas.",
       points: [
          "CBS substitui PIS e Cofins a partir de janeiro de 2027",
          "ICMS e ISS diminuem gradualmente entre 2029 e 2032, enquanto o IBS aumenta",
@@ -96,10 +96,10 @@ export const reforma_topics: ReformaTopic[] = [
       id: 2,
       slug: "pesquisar-e-orientar",
       tag: "Orientação",
-      title: "Pesquisar > Orientação",
+      title: "Da pesquisa à orientação prática",
       summary: "Nós pesquisamos leis, regulamentos e atos dos órgãos fiscais e transformamos tudo em orientação prática para a sua empresa.",
       image: img_2,
-      text: "A regulamentação da reforma está sendo construída em etapas: leis complementares, resoluções do Senado, regulamentos da CBS e do IBS, atos da Receita Federal, do Comitê Gestor do IBS e do Comitê Gestor do Simples Nacional, além de novas regras para os documentos fiscais. Acompanhar esse volume de normas exige dedicação. Na Zambon, nossa equipe pesquisa cada novidade, avalia como ela se aplica ao seu segmento e traduz o conteúdo técnico em decisões claras. Assim, você sabe o que fazer, quando fazer e por quê, sem depender de informações soltas ou desencontradas.",
+      text: "A regulamentação da reforma está sendo construída em etapas: leis complementares, resoluções do Senado, regulamentos da CBS e do IBS, atos da Receita Federal, do Comitê Gestor do IBS e do Comitê Gestor do Simples Nacional, além de novas regras para os documentos fiscais. Acompanhar esse volume de normas exige dedicação.\n\nNa Zambon, nossa equipe pesquisa cada novidade, avalia como ela se aplica ao seu segmento e traduz o conteúdo técnico em decisões claras. Assim, você sabe o que fazer, quando fazer e por quê, sem depender de informações soltas ou desencontradas.",
       points: [
          "Monitoramento da LC 214/2025, da LC 227/2026 e dos novos regulamentos",
          "Análise do enquadramento da sua atividade e de eventuais reduções de alíquota",
@@ -114,7 +114,7 @@ export const reforma_topics: ReformaTopic[] = [
       title: "Impacto no seu negócio",
       summary: "Preços, margens, fluxo de caixa, sistemas e contratos serão afetados. Planejar com antecedência evita surpresas.",
       image: img_3,
-      text: "A troca de tributos altera a forma de calcular o custo e o preço de venda, porque a CBS e o IBS não integram a própria base de cálculo (são cobrados \"por fora\" do preço) e os créditos ficam mais amplos. Dependendo do setor e do volume de compras que geram crédito, a carga tributária pode aumentar ou diminuir; atividades com poucos insumos, como muitos prestadores de serviços, merecem atenção especial. O split payment, que separa o imposto no momento do pagamento eletrônico, será implantado de forma gradual e tende a mudar o fluxo de caixa. Também será preciso adequar o sistema emissor de notas, o cadastro de produtos e serviços e as cláusulas de preço dos contratos de longo prazo.",
+      text: "A troca de tributos altera a forma de calcular o custo e o preço de venda, porque a CBS e o IBS não integram a própria base de cálculo (são cobrados \"por fora\" do preço) e os créditos ficam mais amplos.\n\nDependendo do setor e do volume de compras que geram crédito, a carga tributária pode aumentar ou diminuir; atividades com poucos insumos, como muitos prestadores de serviços, merecem atenção especial.\n\nO split payment, que separa o imposto no momento do pagamento eletrônico, será implantado de forma gradual e tende a mudar o fluxo de caixa. Também será preciso adequar o sistema emissor de notas, o cadastro de produtos e serviços e as cláusulas de preço dos contratos de longo prazo.",
       points: [
          "Revisão da formação de preços e das margens de lucro",
          "Planejamento do fluxo de caixa diante do split payment",
@@ -130,7 +130,7 @@ export const reforma_topics: ReformaTopic[] = [
       title: "Impacto para quem vende ao consumidor final",
       summary: "No varejo e nos serviços ao consumidor, o imposto fica visível na nota e a definição do preço final passa a exigir mais atenção.",
       image: img_4,
-      text: "Para quem vende diretamente ao consumidor, como comércio varejista, bares, restaurantes, padarias e e-commerce, a reforma muda a composição do preço final. A CBS e o IBS são destacados nos documentos fiscais, o que dá ao cliente mais transparência sobre o quanto paga de imposto. Os alimentos da Cesta Básica Nacional têm alíquota zero, e famílias de baixa renda inscritas no CadÚnico, com renda mensal de até meio salário mínimo por pessoa, têm direito à devolução de parte desses tributos (cashback), o que pode influenciar o consumo. Como o consumidor final não aproveita crédito, permanecer no Simples Nacional tradicional pode continuar fazendo sentido nesse mercado, mas cada caso precisa ser simulado.",
+      text: "Para quem vende diretamente ao consumidor, como comércio varejista, bares, restaurantes, padarias e e-commerce, a reforma muda a composição do preço final. A CBS e o IBS são destacados nos documentos fiscais, o que dá ao cliente mais transparência sobre o quanto paga de imposto.\n\nOs alimentos da Cesta Básica Nacional têm alíquota zero, e famílias de baixa renda inscritas no CadÚnico, com renda mensal de até meio salário mínimo por pessoa, têm direito à devolução de parte desses tributos (cashback), o que pode influenciar o consumo.\n\nComo o consumidor final não aproveita crédito, permanecer no Simples Nacional tradicional pode continuar fazendo sentido nesse mercado, mas cada caso precisa ser simulado.",
       points: [
          "Revisão do preço final e da comunicação de preços ao cliente",
          "Destaque da CBS e do IBS nos cupons e notas fiscais",
@@ -147,7 +147,7 @@ export const reforma_topics: ReformaTopic[] = [
       summary: "Quem vende para outras empresas precisa avaliar quanto crédito gera ao cliente, pois isso pode influenciar a decisão de compra.",
       image: img_5,
       image_position: "center 15%", // retrato: mantém o rosto visível no recorte 4:3
-      text: "Nas vendas entre empresas, o crédito passa a ser um diferencial competitivo: o cliente que apura CBS e IBS no regime regular abate do seu imposto o valor pago na compra. Quando ele compra de uma empresa do Simples Nacional, o crédito se limita ao valor de CBS e IBS cobrado dentro do regime unificado, em regra menor. Por isso, a lei permite que a empresa do Simples recolha IBS e CBS pelo regime regular, fora da guia única, gerando crédito integral ao comprador. A escolha vale por semestre, é feita em setembro (para o semestre que começa em janeiro) ou em março (para o que começa em julho) e precisa ser bem calculada, porque pode aumentar a carga da própria empresa. Também é hora de revisar contratos, tabelas de preço e a cadeia de fornecedores, priorizando parceiros que gerem crédito e estejam em dia com as novas obrigações.",
+      text: "Nas vendas entre empresas, o crédito passa a ser um diferencial competitivo: o cliente que apura CBS e IBS no regime regular abate do seu imposto o valor pago na compra. Quando ele compra de uma empresa do Simples Nacional, o crédito se limita ao valor de CBS e IBS cobrado dentro do regime unificado, em regra menor.\n\nPor isso, a lei permite que a empresa do Simples recolha IBS e CBS pelo regime regular, fora da guia única, gerando crédito integral ao comprador. A escolha vale por semestre, é feita em setembro (para o semestre que começa em janeiro) ou em março (para o que começa em julho) e precisa ser bem calculada, porque pode aumentar a carga da própria empresa.\n\nTambém é hora de revisar contratos, tabelas de preço e a cadeia de fornecedores, priorizando parceiros que gerem crédito e estejam em dia com as novas obrigações.",
       points: [
          "Simulação do crédito de CBS e IBS gerado aos seus clientes",
          "Análise da opção do Simples Nacional pelo recolhimento por fora",

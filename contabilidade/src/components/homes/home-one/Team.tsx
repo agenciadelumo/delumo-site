@@ -23,7 +23,7 @@ const Team = () => {
                     <div className="col-lg-5">
                         <div className="team__content-wrap position-sticky">
                             <div className="section__title mb-20">
-                                <span className="sub-title">Profissionais Liberais</span>
+                                <span className="sub-title">Profissionais liberais</span>
                                 <h2 className="title">Profissional liberal? Chegou a hora de virar PJ</h2>
                             </div>
                             <p>Advogados, médicos, dentistas, psicólogos, engenheiros, programadores e fisioterapeutas podem, conforme a atividade e o faturamento, ter uma tributação mais vantajosa atuando como pessoa jurídica. Simulamos os números, cuidamos da abertura da empresa, do enquadramento tributário e de toda a rotina contábil.</p>

@@ -10,7 +10,7 @@ const ContactArea = () => {
                         <div className="team__details-content contact__content-three">
                             <h2 className="name">Fale com a Zambon</h2>
                             <span className="sub-title">Estamos prontos para atender você</span>
-                            <p style={{ textTransform: "none" }}>Tire suas dúvidas, solicite uma proposta ou agende uma conversa com nossos especialistas. Atendemos presencialmente em Erechim e de forma 100% online em todo o Brasil.</p>
+                            <p style={{ textTransform: "none" }}>Tire suas dúvidas, peça uma proposta ou agende uma conversa com a nossa equipe. Atendemos no escritório, em Erechim (RS), e também a distância, por WhatsApp, telefone, e-mail ou videochamada, o que nos permite acompanhar empresas de qualquer cidade do Brasil.</p>
                             <div className="contact__info-list contact__info-list-three">
                                 <div className="contact__info-item contact__info-item-three">
                                     <div className="icon">

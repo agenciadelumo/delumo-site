@@ -25,7 +25,7 @@ const About = () => {
                                     <div className="icon">
                                         <i className="flaticon-document" aria-hidden="true" style={{ fontSize: "52px", lineHeight: 1, color: "var(--tg-color-white-default)", display: "inline-block" }}></i>
                                     </div>
-                                    <span style={{ textTransform: "none" }}>CBS e IBS <br /> até 2033</span>
+                                    <span style={{ textTransform: "none" }}>Transição <br /> até 2033</span>
                                 </div>
                             </div>
                             <div className="shape">
@@ -39,7 +39,9 @@ const About = () => {
                                 <span className="sub-title">{reforma_intro.sub_title}</span>
                                 <h2 className="title">{reforma_intro.title}</h2>
                             </div>
-                            <p style={{ textTransform: "none" }}>{reforma_intro.text}</p>
+                            {reforma_intro.text.split("\n\n").map((para, k) => (
+                                <p key={k} style={{ textTransform: "none" }}>{para}</p>
+                            ))}
                             <ul className="choose__list choose__list-three choose__list-four list-wrap">
                                 {reforma_intro.checklist.map((list, i) => (
                                     <li key={i} style={{ textTransform: "none" }}>
