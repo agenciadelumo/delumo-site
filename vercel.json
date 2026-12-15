@@ -43,6 +43,16 @@
       "source": "/metatrade",
       "destination": "/metatrade/",
       "permanent": false
+    },
+    {
+      "source": "/propostapioneiro",
+      "destination": "/propostacdpioneiro",
+      "permanent": false
+    },
+    {
+      "source": "/propostapioneiro/",
+      "destination": "/propostacdpioneiro",
+      "permanent": false
     }
   ],
   "rewrites": [
