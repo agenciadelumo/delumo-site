@@ -1,0 +1,54 @@
+import Image from "next/image"
+import Link from "next/link"
+import { escala_how_we_help } from "@/data/EscalaData"
+import { whatsappLink } from "@/data/site"
+import { ArrowIcon, CheckIcon } from "@/components/pages/services/shared/CheckList"
+import { WhatsAppIcon } from "@/components/pages/services/shared/icons"
+
+import thumb from "@/assets/img/zambon/gestao.jpg"
+
+// Como a Zambon ajuda (markup choose__area-four do template, com a imagem à direita)
+const HowWeHelp = () => {
+    return (
+        <section className="choose__area-four section-py-140">
+            <div className="container">
+                <div className="row align-items-center justify-content-center">
+                    <div className="col-lg-6 col-md-10 order-lg-2">
+                        <div className="choose__img-four" style={{ marginRight: 0 }}>
+                            <Image src={thumb} alt="Especialista da Zambon orientando a gestão da folha de pagamento" style={{ aspectRatio: "4 / 3", height: "auto" }} sizes="(max-width: 991px) 100vw, 560px" />
+                        </div>
+                    </div>
+                    <div className="col-lg-6">
+                        <div className="choose__content-four" style={{ width: "100%" }}>
+                            <div className="section__title section__title-two mb-25">
+                                <span className="sub-title">Como ajudamos</span>
+                                <h2 className="title">A Zambon cuida da transição com você</h2>
+                            </div>
+                            <p style={{ textTransform: "none", fontWeight: 500, color: "var(--tg-body-color)" }}>Nosso departamento pessoal analisa a realidade da sua empresa e da sua categoria para indicar a escala mais adequada, com segurança jurídica e custo sob controle.</p>
+                            {escala_how_we_help.length > 0 && (
+                                <ul className="choose__list choose__list-three list-wrap" style={{ marginBottom: "35px" }}>
+                                    {escala_how_we_help.map((item, i) => (
+                                        <li key={i} style={{ textTransform: "none" }}>
+                                            <CheckIcon />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: "15px" }}>
+                                <a href={whatsappLink("Olá! Preciso de ajuda para adequar as escalas da minha empresa ao fim da escala 6x1.")} target="_blank" rel="noopener noreferrer" className="tg-btn">Falar no WhatsApp
+                                    <WhatsAppIcon size={16} />
+                                </a>
+                                <Link href="/contato" className="tg-btn black-btn">Fale conosco
+                                    <ArrowIcon />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
+
+export default HowWeHelp

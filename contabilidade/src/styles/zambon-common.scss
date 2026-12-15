@@ -1,0 +1,313 @@
+/* =========================================================
+   Zambon Contabilidade - estilos complementares do "casco"
+   (não altera os SCSS do template; apenas acrescenta)
+   ========================================================= */
+
+/* Botão flutuante de WhatsApp (inferior esquerdo) */
+.whatsapp-float {
+   position: fixed;
+   left: 30px;
+   bottom: 30px;
+   z-index: 99;
+   width: 60px;
+   height: 60px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 50%;
+   background: #25d366;
+   color: #fff;
+   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+   transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+
+   &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #25d366;
+      z-index: -1;
+      animation: whatsappPulse 2.4s ease-out infinite;
+   }
+
+   &:hover,
+   &:focus-visible {
+      color: #fff;
+      background: #1ebe5b;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
+   }
+
+   &:focus-visible {
+      outline: 3px solid rgba(37, 211, 102, 0.5);
+      outline-offset: 3px;
+   }
+
+   @media (max-width: 767.98px) {
+      left: 18px;
+      bottom: 18px;
+      width: 54px;
+      height: 54px;
+
+      & svg {
+         width: 28px;
+         height: 28px;
+      }
+   }
+
+   @media (prefers-reduced-motion: reduce) {
+      &::before {
+         animation: none;
+      }
+   }
+}
+
+/* Com o offcanvas ou o menu mobile aberto, o botão some junto com a página escurecida
+   (os overlays ficam dentro do header, que tem z-index próprio) */
+body:has(.offCanvas__overly.active) .whatsapp-float,
+body:has(.mobile-menu-visible) .whatsapp-float {
+   opacity: 0;
+   visibility: hidden;
+   pointer-events: none;
+}
+
+@keyframes whatsappPulse {
+   0% {
+      transform: scale(1);
+      opacity: 0.55;
+   }
+   70%,
+   100% {
+      transform: scale(1.6);
+      opacity: 0;
+   }
+}
+
+/* Página de erro / 404 (estilos do template presentes só no main.css compilado) */
+.error-area {
+   padding: 130px 0;
+   @media (max-width: 767.98px) {
+      padding: 100px 0;
+   }
+}
+.error-img {
+   text-align: center;
+   width: 648px;
+   max-width: 100%;
+   height: 323px;
+   margin: 0 auto 65px;
+   @media (max-width: 991.98px) {
+      margin-bottom: 40px;
+   }
+   @media (max-width: 767.98px) {
+      margin-bottom: 30px;
+      width: 100%;
+      height: 100%;
+   }
+   & svg {
+      width: 100%;
+      height: 100%;
+      color: var(--tg-theme-primary);
+   }
+}
+.error-content {
+   & .title {
+      margin-bottom: 60px;
+      font-weight: 800;
+      font-size: 40px;
+      letter-spacing: -1px;
+      @media (max-width: 1199.98px) {
+         margin-bottom: 35px;
+         font-size: 35px;
+      }
+      @media (max-width: 767.98px) {
+         font-size: 28px;
+         margin-bottom: 30px;
+         letter-spacing: 0;
+      }
+      & span {
+         display: block;
+         margin-top: 10px;
+         font-size: 20px;
+         font-weight: 500;
+         letter-spacing: 0;
+         color: var(--tg-body-color);
+         line-height: 1.5;
+         @media (max-width: 767.98px) {
+            font-size: 17px;
+         }
+      }
+   }
+   & .tg-button-wrap {
+      display: flex;
+      justify-content: center;
+   }
+}
+
+/* Rodapé: evita que o botão de WhatsApp (esquerda) e o "voltar ao topo" (direita)
+   cubram o copyright e os ícones sociais em telas até 1600px */
+@media (min-width: 576px) and (max-width: 1599.98px) {
+   .footer__bottom {
+      & .copyright__text {
+         padding-left: 75px;
+      }
+      & .footer__social .list-wrap {
+         padding-right: 75px;
+      }
+   }
+}
+/* No mobile o copyright é a última linha: reserva espaço para os botões fixos */
+@media (max-width: 575.98px) {
+   .footer__bottom {
+      padding-bottom: 84px;
+   }
+}
+
+/* Hero (efeito fade): todos os slides com a altura do maior, para o fundo
+   de cada slide preencher o swiper e não sobrar faixa branca embaixo */
+.slider__area .swiper-fade .swiper-slide {
+   height: auto;
+   & > .slider__bg {
+      height: 100%;
+   }
+}
+
+
+/* ---------------------------------------------------------
+   Português do Brasil: o template aplica "text-transform:
+   capitalize" em títulos, botões, parágrafos e menus, o que
+   gera grafias erradas ("Abertura De Empresas"). Os textos já
+   vêm com a capitalização correta nos dados, então aqui o
+   capitalize é neutralizado nos mesmos seletores do template.
+   (Lista gerada a partir dos seletores com capitalize em
+   src/assets/scss; uppercase intencional não é afetado.)
+   --------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+textarea::placeholder,
+input[type=url]::placeholder,
+input[type=email]::placeholder,
+input[type=number]::placeholder,
+input[type=text]::placeholder,
+.select-grp select,
+.tg-btn,
+.tg-text-btn,
+.offCanvas__info-list-item p,
+.offCanvas__content p,
+.breadcrumb__content .breadcrumb span,
+.faq__wrap .accordion-button,
+.section__title .sub-title,
+.section__content p,
+.tgmobile__menu .navigation li > a,
+.tgmobile__menu .navigation ul li ul li > a,
+.tgmenu__navbar-wrap ul li a,
+.tgmenu__navbar-wrap ul li .sub-menu li a,
+.slider__content .sub-title,
+.slider__content-two .sub-title,
+.slider-play-btn,
+.banner__content .sub-title,
+.about__content > p,
+.about__list-item .content p,
+.about__tab-wrap .accordion-button,
+.about__tab-wrap .accordion-body p,
+.about__rating .content span,
+.experience__wrap span,
+.satisfaction__wrap span,
+.counter__item p,
+.counter__content p,
+.counter__content-two p,
+.services__content p,
+.services__content-two p,
+.services__content-three p,
+.services__details-inner-item .content p,
+.sidebar__contact p,
+.choose__content p,
+.choose__content-four > p,
+.choose__list li,
+.experience__wrap-two .text,
+.team__content-wrap p,
+.team__content .title,
+.team__content span,
+.team__details-content > p,
+.team__details-content .skill__wrap > p,
+.project__content .title,
+.project__content span,
+.marquee__item,
+.testimonial__content-wrap p,
+.testimonial__item p,
+.testimonial__item-two > p,
+.testimonial__avatar .content span,
+.cta__contact .content span,
+.cta__content-four p,
+.pricing__content p,
+.blog-post__content-three p,
+.rc-post-item .content .post-title,
+.sidebar__tag-list .list-wrap li a,
+.work__content p,
+.job__item p,
+.job__meta li,
+.job__meta li span,
+.shop__cat-list .form-check-label,
+.shop__top-right select,
+.shop__price-wrap .max-price span,
+.shop__price-wrap .min-price span,
+.shop__content .title,
+.show-more a,
+.customer__form-wrap .title,
+.customer__form-wrap .form-grp select,
+.order__info-wrap > .title,
+.contact__content > p,
+.login__form-wrap .title,
+.footer__content p,
+.footer__link li a,
+.footer__contact p {
+   text-transform: none;
+}
+
+// ===== Vídeo institucional (Edison Zambon) =====
+.about__content-video .video__icon {
+    border: 0;
+    cursor: pointer;
+}
+.zb-video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(25, 36, 69, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    &__inner {
+        position: relative;
+        height: min(88vh, 800px);
+        aspect-ratio: 9 / 16;
+        max-width: 100%;
+        & video {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            background: #192445;
+            object-fit: contain;
+        }
+    }
+    &__close {
+        position: absolute;
+        top: -14px;
+        right: -14px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: #fff;
+        color: #22315E;
+        font-size: 26px;
+        line-height: 1;
+        z-index: 2;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+}

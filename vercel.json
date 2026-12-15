@@ -193,7 +193,7 @@
       ]
     },
     {
-      "source": "/(proposta[a-z0-9]*|orcamentocastelinho|convite|bora|redelius)(/.*)?",
+      "source": "/(proposta[a-z0-9]*|orcamentocastelinho|convite|bora|redelius|contabilidade)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",

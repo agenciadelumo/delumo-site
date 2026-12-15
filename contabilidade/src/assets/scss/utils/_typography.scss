@@ -1,0 +1,45 @@
+
+// Font Family
+$theme-fonts: (
+    body: (
+        font-family: "var(--font-montserrat), 'Montserrat', sans-serif",
+    ),
+    heading: (
+        font-family: "var(--font-raleway), 'Raleway', sans-serif",
+    ),
+    icon: (
+        font-family: '"Font Awesome 5 Free"',
+    )
+);
+
+
+// Font Size
+$font-size: (
+    body: (
+        font-size: 16px,
+    ),
+);
+
+
+// Line Height
+$theme-lh: (
+    body: (
+        line-height: 1.7,
+    ),
+    heading: (
+        line-height: 1.2,
+    ),
+);
+
+
+// Font Weight
+$font-weight: (
+    fw: (
+        extra-bold: 800,
+        bold: 700,
+        semi-bold: 600,
+        medium: 500,
+        regular: 400,
+        light: 300,
+    ),
+);

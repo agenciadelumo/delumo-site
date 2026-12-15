@@ -1,0 +1,69 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const handler = require("../api/zambon-contato.js");
+
+const valid = {
+  nome: "Maria da Silva",
+  email: "maria@example.com",
+  telefone: "(54) 99999-8888",
+  servico: "Deixar de Ser MEI",
+  mensagem: "Quero sair do MEI no próximo ano.",
+};
+
+function call(req) {
+  return new Promise((resolve) => {
+    const res = {
+      headers: {},
+      setHeader(k, v) { this.headers[k] = v; },
+      status(code) { this.code = code; return this; },
+      json(body) { resolve({ code: this.code, body }); },
+      send(body) { resolve({ code: this.code, body }); },
+    };
+    handler({ query: {}, headers: {}, ...req }, res);
+  });
+}
+
+test("zambon: valida e normaliza uma mensagem completa", () => {
+  const c = handler.validate({ ...valid, email: " Maria@Example.com " });
+  assert.equal(c.email, "maria@example.com");
+  assert.equal(c.servico, "Deixar de Ser MEI");
+});
+
+test("zambon: recusa dados incompletos ou serviço desconhecido", () => {
+  assert.throws(() => handler.validate({ ...valid, nome: "A" }), /nome/);
+  assert.throws(() => handler.validate({ ...valid, email: "x@" }), /e-mail/);
+  assert.throws(() => handler.validate({ ...valid, telefone: "123" }), /telefone/);
+  assert.throws(() => handler.validate({ ...valid, servico: "Outra coisa" }), /serviço/);
+  assert.throws(() => handler.validate({ ...valid, mensagem: "oi" }), /mensagem/);
+});
+
+test("zambon: aceita delumo.com.br e URLs de teste da Vercel, recusa outras origens", () => {
+  assert.ok(handler.allowedOrigin("https://www.delumo.com.br"));
+  assert.ok(handler.allowedOrigin("https://delumo-site-git-contabilidade-delumo.vercel.app"));
+  assert.ok(!handler.allowedOrigin("https://delumo-site-git-x-delumo.vercel.app.evil.com"));
+  assert.ok(!handler.allowedOrigin("https://evil.example"));
+  assert.ok(!handler.allowedOrigin(undefined));
+});
+
+test("zambon: bloqueia origem externa, listagem sem chave e métodos não suportados", async () => {
+  const post = await call({ method: "POST", headers: { origin: "https://evil.example" }, body: valid });
+  assert.equal(post.code, 403);
+  assert.equal((await call({ method: "GET" })).code, 401);
+  assert.equal((await call({ method: "PUT" })).code, 405);
+});
+
+test("zambon: honeypot responde sucesso sem gravar e sem banco informa indisponibilidade", async () => {
+  const saved = { ...process.env };
+  delete process.env.ZAMBON_DATABASE_URL; delete process.env.DATABASE_URL; delete process.env.CASTELINHO_DATABASE_URL;
+  try {
+    const origin = "https://www.delumo.com.br";
+    const bot = await call({ method: "POST", headers: { origin }, body: { ...valid, empresa_site: "spam.com" } });
+    assert.equal(bot.code, 201);
+    const off = await call({ method: "POST", headers: { origin }, body: valid });
+    assert.equal(off.code, 503);
+    const status = await call({ method: "GET", query: { action: "status" } });
+    assert.deepEqual(status.body, { configured: false });
+  } finally {
+    Object.assign(process.env, saved);
+  }
+});

@@ -1,0 +1,43 @@
+// Paleta oficial Zambon Contabilidade (manual de identidade visual):
+// #3E7CBE azul · #22315E azul-marinho · #192445 marinho escuro · #D4D3D3 cinza · #FFFFFF
+$colors: (
+    body: (
+        color: #585d6e,
+    ),
+    heading: (
+        color: #22315E,
+    ),
+    theme: (
+        primary: #3E7CBE,
+        secondary: #22315E,
+    ),
+    color: (
+        blue-light: #22315E,
+        blue-light-2: #5A93D0,
+        blue-light-3: #3E7CBE,
+        blue-light-4: #2B3C70,
+        yellow-light: #FFBA25,
+        white-default: #ffffff,
+        gray-1: #EEF3F9,
+        gray-2: #f5f6f7,
+        gray-3: #F3F4FB,
+        gray-4: #E3EBF5,
+        gray-5: #bec2d4,
+        gray-6: #AFB3C8,
+        gray-7: #E6EBF2,
+        gray-8: #7D8AA8,
+        dark: #121212,
+        dark-2: #192445,
+        dark-3: #192445,
+    ),
+    border: (
+        1: #5E6A8C,
+        2: #e0e2ea,
+        3: #DEDEDE,
+        4: #dee1e3,
+        5: #D0D0E5,
+        6: #BDBDBD,
+        7: #B5CBE5,
+        8: #e0e1e9,
+    )
+);
