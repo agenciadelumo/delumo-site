@@ -18,9 +18,12 @@ const site = {
       city: "Erechim",
       state: "RS",
       full: "Rua Itália, 169, sala 04 - Erechim/RS",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+It%C3%A1lia+169+Erechim+RS",
+      // Ponto exato do escritório (coordenadas informadas pelo cliente)
+      lat: -27.6335810,
+      lng: -52.2762917,
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=-27.6335810%2C-52.2762917",
       mapsEmbed:
-         "https://maps.google.com/maps?q=Rua%20It%C3%A1lia%2C%20169%2C%20Erechim%20-%20RS&t=&z=16&ie=UTF8&iwloc=&output=embed",
+         "https://maps.google.com/maps?q=-27.6335810%2C-52.2762917%20(Zambon%20Contabilidade)&t=&z=17&ie=UTF8&iwloc=&output=embed",
    },
    phone: "(54) 98400-8909",
    phoneHref: "tel:+5554984008909",

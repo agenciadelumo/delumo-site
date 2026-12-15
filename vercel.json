@@ -126,7 +126,7 @@
     },
     {
       "source": "/contabilidade/:path*",
-      "destination": "/contabilidade/404.html"
+      "destination": "/contabilidade/404"
     }
   ],
   "headers": [
