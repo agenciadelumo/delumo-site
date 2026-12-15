@@ -93,6 +93,20 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 /* Cartões */
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
 @media (max-width:900px){.grid-3{grid-template-columns:minmax(0,1fr)}}
+
+/* Banner da plataforma */
+.banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(360px,42vw,580px);margin:clamp(40px,5vw,56px) 0 0;background:var(--ink);color:#fff;--brand:var(--amarelo)}
+.banner img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,17,17,.9) 0%,rgba(17,17,17,.62) 36%,rgba(17,17,17,0) 62%)}
+.banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--amarelo)}
+.banner figcaption{width:100%;padding-block:clamp(32px,5vw,64px)}
+.banner h3{font:800 clamp(28px,3.6vw,46px)/1.08 var(--display);letter-spacing:-.02em;max-width:14ch;margin-top:14px;color:#fff}
+.banner figcaption > p:last-child{font:400 clamp(16px,1.4vw,19px)/1.5 var(--body);color:#D9D9D2;max-width:34ch;margin-top:14px}
+@media (max-width:640px){
+  .banner{min-height:480px}
+  .banner img{object-position:72% 20%}
+  .banner::before{background:linear-gradient(0deg,rgba(17,17,17,.94) 0%,rgba(17,17,17,.7) 38%,rgba(17,17,17,0) 68%)}
+}
 .card{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px}
 .card h3{font-size:20px}
 .card p{color:var(--muted);margin-top:8px;font-size:16px;line-height:1.5}
@@ -191,7 +205,8 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   .stats b{color:#8A6800}.stats span{color:#45453F}.stats,.stats li,.stats li + li{border-color:#E2E2DC}
   .total{position:static;background:#fff;color:#111;border:1px solid #E2E2DC;border-top:3px solid #8A6800}
   .total small{color:#8A6800}.total p,.total li{color:#45453F}.total li b{color:#111}.total li{border-color:#E2E2DC}
-  .acc details,.card,.panel,.level{break-inside:avoid}
+  .acc details,.card,.panel,.level,.banner{break-inside:avoid}
+  .banner{min-height:260px}
   .acc .pm{display:none}
   h2,h3{break-after:avoid}
   .contacts,.contacts a,.legal{color:#111}
@@ -414,6 +429,16 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     <p class="kicker">03 / Acompanhamento</p>
     <h2 id="t-plataforma">Uma plataforma simples<span class="g">de acompanhamento.</span></h2>
     <p class="lead">Reúne as aulas, as avaliações e as notas de cada aluno do curso Assistente Técnico de Qualidade. Funciona nos principais navegadores e tem validade de 1 ano, inclusa no projeto.</p>
+  </div>
+  <figure class="banner">
+    <img src="plataforma-1600.webp" srcset="plataforma-900.webp 900w, plataforma-1600.webp 1600w, plataforma-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Assistente técnico de qualidade de braços cruzados diante de prateleiras de baterias">
+    <figcaption class="wrap">
+      <p class="kicker">Plataforma de treinamentos</p>
+      <h3>Curso Assistente Técnico de Qualidade</h3>
+      <p>Aulas, avaliações e notas de cada aluno em um só lugar.</p>
+    </figcaption>
+  </figure>
+  <div class="wrap">
     <div class="grid-3">
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
