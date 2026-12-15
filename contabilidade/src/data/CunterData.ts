@@ -1,10 +1,13 @@
 import site, { yearsOfExperience } from "./site";
+import service_data from "./ServiceData";
+import { home_segments } from "./HomeData";
 
 // Contadores da página inicial (e da página Quem Somos).
-// A Zambon não divulga números de clientes/projetos: usamos apenas fatos verificáveis
-// (ano de fundação, anos de experiência, quantidade de serviços, segmentos e profissões
-// destacados no briefing). Se o cliente fornecer métricas reais (ex.: empresas atendidas),
-// troque aqui. // TODO: confirmar com o cliente se deseja exibir números de clientes atendidos.
+// A Zambon não divulga números de clientes/projetos: usamos apenas fatos verificáveis e sem
+// repetição (anos de experiência, canais de atendimento, ano de fundação, quantidade de serviços,
+// profissões e segmentos destacados no site, fim da transição da Reforma Tributária — EC 132/2023).
+// Nada de percentuais ou "+" que exagerem os números.
+// TODO: pedir ao cliente o número real de empresas atendidas antes de criar um contador de clientes.
 
 export interface CounterDataType {
     id: number;
@@ -21,21 +24,19 @@ const counter_data: CounterDataType[] = [
         id: 1,
         page: "home_1",
         count: yearsOfExperience(),
-        suffix: "+",
         title: "Anos de experiência",
     },
     {
         id: 2,
         page: "home_1",
-        count: 100,
-        suffix: "%",
-        title: "Atendimento digital",
+        count: 7, // profissões liberais em destaque (Team.tsx / TeamData.ts)
+        title: "Profissões liberais em destaque",
     },
     {
         id: 3,
         page: "home_1",
-        count: 9, // quantidade de serviços em src/data/ServiceData.ts
-        title: "Soluções contábeis",
+        count: 5, // os mesmos canais citados na página de contato (ContactArea.tsx): escritório, WhatsApp, telefone, e-mail e videochamada
+        title: "Canais de atendimento",
     },
 
     // home2_1: faixa azul com ícones (4 itens)
@@ -49,20 +50,21 @@ const counter_data: CounterDataType[] = [
     {
         id: 2,
         page: "home2_1",
-        count: 7, // profissões liberais citadas no briefing
-        title: "Profissões liberais em destaque",
+        count: service_data.length,
+        title: "Serviços contábeis",
     },
     {
         id: 3,
         page: "home2_1",
-        count: 5, // atendimento de segunda a sexta
-        title: "Dias de atendimento por semana (seg. a sex.)",
+        count: home_segments.length, // segmentos em destaque (mesma lista da faixa do Brand.tsx)
+        title: "Segmentos em destaque",
     },
     {
         id: 4,
         page: "home2_1",
-        count: 5, // segmentos em destaque no briefing
-        title: "Segmentos em destaque",
+        count: 2033,
+        static: true,
+        title: "Fim da transição da Reforma Tributária",
     },
 ];
 

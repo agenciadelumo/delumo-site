@@ -41,17 +41,17 @@ const FooterOne = () => {
             </div>
             <div className="footer__top">
                <div className="row">
-                  <div className="col-lg-4 col-md-5 col-sm-6">
+                  <div className="col-lg-4 col-md-12">
                      <div className="footer__widget">
                         <div className="footer__logo">
                            <Link href="/"><Image src={logo} alt="Zambon Contabilidade" className="zb-logo" style={{ width: "auto", height: "52px" }} /></Link>
                         </div>
                         <div className="footer__content">
-                           <p style={{ textTransform: "none" }}>Uma contabilidade além do convencional. Desde {site.foundedYear}, ao lado de empresas e empreendedores, com atendimento próximo, proativo e 100% digital.</p>
+                           <p style={{ textTransform: "none" }}>Uma contabilidade além do convencional. Desde {site.foundedYear}, ao lado de empresas e empreendedores, com atendimento próximo, proativo, presencial e on-line.</p>
                         </div>
                      </div>
                   </div>
-                  <div className="col-lg-2 col-md-3 col-6">
+                  <div className="col-lg-2 col-md-4 col-6">
                      <div className="footer__widget">
                         <h4 className="footer__widget-title">Institucional</h4>
                         <ul className="list-wrap footer__link">
@@ -75,7 +75,7 @@ const FooterOne = () => {
                         </ul>
                      </div>
                   </div>
-                  <div className="col-lg-3 col-md-4 col-sm-6">
+                  <div className="col-lg-3 col-md-4">
                      <div className="footer__widget">
                         <h4 className="footer__widget-title">Contato</h4>
                         <div className="footer__contact">

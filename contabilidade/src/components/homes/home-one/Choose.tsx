@@ -5,10 +5,10 @@ import shape from "@/assets/img/images/choose_shape.png"
 import bg_img from "@/assets/img/slider/slider_bg01.jpg"
 
 const list_data: string[] = [
-    "Atendimento personalizado",
-    "Conta digital e notas integradas",
-    "Equipe preparada e atualizada",
-    "Economia e crescimento seguro",
+    "Escritório em Erechim desde 2010",
+    "Atendimento presencial, por WhatsApp e on-line",
+    "Portal do Cliente para documentos e guias",
+    "Contato direto com quem cuida da sua empresa",
 ];
 
 const Choose = () => {
@@ -23,9 +23,9 @@ const Choose = () => {
                                     <div className="choose__content">
                                         <div className="section__title white-title mb-15">
                                             <span className="sub-title">Por que escolher a Zambon?</span>
-                                            <h2 className="title">A parceira ideal para o sucesso da sua empresa</h2>
+                                            <h2 className="title">Uma parceira para o crescimento da sua empresa</h2>
                                         </div>
-                                        <p>Unimos tecnologia, experiência e atendimento humano para que você tenha tranquilidade com as obrigações e mais tempo para fazer o seu negócio crescer.</p>
+                                        <p>Unimos a experiência de um escritório local, presente em Erechim desde 2010, a ferramentas digitais que simplificam a rotina: você envia documentos, recebe guias e acompanha relatórios sem sair da empresa e, quando precisar, conversa pessoalmente com a nossa equipe.</p>
                                         <Link href="/contato" className="tg-btn white-btn">Fale com a Zambon
                                             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

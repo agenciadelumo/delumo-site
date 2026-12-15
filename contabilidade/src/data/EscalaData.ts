@@ -49,8 +49,8 @@ export const escala_intro = {
    title: "Fim da escala 6x1: sua empresa está pronta?", // título forte para o banner da home e o topo da página
    text: "A Emenda Constitucional nº 141/2026 acabou com a escala 6x1 como regra geral. A partir de 16 de dezembro de 2026, todo empregado tem direito a dois dias de descanso semanal remunerado e a jornada máxima cai de 44 para 42 horas semanais; a partir de 16 de dezembro de 2027, o limite passa a 40 horas. O salário não pode ser reduzido, e o limite de 8 horas diárias continua: jornadas diárias maiores dependem de acordo de compensação nos termos da convenção coletiva ou da lei. Escalas como a 5x2 e a 4x2 ganham espaço, mas cada mudança afeta custos, quadro de pessoal e convenções coletivas. A Zambon ajuda sua empresa a fazer essa transição com segurança.",
    highlight: "Simule o impacto da nova jornada na sua folha", // frase curta de chamada (ex.: para o botão / banner)
-   seo_title: "Fim da escala 6x1: escala 6x1 x 4x2 | Zambon Contabilidade",
-   seo_description: "EC 141/2026: fim da escala 6x1, duas folgas semanais e jornada de 42h a partir de 16/12/2026 e de 40h a partir de 16/12/2027. Compare as escalas 6x1 e 4x2 e adeque folha e eSocial com a Zambon.",
+   seo_title: "Fim da escala 6x1: compare 6x1 e 4x2 | Zambon Contabilidade",
+   seo_description: "EC 141/2026: fim da escala 6x1, duas folgas semanais e jornada de 42h a partir de 16/12/2026 (40h em 16/12/2027). Adeque escalas, folha e eSocial.",
 };
 
 export const escala_comparison: EscalaColumn[] = [

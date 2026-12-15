@@ -15,7 +15,7 @@ const About = () => {
                         <div className="about__img" data-sal="slide-up" data-sal-duration="700" data-sal-delay="100">
                             <Image src={img_1} alt="Profissionais reunidos ao redor de um notebook analisando as informações de uma empresa" className="main-img" />
                             <div className="experience__wrap">
-                                <h2 className="count">{yearsOfExperience()} <span>+</span></h2>
+                                <h2 className="count">{yearsOfExperience()}</h2>
                                 <span className="text">Anos de <br /> experiência</span>
                             </div>
                             <Image src={shape} alt="" aria-hidden="true" className="shape rotateme" />
@@ -24,7 +24,7 @@ const About = () => {
                     <div className="col-lg-8">
                         <div className="about__content">
                             <div className="section__title mb-15">
-                                <span className="sub-title">Quem Somos nós?</span>
+                                <span className="sub-title">Quem somos</span>
                                 <h2 className="title">Uma contabilidade além do convencional.</h2>
                             </div>
                             <p>Desde 2010, oferecemos conhecimento e experiência aos nossos clientes com uma abordagem proativa e inovadora, que vai além das expectativas convencionais da contabilidade. Trabalhamos de perto com cada empresa, conhecendo suas necessidades, metas e visões de futuro, para antecipar demandas, identificar soluções e garantir um crescimento sustentável.</p>

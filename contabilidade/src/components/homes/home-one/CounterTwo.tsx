@@ -58,7 +58,7 @@ const CounterTwo = () => {
             <div className="container">
                 <div className="row gutter-y-30 justify-content-center">
                     {counter_data.map((item) => (
-                        <div key={item.id} className="col-lg-3 col-md-4 col-6">
+                        <div key={item.id} className="col-lg-3 col-md-3 col-6">
                             <div className="counter__item-two">
                                 <div className="counter__icon">
                                     {item.icon}

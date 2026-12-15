@@ -4,6 +4,7 @@ import Wrapper from "@/layouts/Wrapper";
 
 export const metadata: Metadata = {
    title: "Página não encontrada",
+   description: "A página procurada não existe. Volte ao início ou fale com a Zambon Contabilidade.",
    robots: { index: false, follow: true },
 };
 

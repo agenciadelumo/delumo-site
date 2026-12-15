@@ -21,7 +21,7 @@ const from_reforma = (page: string, cols?: string[]): ProjectDataType[] =>
         id: topic.id,
         page,
         thumb: topic.image,
-        alt: `Imagem ilustrativa do destaque da Reforma Tributária: ${topic.title}`,
+        alt: topic.title,
         title: topic.title,
         designation: topic.tag,
         link: `/reforma-tributaria#${topic.slug}`,

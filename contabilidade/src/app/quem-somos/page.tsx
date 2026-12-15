@@ -1,15 +1,16 @@
 import About from "@/components/pages/about";
 import Wrapper from "@/layouts/Wrapper";
 import type { Metadata } from "next";
+import { shareMetadata } from "@/data/site";
 
 const description =
-  "Desde 2010, a Zambon Contabilidade oferece uma contabilidade além do convencional, com atendimento próximo, proativo e inovador. Erechim-RS.";
+  "Escritório de contabilidade em Erechim-RS desde 2010, conduzido pelo sócio-proprietário Edison Zambon. Atendimento próximo, presencial e on-line.";
 
 export const metadata: Metadata = {
   title: "Quem Somos",
   description,
   alternates: { canonical: "/quem-somos" },
-  openGraph: { title: "Quem Somos | Zambon Contabilidade", description, url: "/quem-somos" },
+  ...shareMetadata("Quem Somos | Zambon Contabilidade", description, "/quem-somos"),
 };
 
 const page = () => {

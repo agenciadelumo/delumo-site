@@ -55,8 +55,8 @@ const ServiceSidebar = ({ service }: { service: ServiceItem }) => {
                         </div>
                         <div className="content">
                             <span style={{ textTransform: "none" }}>Ligue ou chame no WhatsApp</span>
-                            {/* Quebra só entre o DDD e o número (nunca no hífen) */}
-                            <a href={site.phoneHref} style={{ fontSize: "26px" }}>{site.phone.split(" ")[0]} <strong style={{ whiteSpace: "nowrap", fontWeight: "inherit" }}>{site.phone.split(" ").slice(1).join(" ")}</strong></a>
+                            {/* Número inteiro numa linha só; o tamanho da fonte fica no zambon-common.scss */}
+                            <a href={site.phoneHref}><span style={{ whiteSpace: "nowrap" }}>{site.phone}</span></a>
                         </div>
                     </div>
                     <a href={whatsappLink(service.whatsapp_message)} target="_blank" rel="noopener noreferrer" className="tg-btn">Falar no WhatsApp
@@ -65,7 +65,7 @@ const ServiceSidebar = ({ service }: { service: ServiceItem }) => {
                 </div>
             </div>
             <div className="sidebar__widget">
-                <h2 className="widget__title">Acesso Rápido</h2>
+                <h2 className="widget__title">Acesso rápido</h2>
                 <div className="sidebar__brochure">
                     <a href={site.panelUrl} target="_blank" rel="noopener noreferrer">
                         <span className="icon">

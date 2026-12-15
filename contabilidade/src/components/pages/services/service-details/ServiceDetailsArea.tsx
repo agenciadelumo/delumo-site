@@ -4,13 +4,19 @@ import CheckList from "../shared/CheckList";
 import FaqAccordion from "../shared/FaqAccordion";
 import { badgeStyle } from "../shared/badgeStyle";
 import type { ServiceItem } from "@/data/ServiceData";
+import site, { whatsappLink } from "@/data/site";
+import { WhatsAppIcon } from "../shared/icons";
 
 // Ícones existentes do template para os 2 cards de benefícios.
 const benefit_icons = ["flaticon-profit-margin", "flaticon-test"];
 
+// Botões com rótulos longos: permitem quebra de linha no celular (mesmo ajuste usado na página da Escala 6x1).
+const ctaStyle = { textTransform: "none" as const, whiteSpace: "normal" as const, maxWidth: "100%", height: "auto", minHeight: "50px", lineHeight: 1.3 };
+
 const ServiceDetailsArea = ({ service }: { service: ServiceItem }) => {
     const benefits = service.benefits ?? [];
     const faqs = service.faqs ?? [];
+    const steps = service.steps ?? [];
 
     return (
         <section className="services__details-area section-py-120">
@@ -19,7 +25,7 @@ const ServiceDetailsArea = ({ service }: { service: ServiceItem }) => {
                     <div className="col-lg-8 order-0 order-lg-2">
                         <div className="services__details-wrap">
                             <div className="services__details-thumb">
-                                <Image src={service.thumb} alt={`${service.title} - Zambon Contabilidade`} priority sizes="(max-width: 991px) 100vw, 856px" />
+                                <Image src={service.thumb} alt={service.thumb_alt} priority sizes="(max-width: 991px) 100vw, 856px" />
                             </div>
                             <div className="services__details-content">
                                 {service.badge && (
@@ -30,13 +36,32 @@ const ServiceDetailsArea = ({ service }: { service: ServiceItem }) => {
                                 {(service.paragraphs ?? []).map((paragraph, i) => (
                                     <p key={i}>{paragraph}</p>
                                 ))}
+                                {steps.length > 0 && (
+                                    <>
+                                        <h2 className="title-two">Como funciona</h2>
+                                        {/* Etapas no visual dos cards do cronograma da Reforma Tributária (counter__item-four) */}
+                                        <ol className="row gutter-y-30 list-wrap mb-40">
+                                            {steps.map((step, i) => (
+                                                <li key={i} className="col-md-6">
+                                                    <div className="counter__item-four h-100">
+                                                        <div className="counter__content-two" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+                                                            <h3 className="title">{step.title}</h3>
+                                                            <p style={{ textTransform: "none" }}>{step.desc}</p>
+                                                            <span className="count" aria-hidden="true" style={{ marginTop: "auto", fontSize: "36px" }}>{String(i + 1).padStart(2, "0")}</span>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            ))}
+                                        </ol>
+                                    </>
+                                )}
                                 <CheckList items={service.checklist ?? []} />
                                 {service.benefits_title && <h2 className="title-two">{service.benefits_title}</h2>}
                                 {service.benefits_text && <p>{service.benefits_text}</p>}
                                 {benefits.length > 0 && (
                                     <div className="services__details-inner">
                                         <div className="thumb" style={{ alignSelf: "stretch" }}>
-                                            <Image src={service.benefit_img} alt={`Benefícios do serviço de ${service.title}`} sizes="(max-width: 767px) 100vw, 400px" style={{ height: "100%", objectFit: "cover" }} />
+                                            <Image src={service.benefit_img} alt="" sizes="(max-width: 767px) 100vw, 400px" style={{ objectFit: "cover" }} />
                                         </div>
                                         <div className="services__details-inner-item-wrap">
                                             {benefits.map((benefit, i) => (
@@ -53,6 +78,13 @@ const ServiceDetailsArea = ({ service }: { service: ServiceItem }) => {
                                         </div>
                                     </div>
                                 )}
+                                {/* Ação dentro do conteúdo: no celular a barra lateral só aparece depois das perguntas frequentes */}
+                                <div className="d-flex flex-wrap align-items-center gap-3 mt-40">
+                                    <a href={whatsappLink(service.whatsapp_message)} target="_blank" rel="noopener noreferrer" className="tg-btn" style={ctaStyle}>{service.cta_label}
+                                        <WhatsAppIcon size={16} />
+                                    </a>
+                                    <a href={site.phoneHref} className="tg-btn black-btn" style={ctaStyle}>Ligar: {site.phone}</a>
+                                </div>
                             </div>
                             <FaqAccordion title="Perguntas frequentes" items={faqs} />
                         </div>

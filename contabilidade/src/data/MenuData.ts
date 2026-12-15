@@ -30,7 +30,7 @@ const menu_data: MenuItem[] = [
       title: "Serviços",
       link: "/servicos",
       sub_menus: [
-         { link: "/servicos", title: "Todos os Serviços" },
+         { link: "/servicos", title: "Todos os serviços" },
          ...service_data.map((item) => ({ link: `/servicos/${item.slug}`, title: item.title })),
       ],
    },

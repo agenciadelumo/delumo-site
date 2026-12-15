@@ -58,6 +58,11 @@ export interface ServiceBenefit {
    desc: string;
 }
 
+export interface ServiceStep {
+   title: string;
+   desc: string;
+}
+
 export interface ServiceItem {
    id: number;
    slug: string; // rota: /servicos/[slug]
@@ -67,15 +72,18 @@ export interface ServiceItem {
    badge?: string; // selo opcional (ex.: "Novo | Recomendado")
    desc: string; // resumo para os cards (até ~150 caracteres)
    thumb: StaticImageData; // imagem principal da página de detalhes
+   thumb_alt: string; // descrição da foto principal (acessibilidade e compartilhamento)
    benefit_img: StaticImageData; // imagem do bloco de benefícios
    heading: string; // título H2 da página de detalhes
    lead: string; // parágrafo de destaque (negrito) logo abaixo do título
    paragraphs: string[]; // 1 a 2 parágrafos de texto corrido
+   steps?: ServiceStep[]; // opcional: "Como funciona", de 3 a 5 etapas em ordem
    checklist: string[]; // 4 itens com check (entregas / o que está incluso)
    benefits_title: string; // título do bloco de benefícios
    benefits_text: string; // texto do bloco de benefícios
    benefits: ServiceBenefit[]; // exatamente 2 benefícios (cards com ícone)
-   faqs: ServiceFaq[]; // 4 a 5 perguntas frequentes
+   faqs: ServiceFaq[]; // perguntas frequentes (o acordeão exibe quantas houver)
+   cta_label: string; // texto do botão de ação exibido no conteúdo da página do serviço
    whatsapp_message: string; // mensagem pré-preenchida do WhatsApp para este serviço
    seo_title: string;
    seo_description: string;
@@ -87,14 +95,33 @@ const service_data: ServiceItem[] = [
       slug: "contabilidade-completa",
       icon: "flaticon-document",
       title: "Contabilidade Completa",
-      desc: "Entrega das guias, livro digital e todos os registros contábeis da sua empresa, com prazos cumpridos e informação clara para decidir.",
+      desc: "Registros contábeis, guias de impostos e livros digitais da sua empresa em dia, com prazos acompanhados e informação clara para decidir.",
       thumb: img_gestao,
+      thumb_alt: "Profissionais analisando gráficos e relatórios financeiros impressos ao lado de um notebook",
       benefit_img: img_dashboard,
       heading: "Contabilidade completa para sua empresa crescer com segurança",
       lead: "Cuidamos de toda a rotina contábil do seu negócio: registros contábeis, guias de impostos e livros digitais entregues em dia, para você se concentrar no que realmente importa — vender, atender bem e crescer.",
       paragraphs: [
          "Na Zambon Contabilidade, cada lançamento é feito com método e conferência. Registramos todas as movimentações da empresa, conciliamos as contas bancárias, apuramos os tributos e enviamos as guias de pagamento com antecedência, sempre com valores e vencimentos claros. Nada de surpresa no fim do mês.",
          "Também cuidamos da escrituração contábil exigida pela legislação — com o Livro Diário e o Livro Razão em formato digital e a ECD (SPED Contábil), quando a empresa é obrigada a entregá-la —, além de balancetes, balanço patrimonial e DRE. São esses relatórios que mostram, de forma simples, quanto a sua empresa fatura, gasta e lucra, e que bancos, parceiros e órgãos públicos pedem justamente quando você mais precisa.",
+      ],
+      steps: [
+         {
+            title: "Você envia os documentos",
+            desc: "Notas, extratos e comprovantes chegam pelo Portal do Cliente ou pelos nossos canais; integrações bancárias reduzem o trabalho manual.",
+         },
+         {
+            title: "Nós registramos e apuramos",
+            desc: "Fazemos os lançamentos, a conciliação bancária e a apuração dos impostos do mês.",
+         },
+         {
+            title: "Guias com antecedência",
+            desc: "Você recebe as guias com valores e vencimentos explicados, a tempo de organizar o caixa.",
+         },
+         {
+            title: "Obrigações e relatórios",
+            desc: "Entregamos as declarações exigidas e disponibilizamos balancetes, balanço e DRE para apoiar suas decisões.",
+         },
       ],
       checklist: [
          "Registros contábeis e conciliação bancária mensal",
@@ -106,8 +133,8 @@ const service_data: ServiceItem[] = [
       benefits_text: "Com a contabilidade em dia, sua empresa evita multas, mantém as certidões regulares e ganha uma visão real dos números — a base para pedir crédito, negociar com fornecedores e planejar o próximo passo.",
       benefits: [
          {
-            title: "Prazos sempre cumpridos",
-            desc: "Acompanhamos o calendário de obrigações e enviamos guias e documentos com antecedência, sem correria e sem multa por atraso.",
+            title: "Prazos sob controle",
+            desc: "Acompanhamos o calendário de obrigações e enviamos guias e documentos com antecedência, para evitar correria e multas por atraso.",
          },
          {
             title: "Números claros e confiáveis",
@@ -115,6 +142,10 @@ const service_data: ServiceItem[] = [
          },
       ],
       faqs: [
+         {
+            question: "Para quem é a contabilidade completa?",
+            answer: "Para microempresas, empresas de pequeno e médio porte e profissionais que atuam como pessoa jurídica (no comércio, na prestação de serviços, em bares e restaurantes, no e-commerce ou em consultórios e escritórios) e que querem a rotina contábil e fiscal em dia, com alguém próximo para orientar.",
+         },
          {
             question: "O que está incluído na contabilidade completa?",
             answer: "Os registros contábeis de todas as movimentações, a conciliação bancária, a apuração dos impostos com envio das guias, os livros digitais (Livro Diário e Livro Razão), a ECD quando obrigatória — empresas do Simples Nacional, por exemplo, são dispensadas dela — e os demonstrativos, como balancete, balanço patrimonial e DRE. O escopo é ajustado ao porte e ao regime tributário da sua empresa.",
@@ -133,9 +164,19 @@ const service_data: ServiceItem[] = [
          },
          {
             question: "Vocês atendem empresas de outras cidades?",
-            answer: "Sim. Nosso escritório fica em Erechim (RS), mas o atendimento é digital, o que nos permite acompanhar empresas de outras cidades com a mesma proximidade e agilidade.",
+            answer: "Sim. Nosso escritório fica em Erechim (RS), onde atendemos presencialmente, e acompanhamos empresas de outras cidades de forma on-line, com o mesmo cuidado e agilidade.",
+         },
+         {
+            question: "O que fica por minha conta e o que fica com a Zambon?",
+            answer: "Você emite as notas fiscais, envia os documentos do mês (notas de compra, extratos e comprovantes) e paga as guias. A Zambon faz os registros contábeis, a conciliação, a apuração dos impostos, as guias, as declarações obrigatórias e os relatórios, e avisa você sobre prazos e pendências.",
+         },
+         // TODO: confirmar com o cliente se a folha entra no mesmo contrato ou é cobrada à parte.
+         {
+            question: "A Zambon cuida da folha de pagamento e do pró-labore?",
+            answer: "Sim. Cuidamos da folha de pagamento, do pró-labore dos sócios, dos encargos e das informações ao eSocial. Na proposta, deixamos claro o que entra no seu contrato, conforme o número de funcionários.",
          },
       ],
+      cta_label: "Quero a contabilidade da minha empresa em dia",
       whatsapp_message: "Olá! Gostaria de saber mais sobre o serviço de Contabilidade Completa da Zambon.",
       seo_title: "Contabilidade Completa | Zambon Contabilidade",
       seo_description: "Registros contábeis, guias de impostos, Livro Diário, Razão e ECD (quando obrigatória) em dia. Contabilidade completa com atendimento próximo e digital.",
@@ -148,12 +189,31 @@ const service_data: ServiceItem[] = [
       badge: "Novo | Recomendado",
       desc: "Avaliação preventiva de passivos e diagnóstico de riscos operacionais, tributários e financeiros antes que virem prejuízo.",
       thumb: img_company,
+      thumb_alt: "Consultor conversando com clientes em uma reunião de trabalho",
       benefit_img: img_mesa,
       heading: "Análise de riscos: descubra os problemas antes que virem prejuízo",
       lead: "Uma avaliação preventiva que revela passivos ocultos e pontos frágeis nas áreas tributária, trabalhista, operacional e financeira da sua empresa — com um plano claro para corrigir cada um deles.",
       paragraphs: [
          "Muitos prejuízos começam pequenos: um imposto calculado de forma errada, uma obrigação acessória esquecida, uma prática trabalhista fora das regras ou um débito que ninguém acompanhou. Com o tempo, juros, multas e autuações transformam esses detalhes em valores que podem comprometer o caixa e até a continuidade do negócio.",
          "Por isso, a Análise de Riscos é o serviço que mais recomendamos hoje. Com a Reforma Tributária em transição, a fiscalização cada vez mais digital e o cruzamento automático de dados pela Receita Federal, conhecer a real situação da empresa deixou de ser opcional. Fazemos um diagnóstico completo, classificamos os riscos por prioridade e indicamos as medidas para regularizar cada ponto, sempre dentro da lei.",
+      ],
+      steps: [
+         {
+            title: "Conversa inicial",
+            desc: "Entendemos o momento da empresa, as preocupações dos sócios e o objetivo da análise.",
+         },
+         {
+            title: "Levantamento de dados",
+            desc: "Reunimos débitos, parcelamentos, certidões, obrigações entregues e informações da folha de pagamento.",
+         },
+         {
+            title: "Relatório por prioridade",
+            desc: "Revisamos o enquadramento tributário, as obrigações acessórias e os riscos trabalhistas e previdenciários, e classificamos cada ponto por prioridade.",
+         },
+         {
+            title: "Plano de regularização",
+            desc: "Apresentamos o relatório em linguagem clara e combinamos com você as medidas de regularização.",
+         },
       ],
       checklist: [
          "Levantamento de débitos, parcelamentos e pendências em certidões",
@@ -195,6 +255,7 @@ const service_data: ServiceItem[] = [
             answer: "Pode, quando identifica oportunidades legais, como um regime tributário mais adequado ou créditos não aproveitados. Mas o foco principal é a segurança: evitar que passivos escondidos se transformem em multas e cobranças no futuro.",
          },
       ],
+      cta_label: "Quero uma análise de riscos",
       whatsapp_message: "Olá! Tenho interesse na Análise de Riscos da Zambon e gostaria de entender como funciona.",
       seo_title: "Análise de Riscos Contábeis | Zambon Contabilidade",
       seo_description: "Diagnóstico preventivo de riscos tributários, trabalhistas e financeiros. Identifique passivos antes que virem prejuízo. Fale com a Zambon.",
@@ -206,12 +267,31 @@ const service_data: ServiceItem[] = [
       title: "Planejamento Previdenciário",
       desc: "Estudo completo de tempo de contribuição, projeção de benefícios e otimização da sua aposentadoria.",
       thumb: img_inner1,
+      thumb_alt: "Equipe sorridente conversando ao redor de uma mesa com notebooks",
       benefit_img: img_about,
       heading: "Planejamento previdenciário para se aposentar no momento certo",
-      lead: "Analisamos todo o seu histórico de contribuições, simulamos as regras de aposentadoria aplicáveis ao seu caso e mostramos o caminho mais vantajoso para você conquistar o melhor benefício possível.",
+      lead: "Analisamos todo o seu histórico de contribuições, simulamos as regras de aposentadoria aplicáveis ao seu caso e mostramos o caminho mais vantajoso para você buscar o melhor valor de benefício entre as regras a que tem direito.",
       paragraphs: [
          "Desde a Reforma da Previdência (Emenda Constitucional nº 103/2019), as regras de aposentadoria ficaram mais complexas: a regra geral passou a exigir idade mínima — 62 anos para mulheres e 65 para homens, além de um tempo mínimo de contribuição —, quem já contribuía antes da reforma pode se enquadrar em diferentes regras de transição e o cálculo do benefício também mudou. Uma decisão tomada sem planejamento — pedir a aposentadoria cedo demais ou contribuir sobre um valor inadequado — pode reduzir o benefício para o resto da vida.",
          "No planejamento previdenciário, conferimos o seu extrato do CNIS (Cadastro Nacional de Informações Sociais), identificamos períodos ausentes ou registrados com erro, projetamos o tempo de contribuição e comparamos as regras disponíveis. Para empresários e profissionais liberais, também avaliamos a melhor forma de contribuir, considerando o pró-labore e a contribuição individual.",
+      ],
+      steps: [
+         {
+            title: "Conversa inicial",
+            desc: "Entendemos a sua trajetória profissional, os seus planos e as dúvidas sobre a aposentadoria.",
+         },
+         {
+            title: "Levantamento de dados",
+            desc: "Analisamos o extrato do CNIS e o histórico de contribuições, e identificamos períodos faltantes ou com inconsistências.",
+         },
+         {
+            title: "Simulação das regras",
+            desc: "Simulamos as regras de aposentadoria e de transição aplicáveis ao seu caso.",
+         },
+         {
+            title: "Estratégia de contribuição",
+            desc: "Entregamos o relatório com a projeção do benefício, a data provável e a estratégia de contribuição.",
+         },
       ],
       checklist: [
          "Análise do extrato do CNIS e do histórico de contribuições",
@@ -223,7 +303,7 @@ const service_data: ServiceItem[] = [
       benefits_text: "Com o estudo em mãos, você sabe quando poderá se aposentar, quanto deve receber e o que fazer até lá — evitando contribuições desnecessárias e decisões que diminuam o valor do benefício.",
       benefits: [
          {
-            title: "O melhor benefício possível",
+            title: "O benefício mais vantajoso",
             desc: "Comparamos as regras disponíveis para indicar a que oferece o resultado mais vantajoso no seu caso, dentro da legislação.",
          },
          {
@@ -253,6 +333,7 @@ const service_data: ServiceItem[] = [
             answer: "Provavelmente sim. Quem já contribuía antes da reforma, que entrou em vigor em novembro de 2019, pode se enquadrar em uma das regras de transição, cada uma com requisitos e formas de cálculo diferentes. Já quem cumpriu todos os requisitos antes da reforma tem direito adquirido às regras anteriores, a qualquer tempo. O planejamento compara todas as possibilidades para indicar a mais vantajosa.",
          },
       ],
+      cta_label: "Quero planejar minha aposentadoria",
       whatsapp_message: "Olá! Gostaria de fazer um Planejamento Previdenciário com a Zambon.",
       seo_title: "Planejamento Previdenciário | Zambon Contabilidade",
       seo_description: "Análise do CNIS, tempo de contribuição e simulação das regras de aposentadoria para buscar o melhor benefício. Planeje seu futuro com a Zambon.",
@@ -264,12 +345,31 @@ const service_data: ServiceItem[] = [
       title: "Declaração de Imposto de Renda",
       desc: "Elaboração, revisão e transmissão da Declaração de Ajuste Anual (IRPF), com análise completa de deduções.",
       thumb: img_laptop,
+      thumb_alt: "Profissionais conferindo informações em um notebook",
       benefit_img: img_dashboard,
       heading: "Imposto de Renda feito com cuidado, do início ao fim",
       lead: "Elaboramos, revisamos e transmitimos a sua Declaração de Ajuste Anual do IRPF, aproveitando todas as deduções permitidas por lei e reduzindo o risco de cair na malha fina.",
       paragraphs: [
          "Rendimentos de mais de uma fonte, aluguéis, investimentos, compra e venda de bens, dependentes, despesas médicas e com educação: cada informação precisa estar no lugar certo. Conferimos os informes de rendimentos, cruzamos os dados com a declaração pré-preenchida da Receita Federal e escolhemos o modelo de declaração — completo ou simplificado — mais vantajoso para você.",
          "Para profissionais liberais e sócios de empresas, olhamos além da declaração: verificamos o carnê-leão, os lucros e dividendos recebidos, o pró-labore e a evolução patrimonial, para que tudo esteja coerente com a contabilidade da empresa. Depois da entrega, acompanhamos o processamento e orientamos você caso surja alguma pendência.",
+      ],
+      steps: [
+         {
+            title: "Lista de documentos",
+            desc: "Enviamos uma relação personalizada do que separar, de acordo com a sua situação.",
+         },
+         {
+            title: "Envio digital",
+            desc: "Você manda informes e comprovantes pelo Portal do Cliente, WhatsApp ou e-mail, ou entrega no escritório.",
+         },
+         {
+            title: "Conferência e simulação",
+            desc: "Cruzamos os dados com a declaração pré-preenchida e comparamos os modelos completo e simplificado.",
+         },
+         {
+            title: "Transmissão e acompanhamento",
+            desc: "Apresentamos o resultado antes de transmitir, enviamos o recibo e o DARF, se houver, e acompanhamos o processamento.",
+         },
       ],
       checklist: [
          "Conferência de informes de rendimentos, bens, dívidas e dependentes",
@@ -310,9 +410,18 @@ const service_data: ServiceItem[] = [
             question: "As mudanças recentes no Imposto de Renda me afetam?",
             answer: "É bem possível. Desde janeiro de 2026, a Lei nº 15.270/2025 zerou o imposto mensal para quem recebe até R$ 5 mil por mês em rendimentos tributáveis e reduziu o imposto, de forma gradual, para rendimentos de até R$ 7.350 mensais. A lei também criou a retenção de 10% sobre lucros e dividendos acima de R$ 50 mil por mês pagos por uma mesma empresa a uma mesma pessoa e uma tributação mínima para quem recebe mais de R$ 600 mil por ano. Essas regras valem para os rendimentos de 2026 e aparecem na declaração de 2027 — a declaração entregue em 2026, sobre os rendimentos de 2025, ainda seguiu as regras anteriores. Analisamos o seu caso para mostrar como as mudanças afetam você.",
          },
+         {
+            question: "Como envio os documentos?",
+            answer: "Como preferir: pelo Portal do Cliente, por WhatsApp, por e-mail ou entregando no escritório, em Erechim. Antes, enviamos uma lista personalizada para você saber exatamente o que separar.",
+         },
+         {
+            question: "Posso me organizar antes de a Receita Federal abrir o prazo?",
+            answer: "Sim, e é o ideal. Separar recibos médicos, comprovantes de educação, documentos de compra e venda de bens e a declaração do ano anterior adianta o trabalho. As regras e o prazo da declaração de 2027 serão definidos pela Receita Federal, e começamos assim que os informes de rendimentos estiverem disponíveis.",
+         },
       ],
+      cta_label: "Quero declarar com a Zambon",
       whatsapp_message: "Olá! Quero ajuda com a minha Declaração de Imposto de Renda.",
-      seo_title: "Declaração de Imposto de Renda | Zambon Contabilidade",
+      seo_title: "Declaração de Imposto de Renda em Erechim | Zambon",
       seo_description: "Elaboração, revisão e envio da declaração do IRPF com análise de deduções e conferência dos dados da Receita Federal. Declare com a Zambon.",
    },
    {
@@ -322,12 +431,31 @@ const service_data: ServiceItem[] = [
       title: "Consultoria Especializada",
       desc: "Orientação técnica personalizada para decisões estratégicas e estruturação societária do seu negócio.",
       thumb: img_reuniao,
+      thumb_alt: "Equipe reunida ao redor de uma mesa analisando documentos e notebooks",
       benefit_img: img_video,
       heading: "Consultoria especializada para decisões estratégicas",
       lead: "Orientação técnica e personalizada para você decidir com base em números e na legislação: estrutura societária, regime tributário, distribuição de lucros, expansão e novos investimentos.",
       paragraphs: [
          "Abrir uma filial, receber um sócio, separar o patrimônio pessoal do empresarial, definir pró-labore e distribuição de lucros: decisões como essas têm impacto direto nos impostos, no caixa e na segurança dos sócios. Na consultoria, analisamos o cenário do seu negócio e apresentamos alternativas com prós, contras e custos, para que a escolha seja sua — e bem informada.",
          "Também apoiamos a estruturação societária: escolha do tipo de sociedade, alterações contratuais, organização das quotas e, quando faz sentido, a criação de holdings para a gestão do patrimônio e o planejamento sucessório. Tudo acompanhado de perto pela equipe que já conhece a contabilidade da sua empresa.",
+      ],
+      steps: [
+         {
+            title: "Conversa inicial",
+            desc: "Entendemos a decisão que você precisa tomar e os objetivos do negócio.",
+         },
+         {
+            title: "Levantamento de dados",
+            desc: "Reunimos os números da empresa e fazemos o diagnóstico dos indicadores financeiros.",
+         },
+         {
+            title: "Cenários comparados",
+            desc: "Comparamos cenários de estrutura societária, pró-labore, distribuição de lucros, regime tributário ou investimento, com prós, contras e custos.",
+         },
+         {
+            title: "Decisão e implantação",
+            desc: "Apresentamos as alternativas e acompanhamos a implantação da opção escolhida.",
+         },
       ],
       checklist: [
          "Diagnóstico do negócio e dos indicadores financeiros",
@@ -369,6 +497,7 @@ const service_data: ServiceItem[] = [
             answer: "Pode ser das duas formas: presencialmente, em nosso escritório em Erechim (RS), ou on-line, por videochamada. O importante é que você tenha acesso direto aos especialistas que cuidam do seu caso.",
          },
       ],
+      cta_label: "Quero agendar uma consultoria",
       whatsapp_message: "Olá! Gostaria de agendar uma Consultoria Especializada com a Zambon.",
       seo_title: "Consultoria Contábil Especializada | Zambon Contabilidade",
       seo_description: "Orientação personalizada para decisões estratégicas, estruturação societária, holding, pró-labore e distribuição de lucros. Fale com a Zambon.",
@@ -380,12 +509,31 @@ const service_data: ServiceItem[] = [
       title: "Gestão Fiscal e Tributária",
       desc: "Apuração de impostos, conformidade fiscal, planejamento tributário e cumprimento das obrigações acessórias.",
       thumb: img_dashboard,
+      thumb_alt: "Profissional acompanhando gráficos e indicadores em um monitor",
       benefit_img: img_gestao,
       heading: "Gestão fiscal e tributária: impostos em dia e na medida certa",
       lead: "Apuramos os seus tributos, cumprimos todas as obrigações acessórias e buscamos, dentro da lei, a forma mais eficiente de tributação para a sua empresa.",
       paragraphs: [
          "O sistema tributário brasileiro é reconhecidamente complexo, e a Reforma Tributária, com a transição gradual para a CBS e o IBS até 2033, torna o acompanhamento técnico ainda mais importante. Um enquadramento inadequado ou uma obrigação entregue com erro pode significar imposto pago a mais, multas e restrições no CNPJ.",
          "Nossa equipe cuida da apuração dos impostos federais, estaduais e municipais, da escrituração fiscal e da entrega das declarações exigidas pelo Fisco. Além disso, fazemos o planejamento tributário: avaliamos periodicamente se o Simples Nacional, o Lucro Presumido ou o Lucro Real é o regime mais vantajoso e identificamos oportunidades legais de economia.",
+      ],
+      steps: [
+         {
+            title: "Conversa inicial",
+            desc: "Entendemos as atividades da empresa, o regime atual e as suas dúvidas sobre impostos.",
+         },
+         {
+            title: "Levantamento de dados",
+            desc: "Conferimos faturamento, notas, apurações, obrigações acessórias entregues e certidões.",
+         },
+         {
+            title: "Comparação de regimes",
+            desc: "Simulamos os regimes tributários e apontamos pendências fiscais e oportunidades legais de economia.",
+         },
+         {
+            title: "Rotina fiscal assumida",
+            desc: "Apresentamos as recomendações e assumimos a rotina de apuração, escrituração e entrega das obrigações.",
+         },
       ],
       checklist: [
          "Apuração de impostos federais, estaduais e municipais",
@@ -427,6 +575,7 @@ const service_data: ServiceItem[] = [
             answer: "O primeiro passo é levantar todos os débitos e verificar as opções de regularização disponíveis, como parcelamentos e a transação tributária prevista em lei. Regularizar o quanto antes evita o aumento de juros e multas e permite voltar a emitir as certidões negativas.",
          },
       ],
+      cta_label: "Quero revisar meus impostos",
       whatsapp_message: "Olá! Gostaria de saber mais sobre a Gestão Fiscal e Tributária da Zambon.",
       seo_title: "Gestão Fiscal e Tributária | Zambon Contabilidade",
       seo_description: "Apuração de impostos, obrigações acessórias, planejamento tributário e preparação para a Reforma Tributária. Pague o imposto certo com a Zambon.",
@@ -438,12 +587,35 @@ const service_data: ServiceItem[] = [
       title: "Troca de Contador",
       desc: "Transição de contabilidade sem dor de cabeça: auditoria do balanço de entrada e migração segura de todos os registros.",
       thumb: img_mesa,
+      thumb_alt: "Reunião de equipe em um escritório moderno",
       benefit_img: img_reuniao,
       heading: "Trocar de contador é mais simples do que parece",
       lead: "Conduzimos toda a transição com o seu contador atual, sem interromper a rotina da empresa: recebemos a documentação, auditamos o balanço de entrada e migramos os registros com segurança.",
       paragraphs: [
          "Muitos empresários adiam a troca de contador por receio da burocracia ou de perder informações. Na prática, a mudança pode ser feita em qualquer época do ano, e quem conduz o processo somos nós: entramos em contato com o escritório anterior, solicitamos os documentos, livros e acessos necessários e organizamos tudo para que nenhuma obrigação fique para trás.",
          "Antes de assumir a contabilidade, fazemos a auditoria do balanço de entrada: conferimos saldos, obrigações entregues, impostos pagos e eventuais pendências. Assim, você sabe exatamente em que situação a empresa está e começa a nova parceria com a casa em ordem. Os valores do serviço e da transição são apresentados com transparência antes de qualquer contratação.",
+      ],
+      steps: [
+         {
+            title: "Conversa e diagnóstico",
+            desc: "Você explica a situação atual da empresa e o que espera do novo escritório; analisamos as informações iniciais.",
+         },
+         {
+            title: "Proposta clara",
+            desc: "Apresentamos o escopo do serviço e os valores, incluindo o que for necessário para a transição, antes de qualquer contratação.",
+         },
+         {
+            title: "Aviso ao contador atual",
+            desc: "Você comunica a decisão e respeita o aviso previsto no seu contrato; a partir daí, o contato técnico com o escritório anterior fica com a Zambon.",
+         },
+         {
+            title: "Documentos e balanço de entrada",
+            desc: "Recebemos livros, declarações e acessos por termo de entrega e conferimos saldos, guias pagas e obrigações entregues.",
+         },
+         {
+            title: "Rotina assumida",
+            desc: "Combinamos a competência a partir da qual guias, folha e obrigações passam a ser feitas pela Zambon, e você recebe o acesso ao Portal do Cliente.",
+         },
       ],
       checklist: [
          "Contato com o contador anterior e recebimento da documentação",
@@ -484,9 +656,26 @@ const service_data: ServiceItem[] = [
             question: "O que é a auditoria do balanço de entrada?",
             answer: "É a conferência dos saldos contábeis, impostos, obrigações e registros recebidos do escritório anterior. Ela mostra a real situação da empresa no momento da troca e evita que erros do passado passem despercebidos.",
          },
+         {
+            question: "O que eu preciso separar ou autorizar para a troca?",
+            answer: "Em geral: o contrato social e as alterações, o certificado digital da empresa (ou uma procuração eletrônica para a Zambon no e-CAC da Receita Federal) e os acessos aos sistemas da prefeitura e do estado. Livros, declarações, guias e dados da folha nós solicitamos ao escritório anterior, com a sua autorização.",
+         },
+         {
+            question: "O que acontece com as guias, a folha e as notas durante a transição?",
+            answer: "A rotina continua. Combinamos com você e com o escritório anterior a competência a partir da qual a Zambon assume. Até lá, o contador atual conclui o que é dele; depois, as guias, a folha e as obrigações passam a sair por aqui, e você é avisado de cada etapa.",
+         },
+         {
+            question: "E se houver erros ou pendências do contador anterior?",
+            answer: "A auditoria do balanço de entrada serve para isso: identificar débitos, declarações em atraso ou lançamentos inconsistentes antes de assumirmos. Perante o Fisco, a responsabilidade pelas obrigações é da empresa, por isso apresentamos o que foi encontrado e combinamos com você a melhor forma de regularizar.",
+         },
+         {
+            question: "Quanto tempo leva a troca?",
+            answer: "Depende do porte da empresa, da organização dos documentos e da agilidade do escritório anterior na entrega. Na primeira conversa, combinamos um cronograma realista e a data em que a Zambon passa a responder pela rotina.",
+         },
       ],
+      cta_label: "Quero trocar de contador",
       whatsapp_message: "Olá! Quero trocar de contador e gostaria de saber como a Zambon faz a transição.",
-      seo_title: "Troca de Contador sem Complicação | Zambon Contabilidade",
+      seo_title: "Troca de Contador em Erechim-RS | Zambon Contabilidade",
       seo_description: "Troque de contador sem interromper a rotina: conduzimos a transição, auditamos o balanço de entrada e migramos seus registros com segurança.",
    },
    {
@@ -496,12 +685,35 @@ const service_data: ServiceItem[] = [
       title: "Abertura de Empresas",
       desc: "Viabilidade, registro do contrato social, CNPJ, alvarás e enquadramento tributário inicial do jeito certo.",
       thumb: img_empreendedora,
+      thumb_alt: "Empreendedora sorridente segurando um tablet em sua loja de roupas",
       benefit_img: img_equipe,
       heading: "Abra sua empresa do jeito certo desde o primeiro dia",
       lead: "Da análise de viabilidade ao CNPJ ativo, cuidamos de toda a burocracia e definimos com você o tipo de empresa e o regime tributário mais adequados ao seu negócio.",
       paragraphs: [
          "Abrir uma empresa envolve muitas decisões: natureza jurídica, atividades (CNAE), endereço, capital social, sócios e regime tributário. Escolhas feitas sem orientação podem gerar impostos mais altos, impedimentos para emitir notas fiscais ou problemas com alvarás. Por isso, começamos entendendo o seu plano de negócio.",
          "Em seguida, fazemos a consulta de viabilidade, elaboramos o contrato social, registramos a empresa no órgão competente — a Junta Comercial, no caso de empresários e sociedades empresárias; o Cartório de Registro Civil das Pessoas Jurídicas, no caso de sociedades simples; e o Conselho Seccional da OAB, no caso de sociedades de advogados —, obtemos o CNPJ e as inscrições estadual e municipal e encaminhamos os alvarás e licenças exigidos para a atividade. Também orientamos profissionais liberais, como médicos, dentistas, advogados, psicólogos, engenheiros e programadores, que desejam atuar como pessoa jurídica.",
+      ],
+      steps: [
+         {
+            title: "Conversa sobre o negócio",
+            desc: "Você conta o que vai fazer, se terá sócios, onde a empresa vai funcionar e quanto espera faturar.",
+         },
+         {
+            title: "Simulação e definições",
+            desc: "Comparamos os regimes tributários com os seus números e definimos com você o tipo de empresa e as atividades (CNAE).",
+         },
+         {
+            title: "Viabilidade e contrato",
+            desc: "Fazemos a consulta de viabilidade do endereço e das atividades e preparamos o contrato social ou o ato de constituição para assinatura.",
+         },
+         {
+            title: "Registro e CNPJ",
+            desc: "Registramos a empresa no órgão competente (Junta Comercial, cartório ou OAB) e obtemos o CNPJ e as inscrições necessárias.",
+         },
+         {
+            title: "Pronto para faturar",
+            desc: "Encaminhamos alvarás e licenças da atividade, orientamos a emissão das primeiras notas fiscais e liberamos o acesso ao Portal do Cliente.",
+         },
       ],
       checklist: [
          "Consulta de viabilidade e definição das atividades (CNAE)",
@@ -542,9 +754,26 @@ const service_data: ServiceItem[] = [
             question: "Sou profissional liberal. Vale a pena virar PJ?",
             answer: "Depende da atividade e dos seus números. No Simples Nacional, atividades como medicina, odontologia, psicologia, fisioterapia, engenharia e desenvolvimento de software são tributadas pelo Anexo III quando a folha de salários, incluindo o pró-labore, chega a 28% ou mais da receita (o chamado Fator R), e pelo Anexo V quando fica abaixo disso; já a advocacia segue o Anexo IV. Em muitos casos, atuar como pessoa jurídica pode reduzir a carga tributária em comparação com a pessoa física, mas isso não vale para todos. Fazemos uma simulação com os seus números para mostrar se a mudança compensa.",
          },
+         {
+            question: "Quais documentos preciso separar para abrir a empresa?",
+            answer: "Para começar: documento de identidade com CPF de cada sócio, comprovante de residência atualizado, estado civil (e o regime de bens, se for casado), o endereço completo onde a empresa vai funcionar com a inscrição imobiliária (IPTU) do imóvel, a descrição das atividades e a previsão de faturamento. Profissões regulamentadas também precisam do registro no conselho (como CRM, CRO, CRP, CREA ou OAB). A lista final depende da atividade e do município, e nós enviamos a relação completa para o seu caso.",
+         },
+         {
+            question: "Quanto custa abrir uma empresa?",
+            answer: "Há dois tipos de custo: as taxas públicas (de registro, alvarás e licenças, que variam conforme o órgão, a atividade e o município) e os honorários do escritório. Antes de iniciar, apresentamos uma proposta com o que está incluído e uma estimativa das taxas aplicáveis ao seu caso.",
+         },
+         {
+            question: "Preciso de contador depois que a empresa estiver aberta?",
+            answer: "Sim, exceto no MEI. O Código Civil exige que a empresa mantenha escrituração contábil regular, sob responsabilidade de um contador habilitado, e há impostos e declarações a cumprir todos os meses. Por isso, a abertura já é feita pensando na rotina contábil que vem depois.",
+         },
+         {
+            question: "Vou precisar de certificado digital?",
+            answer: "Em muitos casos, sim: o certificado digital da empresa é usado para assinar documentos e acessar sistemas da Receita Federal e de outros órgãos, e alguns municípios o exigem para emitir notas fiscais. Orientamos se ele é necessário no seu caso e qual tipo contratar.",
+         },
       ],
+      cta_label: "Quero abrir minha empresa",
       whatsapp_message: "Olá! Quero abrir minha empresa e gostaria da ajuda da Zambon.",
-      seo_title: "Abertura de Empresas | Zambon Contabilidade",
+      seo_title: "Abertura de Empresas em Erechim-RS | Zambon Contabilidade",
       seo_description: "Abra sua empresa com segurança: viabilidade, contrato social, registro na Junta Comercial, cartório ou OAB, CNPJ, alvarás e regime tributário adequado.",
    },
    {
@@ -555,12 +784,31 @@ const service_data: ServiceItem[] = [
       sidebar_subject: "a migração de MEI para ME",
       desc: "Seu negócio cresceu? Fazemos a migração de MEI para ME com o regime tributário ideal, evitando multas e cobranças retroativas.",
       thumb: img_mei,
+      thumb_alt: "Costureira sorridente trabalhando em seu ateliê",
       benefit_img: img_empreendedora,
       heading: "Sua empresa cresceu? Está na hora de deixar de ser MEI",
       lead: "Fazemos a migração de MEI para Microempresa (ME) com segurança, escolhemos com você o regime tributário mais vantajoso e evitamos que o crescimento do seu negócio vire multa ou imposto cobrado de forma retroativa.",
       paragraphs: [
          "O MEI é ótimo para começar, mas tem limites claros: um teto anual de faturamento, um número máximo de empregados (um em 2026 e até dois a partir de 2027, recebendo um salário mínimo ou o piso da categoria), a proibição de ter sócio, de participar de outra empresa ou de abrir filial e uma lista restrita de atividades permitidas. Quando o negócio ultrapassa algum desses limites, continuar como MEI deixa de ser uma opção — e, quanto mais tarde a mudança acontece, maior o risco. Se o faturamento passar do limite em mais de 20%, por exemplo, o desenquadramento é retroativo a 1º de janeiro (ou à data de abertura, no primeiro ano), e os impostos passam a ser devidos pelas regras gerais do Simples Nacional desde então, com juros e multa sobre o que ficar em atraso.",
          "Na Zambon, cuidamos de toda a transição: analisamos o faturamento e as atividades, fazemos a comunicação de desenquadramento, atualizamos o cadastro da empresa — incluindo, quando necessário, a transformação em sociedade limitada para a entrada de sócios — e definimos o regime tributário — Simples Nacional, Lucro Presumido ou Lucro Real — a partir de simulações com os seus números. Também orientamos sobre emissão de notas, folha de pagamento e as novas obrigações, para você continuar crescendo sem sustos.",
+      ],
+      steps: [
+         {
+            title: "Análise do momento",
+            desc: "Verificamos o faturamento do ano, as atividades, os empregados e os planos para o negócio.",
+         },
+         {
+            title: "Simulação do novo regime",
+            desc: "Mostramos quanto a empresa tende a pagar como ME no Simples Nacional ou em outro regime, antes de qualquer mudança.",
+         },
+         {
+            title: "Desenquadramento e cadastro",
+            desc: "Fazemos a comunicação de desenquadramento dentro do prazo legal e atualizamos o cadastro da empresa, com a transformação em sociedade limitada se houver sócios.",
+         },
+         {
+            title: "Nova rotina como ME",
+            desc: "Ajustamos a emissão de notas, a folha e as obrigações mensais, e passamos a acompanhar a contabilidade da empresa.",
+         },
       ],
       checklist: [
          "Análise do faturamento, das atividades e do momento ideal da migração",
@@ -582,6 +830,14 @@ const service_data: ServiceItem[] = [
       ],
       faqs: [
          {
+            question: "Já passei do limite. E agora?",
+            answer: "Procure orientação o quanto antes. A comunicação de desenquadramento tem prazo (até o último dia útil do mês seguinte ao do excesso) e as consequências mudam conforme o tamanho do excesso: até 20% acima do limite, a mudança vale a partir do ano seguinte; acima disso, ela retroage a 1º de janeiro (ou à data de abertura, no primeiro ano). Analisamos o seu faturamento e indicamos o caminho certo.",
+         },
+         {
+            question: "Ainda estou abaixo do limite, mas crescendo. Vale conversar agora?",
+            answer: "Sim. Planejar com antecedência permite escolher o melhor momento para a migração, simular os impostos como ME e organizar a contabilidade antes que o limite seja atingido.",
+         },
+         {
             question: "Como saber se é hora de deixar de ser MEI?",
             answer: "Os principais sinais são: faturamento próximo ou acima do limite anual do MEI, necessidade de contratar mais empregados do que o MEI permite (um em 2026 e até dois a partir de 2027) ou de pagar salário acima do mínimo ou do piso da categoria, vontade de ter um sócio, de abrir uma filial ou de exercer uma atividade que não é permitida ao MEI. Se algum deles faz parte da sua realidade, é hora de conversar com a gente.",
          },
@@ -601,9 +857,18 @@ const service_data: ServiceItem[] = [
             question: "Preciso fechar o MEI e abrir outro CNPJ?",
             answer: "Não. Em regra, o mesmo CNPJ é mantido: a empresa deixa o regime do MEI e passa a ser uma microempresa, preservando o histórico e o relacionamento com clientes e bancos. Se houver entrada de sócios, fazemos também a transformação em sociedade limitada.",
          },
+         {
+            question: "Quais documentos e acessos preciso separar?",
+            answer: "O CNPJ e o Certificado da Condição de MEI (CCMEI), o acesso à conta gov.br do titular, o controle do faturamento mensal e as notas emitidas no ano, além dos dados de eventuais sócios e empregados. Se houver mudança de endereço ou de atividade, também pedimos a inscrição imobiliária (IPTU) do imóvel.",
+         },
+         {
+            question: "Quanto tempo leva a migração?",
+            answer: "A comunicação de desenquadramento é feita on-line, no Portal do Simples Nacional. Já as alterações cadastrais na Junta Comercial e na prefeitura dependem da análise de cada órgão. Logo no início, apresentamos um cronograma para o seu caso.",
+         },
       ],
+      cta_label: "Quero deixar de ser MEI",
       whatsapp_message: "Olá! Meu negócio cresceu e quero deixar de ser MEI. Podem me ajudar?",
-      seo_title: "Deixar de Ser MEI: Migração para ME | Zambon Contabilidade",
+      seo_title: "Deixar de Ser MEI em Erechim-RS | Zambon Contabilidade",
       seo_description: "Faturamento perto do limite, sócio ou mais funcionários? Migramos seu MEI para ME com o regime tributário ideal, evitando multas e retroativos.",
    },
 ];

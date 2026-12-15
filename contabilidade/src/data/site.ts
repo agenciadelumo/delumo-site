@@ -10,14 +10,14 @@ const site = {
    shortName: "Zambon",
    slogan: "Uma contabilidade além do convencional.",
    description:
-      "Contabilidade completa, gestão fiscal e tributária, abertura de empresas, troca de contador, planejamento previdenciário e imposto de renda em Erechim-RS e em todo o Brasil.",
+      "Contabilidade completa, gestão fiscal e tributária, abertura de empresas, troca de contador, previdência e IR em Erechim-RS, com atendimento on-line.",
    url: "https://zamboncontabilidade.com.br",
    foundedYear: 2010,
    address: {
       street: "Rua Itália, 169, sala 04",
       city: "Erechim",
       state: "RS",
-      full: "Rua Itália, 169, sala 04 - Erechim/RS",
+      full: "Rua Itália, 169, sala 04 – Erechim/RS",
       // Ponto exato do escritório (coordenadas informadas pelo cliente)
       lat: -27.6335810,
       lng: -52.2762917,
@@ -29,17 +29,19 @@ const site = {
    phoneHref: "tel:+5554984008909",
    email: "contato@zamboncontabilidade.com.br",
    emailHref: "mailto:contato@zamboncontabilidade.com.br",
-   hours: "Seg a Sex: 7h30 às 18h",
+   hours: "Segunda a sexta, das 7h30 às 18h",
    whatsappNumber,
    whatsappUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
    // Portal do Cliente (Onvio) - mesmo link do botão "Acessar Painel" do site antigo
    panelUrl: "https://onvio.com.br/br-portal-do-cliente/",
    // Enquanto estiverem vazias, os ícones não são exibidos (o WhatsApp continua).
    social: {
-      // Perfis informados no vídeo institucional ("Siga-nos nas Redes Sociais": ZambonContabilidade).
-      // TODO: confirmar com o cliente o endereço exato de cada perfil.
-      facebook: "https://www.facebook.com/zamboncontabilidade",
-      instagram: "https://www.instagram.com/zamboncontabilidade/",
+      // O vídeo institucional cita "Siga-nos nas Redes Sociais: ZambonContabilidade", mas o site atual
+      // não traz links e os endereços não puderam ser conferidos. Ficam vazios (ícones ocultos) até a
+      // confirmação. TODO: confirmar com o cliente o endereço exato de cada perfil, por exemplo
+      // https://www.facebook.com/zamboncontabilidade e https://www.instagram.com/zamboncontabilidade/.
+      facebook: "",
+      instagram: "",
       linkedin: "",
    } as { facebook: string; instagram: string; linkedin: string },
 };
@@ -47,6 +49,21 @@ const site = {
 // Gera link de WhatsApp com mensagem personalizada (ex.: por serviço).
 export const whatsappLink = (message?: string) =>
    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message ?? whatsappMessage)}`;
+
+// Open Graph comum a todas as páginas: o objeto openGraph de cada página substitui o do layout,
+// então cada página espalha este objeto e acrescenta title/description/url próprios.
+export const baseOpenGraph = {
+   type: "website" as const,
+   locale: "pt_BR",
+   siteName: site.name,
+   images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: site.name }],
+};
+
+// Metadados de compartilhamento (Open Graph + Twitter) com o mesmo título e descrição da página.
+export const shareMetadata = (title: string, description: string, url: string) => ({
+   openGraph: { ...baseOpenGraph, title, description, url },
+   twitter: { card: "summary_large_image" as const, title, description },
+});
 
 export const yearsOfExperience = () => new Date().getFullYear() - site.foundedYear;
 

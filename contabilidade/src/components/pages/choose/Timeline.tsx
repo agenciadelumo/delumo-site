@@ -49,12 +49,12 @@ const Timeline = () => {
                 </div>
                 <div className="row gutter-y-30 justify-content-center">
                     {reforma_timeline.map((item, i) => (
-                        <div key={item.year} className="col-xl-4 col-lg-4 col-sm-6" data-sal="slide-up" data-sal-duration="700" data-sal-delay={String((i % 3 + 1) * 100)}>
+                        <div key={item.year} className="col-xl-4 col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="700" data-sal-delay={String((i % 3 + 1) * 100)}>
                             <div className="counter__item-four h-100">
                                 <div className="counter__content-two" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
                                     <h4 className="title">{item.title}</h4>
                                     <p style={{ textTransform: "none" }}>{item.desc}</p>
-                                    <h3 className="count" style={{ marginTop: "auto", ...(item.year.length > 4 ? { fontSize: "36px" } : {}) }}>{item.year}</h3>
+                                    <h3 className={item.year.length > 4 ? "count count--range" : "count"} style={{ marginTop: "auto" }}>{item.year}</h3>
                                     <div className="shape">
                                         {icons[i % icons.length]}
                                     </div>

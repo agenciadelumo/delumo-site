@@ -25,7 +25,7 @@ const Service = () => {
                         </div>
                     </div>
                 </div>
-                <div className="row gutter-y-30">
+                <div className="row gutter-y-30 justify-content-center">
                     {items.map((item, i) => (
                         <div key={item.id} className="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="700" data-sal-delay={String((i + 1) * 100)}>
                             <div className="services__item">

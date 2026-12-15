@@ -23,7 +23,7 @@ const Speciality = () => {
                             <div className="row align-items-center justify-content-center">
                                 <div className={`col-lg-6 col-md-10 ${reverse ? "order-lg-2" : ""}`}>
                                     <div className="choose__img-four" style={reverse ? { marginRight: 0 } : undefined}>
-                                        <Image src={topic.image} alt={topic.title} style={{ aspectRatio: "4 / 3", height: "auto", ...(topic.image_position ? { objectPosition: topic.image_position } : {}) }} sizes="(max-width: 991px) 100vw, 560px" />
+                                        <Image src={topic.image} alt="" style={{ aspectRatio: "4 / 3", height: "auto", ...(topic.image_position ? { objectPosition: topic.image_position } : {}) }} sizes="(max-width: 991px) 100vw, 560px" />
                                     </div>
                                 </div>
                                 <div className="col-lg-6">
@@ -32,7 +32,9 @@ const Speciality = () => {
                                             <span className="sub-title">{topic.tag}</span>
                                             <h2 className="title">{topic.title}</h2>
                                         </div>
-                                        <p style={{ textTransform: "none", fontWeight: 500, color: "var(--tg-body-color)" }}>{topic.text}</p>
+                                        {topic.text.split("\n\n").map((para, k) => (
+                                            <p key={k} style={{ textTransform: "none", fontWeight: 500, color: "var(--tg-body-color)" }}>{para}</p>
+                                        ))}
                                         {topic.points?.length > 0 && (
                                             <ul className="choose__list choose__list-three list-wrap">
                                                 {topic.points.map((point, j) => (

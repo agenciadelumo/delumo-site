@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import site from "@/data/site";
+import JsonLd from "@/components/common/JsonLd";
 import "../styles/index.scss";
 import { Montserrat, Raleway } from "next/font/google";
 
@@ -43,6 +44,12 @@ export const metadata: Metadata = {
     "declaração de imposto de renda",
     "planejamento previdenciário",
     "contabilidade digital",
+    "contador em Erechim",
+    "abrir empresa em Erechim",
+    "trocar de contador",
+    "MEI para ME",
+    "contabilidade para profissionais liberais",
+    "imposto de renda Erechim",
   ],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -67,6 +74,47 @@ export const metadata: Metadata = {
   },
 };
 
+// Escritório local (schema.org AccountingService): somente fatos confirmados (endereço, telefone,
+// e-mail, horário, ano de fundação e coordenadas). Sem CEP, fundador ou avaliações até o cliente confirmar.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "@id": `${site.url}/#organization`,
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/icon.png`,
+  image: `${site.url}/opengraph-image.jpg`,
+  description: site.description,
+  telephone: "+55-54-98400-8909",
+  email: site.email,
+  foundingDate: String(site.foundedYear),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    addressCountry: "BR",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: site.address.lat,
+    longitude: site.address.lng,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "07:30",
+      closes: "18:00",
+    },
+  ],
+  areaServed: [
+    { "@type": "City", name: "Erechim" },
+    { "@type": "Country", name: "Brasil" },
+  ],
+  sameAs: [site.social.facebook, site.social.instagram, site.social.linkedin].filter(Boolean),
+};
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -81,6 +129,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${raleway.variable} ${montserrat.variable}`}>
       <body>
+        <JsonLd data={organizationJsonLd} />
         {children}
       </body>
     </html>

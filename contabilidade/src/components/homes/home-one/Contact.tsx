@@ -1,6 +1,7 @@
 "use client"
 import HomeOneContactForm from "@/components/forms/HomeOneContactForm"
 import site from "@/data/site"
+import EmailText from "@/components/common/EmailText"
 import Image from "next/image"
 
 import map from "@/assets/img/images/map.svg"
@@ -14,10 +15,10 @@ const Contact = () => {
                         <div className="col-lg-6" data-sal="slide-right" data-sal-duration="700" data-sal-delay="100">
                             <div className="contact__content">
                                 <div className="section__title mb-10">
-                                    <span className="sub-title">Fale Conosco</span>
+                                    <span className="sub-title">Fale conosco</span>
                                     <h2 className="title">Converse agora com nossos especialistas</h2>
                                 </div>
-                                <p>Conte o momento da sua empresa e retornamos com a melhor solução. Atendimento de segunda a sexta, das 7h30 às 18h, no escritório em Erechim ou de forma 100% online.</p>
+                                <p>Conte o momento da sua empresa e retornamos com uma orientação para o seu caso. Atendimento de segunda a sexta, das 7h30 às 18h, no escritório em Erechim (RS) ou on-line.</p>
                                 <div className="contact__info-list">
                                     <div className="contact__info-item">
                                         <div className="icon">
@@ -39,7 +40,7 @@ const Contact = () => {
                                         </div>
                                         <div className="content">
                                             <h4 className="title">E-mail</h4>
-                                            <a href={site.emailHref} style={{ overflowWrap: "break-word" }}>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</a>
+                                            <a href={site.emailHref} style={{ overflowWrap: "anywhere" }}><EmailText /></a>
                                         </div>
                                     </div>
                                     <div className="contact__info-item">

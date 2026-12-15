@@ -1,6 +1,6 @@
 "use client"
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 import testi_data from "@/data/TestimonialData"
 
 const testimonials = testi_data.filter((items) => items.page === "home_2");
@@ -24,7 +24,14 @@ const Testimonial = () => {
     // Apenas os 2 depoimentos reais: até 2 por vez, sem loop (o loop exigiria duplicar os cards).
     const settings = {
         loop: false,
+        // Sem loop, o rewind faz o autoplay voltar ao primeiro depoimento.
+        rewind: true,
         autoplay: { delay: 6000, disableOnInteraction: false },
+        // Marcadores (no mobile, 1 depoimento por vez): indicam que há mais de um.
+        pagination: {
+            el: ".testimonial-two-pagination",
+            clickable: true,
+        },
         breakpoints: {
             0: {
                 spaceBetween: 10,
@@ -43,7 +50,7 @@ const Testimonial = () => {
     if (!testimonials.length) return null;
 
     return (
-        <section className="testimonial__area-four section-bg section-py-140 fix">
+        <section id="depoimentos" className="testimonial__area-four section-bg section-py-140 fix">
             <div className="container">
                 <div className="row justify-content-center">
                     <div className="col-xl-5 col-lg-6">
@@ -53,27 +60,10 @@ const Testimonial = () => {
                         </div>
                     </div>
                 </div>
-                <Swiper {...settings} modules={[Autoplay]} className="testimonial-active-two swiper-container fix" id="testimonialSliderTwo">
+                <Swiper {...settings} modules={[Autoplay, Pagination]} className="testimonial-active-two swiper-container fix" id="testimonialSliderTwo">
                     {testimonials.map((item) => (
                         <SwiperSlide key={item.id} className="swiper-slide">
                             <div className="testimonial__item-two">
-                                <div className="rating" role="img" aria-label="Avaliação de 5 estrelas">
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.20504 0.5L10.6419 5.43691L16.0915 6.23344L12.1483 10.0741L13.0789 15.5L8.20504 12.9369L3.33122 15.5L4.26182 10.0741L0.318604 6.23344L5.76813 5.43691L8.20504 0.5Z" fill="currentColor" />
-                                    </svg>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.20504 0.5L10.6419 5.43691L16.0915 6.23344L12.1483 10.0741L13.0789 15.5L8.20504 12.9369L3.33122 15.5L4.26182 10.0741L0.318604 6.23344L5.76813 5.43691L8.20504 0.5Z" fill="currentColor" />
-                                    </svg>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.20504 0.5L10.6419 5.43691L16.0915 6.23344L12.1483 10.0741L13.0789 15.5L8.20504 12.9369L3.33122 15.5L4.26182 10.0741L0.318604 6.23344L5.76813 5.43691L8.20504 0.5Z" fill="currentColor" />
-                                    </svg>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.20504 0.5L10.6419 5.43691L16.0915 6.23344L12.1483 10.0741L13.0789 15.5L8.20504 12.9369L3.33122 15.5L4.26182 10.0741L0.318604 6.23344L5.76813 5.43691L8.20504 0.5Z" fill="currentColor" />
-                                    </svg>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.20504 0.5L10.6419 5.43691L16.0915 6.23344L12.1483 10.0741L13.0789 15.5L8.20504 12.9369L3.33122 15.5L4.26182 10.0741L0.318604 6.23344L5.76813 5.43691L8.20504 0.5Z" fill="currentColor" />
-                                    </svg>
-                                </div>
                                 <p style={{ textTransform: "none" }}>{item.desc}</p>
                                 <div className="testimonial__bottom">
                                     <div className="testimonial__avatar testimonial__avatar-two">
@@ -95,6 +85,7 @@ const Testimonial = () => {
                         </SwiperSlide>
                     ))}
                 </Swiper>
+                <div className="testimonial-two-pagination project-pagination"></div>
             </div>
         </section>
     )
