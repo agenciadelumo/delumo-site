@@ -37,18 +37,6 @@ const menu_data: MenuItem[] = [
    {
       id: 4,
       has_dropdown: false,
-      title: "Reforma Tributária",
-      link: "/reforma-tributaria",
-   },
-   {
-      id: 5,
-      has_dropdown: false,
-      title: "Escala 6x1 x 4x2",
-      link: "/escala-6x1-x-4x2",
-   },
-   {
-      id: 6,
-      has_dropdown: false,
       title: "Contato",
       link: "/contato",
    },
