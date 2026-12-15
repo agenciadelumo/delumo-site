@@ -123,6 +123,10 @@
     {
       "source": "/metatrade/:path*",
       "destination": "https://metatrade-two.vercel.app/metatrade/:path*"
+    },
+    {
+      "source": "/contabilidade/:path*",
+      "destination": "/contabilidade/404.html"
     }
   ],
   "headers": [
@@ -193,7 +197,7 @@
       ]
     },
     {
-      "source": "/(proposta[a-z0-9]*|orcamentocastelinho|convite|bora|redelius)(/.*)?",
+      "source": "/(proposta[a-z0-9]*|orcamentocastelinho|convite|bora|redelius|contabilidade)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",

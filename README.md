@@ -43,3 +43,15 @@ sitemap, robots e schema.org.
 
 Vídeo do MetaTrade: player oficial do YouTube, autoplay mudo + botão de som.
 Fotos com pessoas: rostos desfocados automaticamente.
+
+## Zambon Contabilidade (`/contabilidade`)
+
+Projeto Next.js próprio na pasta `contabilidade/` (site da Zambon Contabilidade, versão de teste).
+No build (`pnpm run build`), `scripts/build-contabilidade.mjs` gera o export estático com caminho base
+`/contabilidade` e copia para `dist/contabilidade`. A rota não é indexada (`X-Robots-Tag` no `vercel.json`
+e `noindex` nas páginas).
+
+- Formulário de contato: `api/zambon-contato.js` grava as mensagens na tabela `zambon_contatos` do Neon
+  (`ZAMBON_DATABASE_URL`, ou `DATABASE_URL`, ou `CASTELINHO_DATABASE_URL`).
+- Exportar mensagens: `GET /api/zambon-contato?format=csv` com o cabeçalho `x-admin-key` igual a `ZAMBON_ADMIN_KEY`.
+- Para rodar só o site da Zambon: `cd contabilidade && npm install && npm run dev`.
