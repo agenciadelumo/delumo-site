@@ -123,6 +123,10 @@
     {
       "source": "/metatrade/:path*",
       "destination": "https://metatrade-two.vercel.app/metatrade/:path*"
+    },
+    {
+      "source": "/contabilidade/:path*",
+      "destination": "/contabilidade/404.html"
     }
   ],
   "headers": [

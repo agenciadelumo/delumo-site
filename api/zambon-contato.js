@@ -1,6 +1,7 @@
 // Formulário de contato do site da Zambon Contabilidade (delumo.com.br/contabilidade, versão de teste).
 // POST público grava a mensagem no Neon (ZAMBON_DATABASE_URL, ou DATABASE_URL, ou CASTELINHO_DATABASE_URL).
 // GET com cabeçalho "x-admin-key" igual a ZAMBON_ADMIN_KEY exporta as mensagens (JSON ou ?format=csv).
+const crypto = require("node:crypto");
 const { Pool } = require("pg");
 let pool;
 let ready;
@@ -8,11 +9,22 @@ let ready;
 const connectionString = () =>
   process.env.ZAMBON_DATABASE_URL || process.env.DATABASE_URL || process.env.CASTELINHO_DATABASE_URL;
 
-// Produção e URLs de teste da Vercel deste projeto (delumo-site-*-delumo.vercel.app).
-const allowedOrigin = (origin) =>
-  origin === "https://www.delumo.com.br" ||
-  origin === "https://delumo.com.br" ||
-  /^https:\/\/delumo-site-[a-z0-9-]+-delumo\.vercel\.app$/.test(String(origin || ""));
+// Aceita delumo.com.br e o próprio domínio que serviu a página (mesma origem), o que cobre
+// os endereços de teste da Vercel sem curingas. Navegadores não permitem forjar o Origin.
+const allowedOrigin = (origin, host) => {
+  try {
+    const o = new URL(String(origin));
+    if (o.protocol !== "https:") return false;
+    return o.host === "www.delumo.com.br" || o.host === "delumo.com.br" || (Boolean(host) && o.host === host);
+  } catch {
+    return false;
+  }
+};
+
+const safeEqual = (a, b) => {
+  const hash = (v) => crypto.createHash("sha256").update(String(v ?? "")).digest();
+  return crypto.timingSafeEqual(hash(a), hash(b));
+};
 
 const servicos = new Set([
   "Contabilidade Completa",
@@ -80,7 +92,12 @@ async function db() {
 
 const csv = (rows) => {
   const cols = ["created_at", "nome", "email", "telefone", "servico", "mensagem", "origem"];
-  const cell = (v) => `"${String(v instanceof Date ? v.toISOString() : v ?? "").replace(/"/g, '""')}"`;
+  const cell = (v) => {
+    let text = String(v instanceof Date ? v.toISOString() : v ?? "");
+    // Evita que planilhas interpretem o conteúdo como fórmula (=, +, -, @, tab, CR).
+    if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+    return `"${text.replace(/"/g, '""')}"`;
+  };
   return "﻿" + [cols.join(";"), ...rows.map((r) => cols.map((c) => cell(r[c])).join(";"))].join("\n");
 };
 
@@ -95,7 +112,7 @@ module.exports = async function handler(req, res) {
 
   if (req.method === "GET") {
     const key = process.env.ZAMBON_ADMIN_KEY;
-    if (!key || key.length < 16 || req.headers["x-admin-key"] !== key)
+    if (!key || key.length < 16 || !safeEqual(req.headers["x-admin-key"], key))
       return reply(401, { error: "Acesso restrito." });
     if (!configured) return reply(503, { error: "Banco não configurado." });
     try {
@@ -117,10 +134,11 @@ module.exports = async function handler(req, res) {
     res.setHeader("Allow", "GET, POST");
     return reply(405, { error: "Método não permitido." });
   }
-  if (!allowedOrigin(req.headers.origin)) return reply(403, { error: "Origem não permitida." });
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
+  if (!allowedOrigin(req.headers.origin, host)) return reply(403, { error: "Origem não permitida." });
   if (JSON.stringify(req.body || {}).length > 8000) return reply(413, { error: "Mensagem muito grande." });
   // Campo "armadilha" para robôs: responde como sucesso sem gravar.
-  if (clean(req.body?.empresa_site, 200)) return reply(201, { ok: true });
+  if (clean(req.body?.hp_zx91, 200)) return reply(201, { ok: true });
   if (!configured) return reply(503, { error: "No momento não foi possível enviar sua mensagem pelo site." });
 
   let contato;

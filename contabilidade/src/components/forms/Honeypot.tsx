@@ -2,8 +2,8 @@
 const Honeypot = () => (
     <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
         <label>
-            Não preencha este campo
-            <input type="text" name="empresa_site" tabIndex={-1} autoComplete="off" />
+            Deixe em branco
+            <input type="text" name="hp_zx91" tabIndex={-1} autoComplete="new-password" />
         </label>
     </div>
 );

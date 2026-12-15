@@ -37,12 +37,16 @@ test("zambon: recusa dados incompletos ou serviço desconhecido", () => {
   assert.throws(() => handler.validate({ ...valid, mensagem: "oi" }), /mensagem/);
 });
 
-test("zambon: aceita delumo.com.br e URLs de teste da Vercel, recusa outras origens", () => {
+test("zambon: aceita delumo.com.br e a própria origem (URLs de teste), recusa outras", () => {
   assert.ok(handler.allowedOrigin("https://www.delumo.com.br"));
-  assert.ok(handler.allowedOrigin("https://delumo-site-git-contabilidade-delumo.vercel.app"));
-  assert.ok(!handler.allowedOrigin("https://delumo-site-git-x-delumo.vercel.app.evil.com"));
-  assert.ok(!handler.allowedOrigin("https://evil.example"));
-  assert.ok(!handler.allowedOrigin(undefined));
+  assert.ok(handler.allowedOrigin("https://delumo.com.br", "outro.host"));
+  const preview = "delumo-site-git-contabilidade-delumo.vercel.app";
+  assert.ok(handler.allowedOrigin(`https://${preview}`, preview));
+  assert.ok(!handler.allowedOrigin(`https://${preview}`, "delumo.com.br"));
+  assert.ok(!handler.allowedOrigin("https://delumo-site-pwn-delumo.vercel.app", preview));
+  assert.ok(!handler.allowedOrigin("http://www.delumo.com.br"));
+  assert.ok(!handler.allowedOrigin("https://evil.example", "www.delumo.com.br"));
+  assert.ok(!handler.allowedOrigin(undefined, "www.delumo.com.br"));
 });
 
 test("zambon: bloqueia origem externa, listagem sem chave e métodos não suportados", async () => {
@@ -57,12 +61,35 @@ test("zambon: honeypot responde sucesso sem gravar e sem banco informa indisponi
   delete process.env.ZAMBON_DATABASE_URL; delete process.env.DATABASE_URL; delete process.env.CASTELINHO_DATABASE_URL;
   try {
     const origin = "https://www.delumo.com.br";
-    const bot = await call({ method: "POST", headers: { origin }, body: { ...valid, empresa_site: "spam.com" } });
+    const bot = await call({ method: "POST", headers: { origin }, body: { ...valid, hp_zx91: "spam.com" } });
     assert.equal(bot.code, 201);
     const off = await call({ method: "POST", headers: { origin }, body: valid });
     assert.equal(off.code, 503);
     const status = await call({ method: "GET", query: { action: "status" } });
     assert.deepEqual(status.body, { configured: false });
+  } finally {
+    Object.assign(process.env, saved);
+  }
+});
+
+test("zambon: chave de admin incorreta é recusada", async () => {
+  const saved = process.env.ZAMBON_ADMIN_KEY;
+  process.env.ZAMBON_ADMIN_KEY = "chave-de-teste-com-32-caracteres!";
+  try {
+    const wrong = await call({ method: "GET", headers: { "x-admin-key": "errada" } });
+    assert.equal(wrong.code, 401);
+  } finally {
+    if (saved === undefined) delete process.env.ZAMBON_ADMIN_KEY; else process.env.ZAMBON_ADMIN_KEY = saved;
+  }
+});
+
+test("zambon: POST da própria origem de teste passa pela checagem de origem", async () => {
+  const saved = { ...process.env };
+  delete process.env.ZAMBON_DATABASE_URL; delete process.env.DATABASE_URL; delete process.env.CASTELINHO_DATABASE_URL;
+  try {
+    const host = "delumo-site-abc123-delumo.vercel.app";
+    const r = await call({ method: "POST", headers: { origin: `https://${host}`, "x-forwarded-host": host }, body: valid });
+    assert.equal(r.code, 503); // passou da origem; parou só por falta de banco
   } finally {
     Object.assign(process.env, saved);
   }

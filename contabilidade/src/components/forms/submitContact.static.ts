@@ -10,7 +10,7 @@ const submitContact = async (formData: FormData): Promise<ContactFormState> => {
     const fail = (error: string): ContactFormState => ({ success: false, error, ts: Date.now() });
     if (!endpoint) return fail(`No momento não foi possível enviar sua mensagem pelo site. ${WHATSAPP_HINT}`);
     const body = Object.fromEntries(
-        ["nome", "email", "telefone", "servico", "mensagem", "empresa_site"].map((key) => [key, String(formData.get(key) ?? "")])
+        ["nome", "email", "telefone", "servico", "mensagem", "hp_zx91"].map((key) => [key, String(formData.get(key) ?? "")])
     );
     try {
         const response = await fetch(endpoint, {
@@ -21,7 +21,8 @@ const submitContact = async (formData: FormData): Promise<ContactFormState> => {
         const data = await response.json().catch(() => ({}));
         if (response.ok) return { success: true, ts: Date.now() };
         const message = typeof data?.error === "string" ? data.error : "Não conseguimos enviar sua mensagem agora.";
-        return fail(response.status >= 500 ? `${message} ${WHATSAPP_HINT}` : message);
+        // Erros de validação (400) já dizem o que corrigir; nos demais, oferece o WhatsApp.
+        return fail(response.status === 400 ? message : `${message} ${WHATSAPP_HINT}`);
     } catch {
         return fail(`Não conseguimos enviar sua mensagem agora. Tente novamente em instantes. ${WHATSAPP_HINT}`);
     }

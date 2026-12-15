@@ -34,7 +34,7 @@ const fail = (error: string): ContactFormState => ({ success: false, error, ts: 
 
 export async function sendContactEmail(formData: FormData): Promise<ContactFormState> {
     // Campo "armadilha" para robôs (fica oculto para as pessoas).
-    if (clean(formData.get('empresa_site'), 200)) {
+    if (clean(formData.get('hp_zx91'), 200)) {
         return { success: true, ts: Date.now() }
     }
 
