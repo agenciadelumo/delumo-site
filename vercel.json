@@ -197,7 +197,7 @@
       ]
     },
     {
-      "source": "/(proposta[a-z0-9]*|orcamentocastelinho|convite|bora|redelius|contabilidade)(/.*)?",
+      "source": "/(proposta[a-z0-9]*|orcamentocastelinho|convite|bora|redelius|contabilidade|conexxa)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
