@@ -4,8 +4,8 @@ import site from "@/data/site"
 import testi_data from "@/data/TestimonialData"
 import { ArrowIcon, CheckIcon } from "@/components/pages/services/shared/CheckList"
 
-import img_1 from "@/assets/img/images/inner_about-img01.jpg"
-import img_2 from "@/assets/img/images/inner_about-img02.jpg"
+import img_1 from "@/assets/img/zambon/hero-atendimento-escritorio.jpg"
+import img_2 from "@/assets/img/zambon/sobre-padaria-familia.jpg"
 import shape_1 from "@/assets/img/images/inner_about_shape01.svg"
 import shape_2 from "@/assets/img/images/inner_about_shape02.svg"
 import EdisonVideo from "@/components/common/EdisonVideo"
@@ -44,8 +44,8 @@ const AboutArea = () => {
                 <div className="row align-items-center justify-content-center">
                     <div className="col-lg-6 col-md-9">
                         <div className="about__img-four">
-                            <Image src={img_1} alt="Equipe em reunião de trabalho no escritório" className="main-img" />
-                            <Image src={img_2} alt="Profissionais analisando documentos da empresa" className="img-two" data-sal="slide-right" data-sal-duration="700" data-sal-delay="100" />
+                            <Image src={img_1} alt="Contadora atende um casal de jovens empreendedores em um escritório simples, mostrando informações no notebook" className="main-img" />
+                            <Image src={img_2} alt="Casal dono de uma padaria revisa documentos com um contador, nos fundos do estabelecimento" className="img-two" data-sal="slide-right" data-sal-duration="700" data-sal-delay="100" />
                             <div className="satisfaction__wrap" data-sal="slide-up" data-sal-duration="800" data-sal-delay="200">
                                 <div className="icon">
                                     <i className="flaticon-verified" aria-hidden="true" style={{ fontSize: "56px", lineHeight: 1, color: "var(--tg-color-white-default)", display: "inline-block" }}></i>

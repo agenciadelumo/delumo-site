@@ -36,6 +36,7 @@ const servicos = new Set([
   "Troca de Contador",
   "Abertura de Empresas",
   "Deixar de Ser MEI",
+  "Folha de Pagamento",
   "Outro",
 ]);
 

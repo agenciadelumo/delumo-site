@@ -70,7 +70,7 @@ const Project = () => {
                             <SwiperSlide key={item.id} className="swiper-slide">
                                 <div className="project__item">
                                     <div className="project__thumb">
-                                        <Link href={item.link}><Image src={item.thumb} alt={item.alt} /></Link>
+                                        <Link href={item.link}><Image src={item.thumb} alt={item.alt} style={item.thumb_position ? { objectPosition: item.thumb_position } : undefined} /></Link>
                                     </div>
                                     <div className="project__content">
                                         <h2 className="title"><Link href={item.link}>{item.title}</Link></h2>

@@ -26,7 +26,7 @@ Para usar outra porta: `npx next dev -p 3100` ou `npx next start -p 3100`.
 | --- | --- | --- |
 | `/` | `src/app/page.tsx` → `src/components/homes/home-one/` | Página inicial |
 | `/quem-somos` | `src/app/quem-somos/page.tsx` → `src/components/pages/about/` | Quem Somos |
-| `/servicos` | `src/app/servicos/page.tsx` → `src/components/pages/services/service/` | Lista dos 9 serviços |
+| `/servicos` | `src/app/servicos/page.tsx` → `src/components/pages/services/service/` | Lista dos 10 serviços |
 | `/servicos/[slug]` | `src/app/servicos/[slug]/page.tsx` → `src/components/pages/services/service-details/` | Página de cada serviço, gerada a partir de `ServiceData.ts` |
 | `/reforma-tributaria` | `src/app/reforma-tributaria/page.tsx` → `src/components/pages/choose/` | Reforma Tributária |
 | `/escala-6x1-x-4x2` | `src/app/escala-6x1-x-4x2/page.tsx` → `src/components/pages/escala/` | Fim da escala 6x1 |
@@ -40,13 +40,13 @@ Quase todo o conteúdo fica em `src/data/`:
 
 | Arquivo | O que contém |
 | --- | --- |
-| `site.ts` | Dados da empresa: nome, endereço, telefone, WhatsApp, e-mail, horário, link do Portal do Cliente (Onvio), redes sociais e ano de fundação. Alterar aqui atualiza o header, os rodapés, o contato, o botão de WhatsApp e o SEO. Também exporta `whatsappLink(mensagem)` e `yearsOfExperience()`. |
-| `ServiceData.ts` | Os 9 serviços: slug (URL), ícone, título, selo, resumo, imagens, textos da página de detalhes, checklist, benefícios, perguntas frequentes, mensagem de WhatsApp e SEO. Para criar um serviço novo, acrescente um item: a rota `/servicos/[slug]` é gerada sozinha. |
+| `site.ts` | Dados da empresa: nome, endereço, telefone, WhatsApp, e-mail, horário, link do Portal do Cliente (Onvio), redes sociais e ano de fundação. Alterar aqui atualiza o header, os rodapés, o contato, o botão de WhatsApp e o SEO. Também exporta `whatsappLink(mensagem)`, `yearsOfExperience()` e `hasSocialProfiles` (os blocos de redes sociais só aparecem quando há perfis cadastrados). |
+| `ServiceData.ts` | Os 10 serviços: slug (URL), ícone, título, selo, resumo, imagens, textos da página de detalhes, checklist, benefícios, perguntas frequentes, mensagem de WhatsApp e SEO. Para criar um serviço novo, acrescente um item: a rota `/servicos/[slug]` é gerada sozinha (acrescente o mesmo título à lista de serviços de `api/zambon-contato.js` do repositório delumo-site). |
 | `ReformaData.ts` | Página da Reforma Tributária: introdução, os 5 tópicos (com âncoras `#slug`), cronograma e perguntas frequentes. Também alimenta a seção "Destaques da Reforma Tributária" da home. |
 | `EscalaData.ts` | Página e banner da escala 6x1 x 4x2: introdução, comparação, impactos, "como ajudamos" e perguntas frequentes. |
 | `MenuData.ts` | Itens do menu principal e do menu mobile. |
 | `TestimonialData.ts` | Depoimentos (só os dois depoimentos reais dos clientes). |
-| `CunterData.ts` | Números exibidos nos contadores da home e de Quem Somos. |
+| `CunterData.ts` | Números exibidos nos contadores da home e de Quem Somos (soluções = total de serviços; cidades atendidas vem de `site.citiesServed`). |
 | `TeamData.ts` | Cards de profissões liberais ("Profissional liberal? Chegou a hora de virar PJ"). |
 | `ProjectData.ts` | Cards da home gerados a partir dos tópicos de `ReformaData.ts`. |
 
@@ -102,7 +102,7 @@ src/
 
 Itens marcados com `TODO` no código (`grep -rn "TODO" src`):
 
-1. `src/data/site.ts`: informar os perfis oficiais de Facebook, Instagram e LinkedIn. Hoje os links apontam para as páginas iniciais das redes.
+1. `src/data/site.ts`: informar os perfis oficiais de Facebook, Instagram e LinkedIn. Enquanto estiverem vazios, os ícones de redes sociais ficam ocultos (rodapé, menu lateral e menu mobile).
 2. `src/data/TestimonialData.ts`: confirmar a atividade ou empresa de cada depoente, hoje exibida como "Cliente Zambon", e se autorizam o uso de foto.
 3. `src/data/CunterData.ts`: dizer se quer exibir números reais, como a quantidade de empresas atendidas.
 

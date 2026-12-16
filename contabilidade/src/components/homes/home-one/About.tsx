@@ -1,8 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
-import { yearsOfExperience } from "@/data/site"
+import site, { yearsOfExperience } from "@/data/site"
 
-import img_1 from "@/assets/img/images/about_img.jpg"
+import img_1 from "@/assets/img/zambon/sobre-padaria-familia.jpg"
 import shape from "@/assets/img/images/about_shape.svg"
 import EdisonVideo from "@/components/common/EdisonVideo"
 
@@ -13,7 +13,7 @@ const About = () => {
                 <div className="row align-items-end justify-content-center">
                     <div className="col-lg-4 col-md-8 order-0 order-lg-2">
                         <div className="about__img" data-sal="slide-up" data-sal-duration="700" data-sal-delay="100">
-                            <Image src={img_1} alt="Profissionais reunidos ao redor de um notebook analisando as informações de uma empresa" className="main-img" />
+                            <Image src={img_1} alt="Casal dono de uma padaria revisa documentos com um contador, nos fundos do estabelecimento" className="main-img" />
                             <div className="experience__wrap">
                                 <h2 className="count">{yearsOfExperience()}</h2>
                                 <span className="text">Anos de <br /> experiência</span>
@@ -27,7 +27,7 @@ const About = () => {
                                 <span className="sub-title">Quem somos</span>
                                 <h2 className="title">Uma contabilidade além do convencional.</h2>
                             </div>
-                            <p>Desde 2010, oferecemos conhecimento e experiência aos nossos clientes com uma abordagem proativa e inovadora, que vai além das expectativas convencionais da contabilidade. Trabalhamos de perto com cada empresa, conhecendo suas necessidades, metas e visões de futuro, para antecipar demandas, identificar soluções e garantir um crescimento sustentável.</p>
+                            <p>Desde {site.foundedYear}, oferecemos conhecimento e experiência aos nossos clientes com uma abordagem proativa e inovadora, que vai além das expectativas convencionais da contabilidade. Trabalhamos de perto com cada empresa, conhecendo suas necessidades, metas e visões de futuro, para antecipar demandas, identificar soluções e garantir um crescimento sustentável.</p>
                             <div className="about__content-inner">
                                 <EdisonVideo />
                                 <div className="about__list-wrap" data-sal="slide-left" data-sal-duration="700" data-sal-delay="100">

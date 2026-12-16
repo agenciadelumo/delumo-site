@@ -25,7 +25,7 @@ const ServiceDetailsArea = ({ service }: { service: ServiceItem }) => {
                     <div className="col-lg-8 order-0 order-lg-2">
                         <div className="services__details-wrap">
                             <div className="services__details-thumb">
-                                <Image src={service.thumb} alt={service.thumb_alt} priority sizes="(max-width: 991px) 100vw, 856px" />
+                                <Image src={service.thumb} alt={service.thumb_alt} priority sizes="(max-width: 991px) 100vw, 856px" style={service.thumb_position ? { objectPosition: service.thumb_position } : undefined} />
                             </div>
                             <div className="services__details-content">
                                 {service.badge && (
@@ -61,7 +61,7 @@ const ServiceDetailsArea = ({ service }: { service: ServiceItem }) => {
                                 {benefits.length > 0 && (
                                     <div className="services__details-inner">
                                         <div className="thumb" style={{ alignSelf: "stretch" }}>
-                                            <Image src={service.benefit_img} alt="" sizes="(max-width: 767px) 100vw, 400px" style={{ objectFit: "cover" }} />
+                                            <Image src={service.benefit_img} alt="" sizes="(max-width: 767px) 100vw, 760px" style={{ objectFit: "cover", ...(service.benefit_position ? { objectPosition: service.benefit_position } : {}) }} />
                                         </div>
                                         <div className="services__details-inner-item-wrap">
                                             {benefits.map((benefit, i) => (

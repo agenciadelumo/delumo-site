@@ -37,7 +37,7 @@ const HeaderOne = () => {
                                     <Link href="/contato" className="tg-btn" style={{ textTransform: "none" }}>Fale conosco</Link>
                                  </li>
                                  <li className="offCanvas-menu">
-                                    <a onClick={() => setOffCanvas(true)} style={{ cursor: "pointer" }} className="menu-tigger" role="button" aria-label="Abrir informações de contato">
+                                    <a onClick={() => setOffCanvas(true)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOffCanvas(true); } }} tabIndex={0} style={{ cursor: "pointer" }} className="menu-tigger" role="button" aria-label="Abrir informações de contato" aria-expanded={offCanvas}>
                                        <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                           <rect width="4" height="4" rx="2" fill="currentColor" />
                                           <rect x="7.19995" width="4" height="4" rx="2" fill="currentColor" />

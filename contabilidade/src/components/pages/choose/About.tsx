@@ -3,9 +3,10 @@ import Image from "next/image"
 import { reforma_intro } from "@/data/ReformaData"
 import { whatsappLink } from "@/data/site"
 import { CheckIcon } from "@/components/pages/services/shared/CheckList"
+import { WhatsAppIcon } from "@/components/pages/services/shared/icons"
 
-import about_img1 from "@/assets/img/images/company.jpg"
-import about_img2 from "@/assets/img/images/about_img.jpg"
+import about_img1 from "@/assets/img/zambon/hero-troca-de-contador.jpg"
+import about_img2 from "@/assets/img/zambon/sobre-padaria-familia.jpg"
 import shape from "@/assets/img/images/inner_about_shape.svg"
 
 
@@ -16,9 +17,9 @@ const About = () => {
                 <div className="row align-items-center justify-content-center">
                     <div className="col-lg-6 col-md-10 order-0 order-lg-2">
                         <div className="about__img-five">
-                            <Image src={about_img1} alt="Reunião de planejamento tributário com a equipe" className="main-img" />
+                            <Image src={about_img1} alt="Contadora entrega documentos ao dono de uma loja de autopeças, no balcão da loja" className="main-img" />
                             <div className="right-img">
-                                <Image src={about_img2} alt="Análise de documentos fiscais da empresa" className="img-two" data-sal="slide-left"
+                                <Image src={about_img2} alt="Casal dono de uma padaria revisa documentos com um contador, nos fundos do estabelecimento" className="img-two" data-sal="slide-left"
                                     data-sal-duration="800" data-sal-delay="100" />
                                 <div className="satisfaction__wrap satisfaction__wrap-two" data-sal="slide-up" data-sal-duration="800"
                                     data-sal-delay="200">
@@ -50,11 +51,8 @@ const About = () => {
                                     </li>
                                 ))}
                             </ul>
-                            <a href={whatsappLink("Olá! Gostaria de orientação da Zambon sobre os impactos da Reforma Tributária na minha empresa.")} target="_blank" rel="noopener noreferrer" className="tg-btn black-btn">Quero orientação sobre a reforma
-                                <svg aria-hidden="true" width="10" height="11" viewBox="0 0 10 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1 9.27356L9 1.27356M9 1.27356H1M9 1.27356V9.27356" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                    <path d="M1 9.27356L9 1.27356M9 1.27356H1M9 1.27356V9.27356" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
+                            <a href={whatsappLink("Olá! Gostaria de orientação da Zambon sobre os impactos da Reforma Tributária na minha empresa.")} target="_blank" rel="noopener noreferrer" className="tg-btn black-btn">Pedir orientação pelo WhatsApp
+                                <WhatsAppIcon size={16} />
                             </a>
                         </div>
                     </div>

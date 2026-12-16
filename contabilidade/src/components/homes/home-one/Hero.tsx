@@ -7,8 +7,8 @@ import Link from 'next/link';
 import site, { whatsappLink } from "@/data/site"
 
 import bg_img1 from "@/assets/img/zambon/hero_empreendedora.jpg"
-import bg_img2 from "@/assets/img/slider/slider_bg03.jpg"
-import bg_img3 from "@/assets/img/zambon/hero_gestao.jpg"
+import bg_img2 from "@/assets/img/zambon/hero-troca-de-contador.jpg"
+import bg_img3 from "@/assets/img/zambon/hero-atendimento-escritorio.jpg"
 import shape from "@/assets/img/slider/slider_shape.svg"
 
 interface ButtonType {
@@ -21,6 +21,7 @@ interface DataType {
     id: number;
     bg_img: StaticImageData;
     bg_alt: string;
+    bg_position?: string; // opcional: background-position da foto (o lado esquerdo fica sob a máscara azul)
     sub_title: string;
     title: string;
     desc: string;
@@ -38,7 +39,7 @@ const hero_data: DataType[] = [
         desc: "Faturamento perto do teto ou precisa contratar mais? Fazemos a migração de MEI para ME com o regime tributário adequado, evitando multas e cuidando de toda a burocracia para você.",
         btn_primary: { label: "Quero deixar de ser MEI", href: "/servicos/deixar-de-ser-mei" },
         btn_secondary: {
-            label: "Falar com especialista",
+            label: "Falar no WhatsApp",
             href: whatsappLink("Olá! Vim pelo site da Zambon Contabilidade e quero ajuda para deixar de ser MEI."),
             external: true,
         },
@@ -46,13 +47,14 @@ const hero_data: DataType[] = [
     {
         id: 2,
         bg_img: bg_img2,
-        bg_alt: "Reunião em escritório moderno para planejar a troca de contador da empresa",
+        bg_alt: "Contadora entrega documentos ao dono de uma loja de autopeças, no balcão da loja",
+        bg_position: "58% center",
         sub_title: "Troca de contador",
         title: "Trocar de contador pode ser simples e seguro",
         desc: "Cuidamos de toda a transição: auditoria do balanço de entrada, migração dos registros e contato com o contador anterior, sem interromper a rotina da sua empresa.",
         btn_primary: { label: "Quero trocar de contador", href: "/servicos/troca-de-contador" },
         btn_secondary: {
-            label: "Falar com especialista",
+            label: "Falar no WhatsApp",
             href: whatsappLink("Olá! Vim pelo site da Zambon Contabilidade e quero trocar de contador."),
             external: true,
         },
@@ -60,10 +62,11 @@ const hero_data: DataType[] = [
     {
         id: 3,
         bg_img: bg_img3,
-        bg_alt: "Profissionais analisando gráficos e relatórios financeiros de gestão empresarial",
-        sub_title: "Contabilidade em Erechim desde 2010",
+        bg_alt: "Contadora atende um casal de jovens empreendedores em um escritório simples, mostrando informações no notebook",
+        bg_position: "60% center",
+        sub_title: `Contabilidade em Erechim desde ${site.foundedYear}`,
         title: "Contabilidade próxima, no escritório e no digital",
-        desc: "Atendimento presencial em Erechim e on-line para todo o Brasil, com Portal do Cliente para documentos, guias e relatórios. Do primeiro CNPJ à rotina fiscal, sua empresa acompanhada de perto.",
+        desc: "Atendimento presencial em Erechim e on-line para empresas de outras cidades, com Portal do Cliente para documentos, guias e relatórios. Do primeiro CNPJ à rotina fiscal, sua empresa acompanhada de perto.",
         btn_primary: { label: "Abrir minha empresa", href: "/servicos/abertura-de-empresas" },
         btn_secondary: { label: "Ver todos os serviços", href: "/servicos" },
     },
@@ -97,7 +100,7 @@ const Hero = () => {
                 {hero_data.map((item) => (
                     <SwiperSlide key={item.id} className="swiper-slide">
                         <div className="slider__bg">
-                            <div className="slider__bg-img" role="img" aria-label={item.bg_alt} style={{ backgroundImage: `url(${item.bg_img.src})` }}></div>
+                            <div className="slider__bg-img" role="img" aria-label={item.bg_alt} style={{ backgroundImage: `url(${item.bg_img.src})`, backgroundSize: "cover", backgroundPosition: item.bg_position ?? "center" }}></div>
                             <div className="container">
                                 <div className="row">
                                     <div className="col-xl-5 col-lg-6">

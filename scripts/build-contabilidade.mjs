@@ -29,7 +29,7 @@ run(['run', 'build:static']);
 
 await rm(output, { recursive: true, force: true });
 await cp(path.join(app, 'out'), output, { recursive: true });
-for (const route of ['index.html', 'contato.html', 'servicos.html', 'servicos/deixar-de-ser-mei.html', 'videos/edison-zambon.mp4']) {
+for (const route of ['index.html', 'contato.html', 'servicos.html', 'servicos/deixar-de-ser-mei.html', 'servicos/folha-de-pagamento.html', 'videos/edison-zambon.mp4']) {
   if (!existsSync(path.join(output, route))) throw new Error(`Rota ausente em dist/contabilidade: ${route}`);
 }
 const html = await readFile(path.join(output, 'index.html'), 'utf8');

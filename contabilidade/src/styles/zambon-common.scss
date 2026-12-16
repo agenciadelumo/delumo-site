@@ -153,10 +153,17 @@ body:has(.mobile-menu-visible) .whatsapp-float {
       & .copyright__text {
          padding-left: 75px;
       }
+      & .copyright__text--center {
+         padding-right: 75px;
+      }
       & .footer__social .list-wrap {
          padding-right: 75px;
       }
    }
+}
+/* Sem perfis de redes sociais, o copyright ocupa a linha inteira, centralizado */
+.footer__bottom .copyright__text--center {
+   text-align: center;
 }
 /* No mobile o copyright é a última linha: reserva espaço para os 2 botões fixos empilhados */
 @media (max-width: 575.98px) {
@@ -693,5 +700,68 @@ input[type=text]::placeholder,
       & .content a {
          font-size: 22px;
       }
+   }
+}
+
+/* "Por que escolher a Zambon?": a foto absoluta (38% da largura) cobria o fim da lista de
+   vantagens a partir de 1200px; mais estreita, ela começa depois da coluna de conteúdo */
+@media (min-width: 1200px) {
+   .choose__img {
+      width: 33%;
+   }
+}
+
+/* Carrossel "Destaques da Reforma Tributária": no template, título e etiqueta só aparecem no
+   :hover; em telas de toque (e abaixo de 992px) ficam sempre visíveis sobre a foto escurecida */
+@media (hover: none), (max-width: 991.98px) {
+   .project__item {
+      & .project__content {
+         opacity: 1;
+         visibility: visible;
+         margin: 0;
+      }
+      & .project__thumb::after {
+         opacity: .75;
+      }
+   }
+}
+
+/* "Como funciona": a descrição de cada etapa usa a largura do card (no template era 75%) */
+.work__item .work__content p {
+   width: 100%;
+}
+
+/* Quem Somos (celular): a foto menor ficava sobre a metade esquerda do alto da foto principal e
+   escondia o rosto de quem está à esquerda. Ela passa para baixo e o selo "Desde 2010" sobe;
+   o selo fica na faixa de 80px à esquerda da foto principal, sem cobri-la */
+@media (max-width: 767.98px) {
+   .about__img-four {
+      & .img-two {
+         top: auto;
+         bottom: -25px;
+      }
+      & .satisfaction__wrap {
+         top: 25px;
+         bottom: auto;
+      }
+   }
+}
+
+/* Faixa de contadores: quando um título quebra em 2 linhas e os vizinhos não (768–1199px), os
+   itens passam a ocupar a altura da linha e a barra azul (::before, no rodapé) fica alinhada */
+.counter__item-wrap .counter__item {
+   height: 100%;
+}
+/* Algarismos alinhados na base (a fonte usa algarismos de estilo antigo, desiguais em altura) */
+.counter__item .count,
+.counter__item-two .count {
+   font-variant-numeric: lining-nums;
+}
+/* Banner da página inicial (1200–1279px): a coluna de texto é estreita e os 2 botões do slide
+   "Troca de contador" quebravam em 2 linhas; com um pouco menos de respiro lateral, cabem lado a lado */
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+   .slider__btn .tg-btn {
+      padding-left: 20px;
+      padding-right: 20px;
    }
 }

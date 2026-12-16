@@ -9,6 +9,7 @@ export interface ProjectDataType {
     id: number;
     page: string;
     thumb: StaticImageData;
+    thumb_position?: string;
     alt: string;
     title: string;
     designation: string;
@@ -21,6 +22,7 @@ const from_reforma = (page: string, cols?: string[]): ProjectDataType[] =>
         id: topic.id,
         page,
         thumb: topic.image,
+        ...(topic.image_position ? { thumb_position: topic.image_position } : {}),
         alt: topic.title,
         title: topic.title,
         designation: topic.tag,

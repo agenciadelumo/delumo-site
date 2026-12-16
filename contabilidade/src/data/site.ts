@@ -10,9 +10,11 @@ const site = {
    shortName: "Zambon",
    slogan: "Uma contabilidade além do convencional.",
    description:
-      "Contabilidade completa, gestão fiscal e tributária, abertura de empresas, troca de contador, previdência e IR em Erechim-RS, com atendimento on-line.",
+      "Contabilidade completa, folha de pagamento, gestão fiscal, abertura de empresas, troca de contador, previdência e IR em Erechim-RS, com atendimento on-line.",
    url: "https://zamboncontabilidade.com.br",
    foundedYear: 2010,
+   // Cidades com empresas atendidas: número informado pelo cliente (dez/2026). Usado no contador e na FAQ da home.
+   citiesServed: 34,
    address: {
       street: "Rua Itália, 169, sala 04",
       city: "Erechim",
@@ -45,6 +47,10 @@ const site = {
       linkedin: "",
    } as { facebook: string; instagram: string; linkedin: string },
 };
+
+// true quando há ao menos um perfil de rede social cadastrado. Enquanto for false, os blocos de redes
+// sociais (rodapé, menu lateral e menu mobile) não são exibidos — o WhatsApp continua nos botões de contato.
+export const hasSocialProfiles = Object.values(site.social).some(Boolean);
 
 // Gera link de WhatsApp com mensagem personalizada (ex.: por serviço).
 export const whatsappLink = (message?: string) =>

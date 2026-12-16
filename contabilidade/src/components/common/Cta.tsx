@@ -1,12 +1,12 @@
 import Link from "next/link"
 import site from "@/data/site"
 
-import bg_img from "@/assets/img/slider/slider_bg02.jpg"
+import bg_img from "@/assets/img/zambon/hero-atendimento-escritorio.jpg"
 
 const Cta = () => {
     return (
         <section className="cta__area-two">
-            <div className="cta__bg" style={{ backgroundImage: `url(${bg_img.src})` }}></div>
+            <div className="cta__bg" role="img" aria-label="Contadora atende um casal de jovens empreendedores em um escritório simples, mostrando informações no notebook" style={{ backgroundImage: `url(${bg_img.src})` }}></div>
             <div className="container">
                 <div className="row">
                     <div className="col-xl-5 col-lg-6">

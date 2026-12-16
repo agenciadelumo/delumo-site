@@ -27,6 +27,7 @@ test("zambon: valida e normaliza uma mensagem completa", () => {
   const c = handler.validate({ ...valid, email: " Maria@Example.com " });
   assert.equal(c.email, "maria@example.com");
   assert.equal(c.servico, "Deixar de Ser MEI");
+  assert.equal(handler.validate({ ...valid, servico: "Folha de Pagamento" }).servico, "Folha de Pagamento");
 });
 
 test("zambon: recusa dados incompletos ou serviço desconhecido", () => {

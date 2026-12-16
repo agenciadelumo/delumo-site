@@ -2,14 +2,14 @@ import Link from "next/link"
 import { escala_intro } from "@/data/EscalaData"
 import site, { whatsappLink } from "@/data/site"
 
-import bg_img from "@/assets/img/zambon/restaurante.jpg"
+import bg_img from "@/assets/img/zambon/escala-equipe-restaurante.jpg"
 
 // Banner destaque "ESCALA 6X1 X 4X2" (no lugar da seção de blog do template).
 // Markup e classes copiados do CTA do template (components/common/Cta.tsx -> .cta__area-two).
 const EscalaBanner = () => {
     return (
         <section className="cta__area-two">
-            <div className="cta__bg" role="img" aria-label="Bar movimentado com clientes à mesa, setor diretamente afetado pelo fim da escala 6x1" style={{ backgroundImage: `url(${bg_img.src})` }}></div>
+            <div className="cta__bg" role="img" aria-label="Equipe de um restaurante se prepara para o turno enquanto a gerente confere a escala de trabalho" style={{ backgroundImage: `url(${bg_img.src})`, backgroundPosition: "65% center" }}></div>
             <div className="container">
                 <div className="row">
                     <div className="col-xl-5 col-lg-6">

@@ -81,7 +81,7 @@ const ServiceSidebar = ({ service }: { service: ServiceItem }) => {
                             <WhatsAppIcon size={20} />
                         </span>
                         <span className="content">
-                            <strong>Fale no WhatsApp</strong>
+                            <strong>Falar no WhatsApp</strong>
                             <ArrowUpRight />
                         </span>
                     </a>

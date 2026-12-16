@@ -5,7 +5,7 @@ import { useEffect, type KeyboardEvent } from "react";
 import { usePathname } from "next/navigation";
 import MobileMenus from "./MobileMenu";
 import SocialLinks from "@/layouts/SocialLinks";
-import site from "@/data/site";
+import site, { hasSocialProfiles } from "@/data/site";
 import { WhatsAppIcon } from "@/components/pages/services/shared/icons";
 
 import logo from "@/assets/img/logo/logo.png"
@@ -55,8 +55,9 @@ const Sidebar = ({ sidebar, setSidebar }: MobileSidebarProps) => {
          <div className="tgmobile__menu">
             <nav className="tgmobile__menu-box">
                <div onClick={close} onKeyDown={onKeyClose} tabIndex={sidebar ? 0 : -1} className="close-btn" role="button" aria-label="Fechar menu"><i className="tg-flaticon-close-1"></i></div>
+               {/* Mesmo arquivo do logo do cabeçalho (já carregado): "eager" evita o falso alerta de LCP do Next em dev */}
                <div className="nav-logo">
-                  <Link href="/" onClick={close}><Image src={logo} alt="Zambon Contabilidade" className="zb-logo" style={{ width: "auto", height: "44px" }} /></Link>
+                  <Link href="/" onClick={close}><Image src={logo} alt="Zambon Contabilidade" className="zb-logo" style={{ width: "auto", height: "44px" }} loading="eager" /></Link>
                </div>
                <div className="tgmobile__menu-outer">
                   <MobileMenus onNavigate={close} />
@@ -76,7 +77,7 @@ const Sidebar = ({ sidebar, setSidebar }: MobileSidebarProps) => {
                      </li>
                      <li>
                         <WhatsAppIcon size={20} />
-                        <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp</a>
+                        <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
                      </li>
                      <li>
                         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -87,11 +88,14 @@ const Sidebar = ({ sidebar, setSidebar }: MobileSidebarProps) => {
                      </li>
                   </ul>
                </div>
-               <div className="social-links">
-                  <ul className="list-wrap">
-                     <SocialLinks />
-                  </ul>
-               </div>
+               {/* Ícones das redes sociais só quando houver perfis cadastrados em site.ts ("Falar no WhatsApp" fica acima) */}
+               {hasSocialProfiles && (
+                  <div className="social-links">
+                     <ul className="list-wrap">
+                        <SocialLinks whatsapp={false} />
+                     </ul>
+                  </div>
+               )}
             </nav>
          </div>
          <div onClick={close} className="tgmobile__menu-backdrop"></div>

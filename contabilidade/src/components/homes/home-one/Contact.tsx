@@ -1,6 +1,6 @@
 "use client"
 import HomeOneContactForm from "@/components/forms/HomeOneContactForm"
-import site from "@/data/site"
+import site, { whatsappLink } from "@/data/site"
 import EmailText from "@/components/common/EmailText"
 import Image from "next/image"
 
@@ -52,6 +52,8 @@ const Contact = () => {
                                         <div className="content">
                                             <h4 className="title">Telefone e WhatsApp</h4>
                                             <a href={site.phoneHref}>{site.phone}</a>
+                                            {" · "}
+                                            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
                                         </div>
                                     </div>
                                 </div>

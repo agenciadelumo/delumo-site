@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import site from "@/data/site"
+import site, { hasSocialProfiles } from "@/data/site"
 import SocialLinks from "@/layouts/SocialLinks"
 
 import logo from "@/assets/img/logo/logo.png"
@@ -22,12 +22,13 @@ const OffCanvas = ({ offCanvas, setOffCanvas }: MobileSidebarProps) => {
                   </svg>
                </button>
             </div>
+            {/* Mesmo arquivo do logo do cabeçalho (já carregado): "eager" evita o falso alerta de LCP do Next em dev */}
             <div className="offCanvas__logo mb-30">
-               <Link href="/" onClick={() => setOffCanvas(false)}><Image src={logo} alt="Zambon Contabilidade" className="zb-logo" style={{ width: "auto", height: "44px" }} /></Link>
+               <Link href="/" onClick={() => setOffCanvas(false)}><Image src={logo} alt="Zambon Contabilidade" className="zb-logo" style={{ width: "auto", height: "44px" }} loading="eager" /></Link>
             </div>
             <div className="offCanvas__content">
                <p style={{ textTransform: "none" }}>
-                  Uma contabilidade além do convencional. Desde {site.foundedYear}, a Zambon Contabilidade atua de forma próxima e proativa para impulsionar o crescimento de empresas de Erechim-RS e de todo o Brasil.
+                  Uma contabilidade além do convencional. Desde {site.foundedYear}, a Zambon Contabilidade atua de forma próxima e proativa para impulsionar o crescimento de empresas de Erechim-RS e de outras cidades.
                </p>
             </div>
             <div className="offCanvas__info-wrap mb-30">
@@ -70,15 +71,18 @@ const OffCanvas = ({ offCanvas, setOffCanvas }: MobileSidebarProps) => {
                </div>
             </div>
             <div className="offCanvas__btn mb-30" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-               <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="tg-btn" style={{ textTransform: "none" }}>Fale pelo WhatsApp</a>
+               <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="tg-btn" style={{ textTransform: "none" }}>Falar no WhatsApp</a>
                <a href={site.panelUrl} target="_blank" rel="noopener noreferrer" className="tg-btn black-btn" style={{ textTransform: "none" }}>Portal do Cliente</a>
             </div>
-            <div className="offCanvas__social-wrap">
-               <h2 className="offCanvas__title" style={{ textTransform: "none" }}>Redes sociais</h2>
-               <ul className="list-wrap">
-                  <SocialLinks />
-               </ul>
-            </div>
+            {/* Só exibe "Redes sociais" quando houver perfis cadastrados em site.ts (o WhatsApp já está no botão acima) */}
+            {hasSocialProfiles && (
+               <div className="offCanvas__social-wrap">
+                  <h2 className="offCanvas__title" style={{ textTransform: "none" }}>Redes sociais</h2>
+                  <ul className="list-wrap">
+                     <SocialLinks whatsapp={false} />
+                  </ul>
+               </div>
+            )}
          </div>
          <div onClick={() => setOffCanvas(false)} className={`offCanvas__overly ${offCanvas ? "active" : ""}`}></div>
       </>

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link"
+import site from "@/data/site"
 
 import shape from "@/assets/img/images/choose_shape.png"
-import bg_img from "@/assets/img/slider/slider_bg01.jpg"
+import bg_img from "@/assets/img/zambon/produtora-rural-envio-documentos.jpg"
 
 const list_data: string[] = [
-    "Escritório em Erechim desde 2010",
+    `Escritório em Erechim desde ${site.foundedYear}`,
     "Atendimento presencial, por WhatsApp e on-line",
     "Portal do Cliente para documentos e guias",
     "Contato direto com quem cuida da sua empresa",
@@ -25,7 +26,7 @@ const Choose = () => {
                                             <span className="sub-title">Por que escolher a Zambon?</span>
                                             <h2 className="title">Uma parceira para o crescimento da sua empresa</h2>
                                         </div>
-                                        <p>Unimos a experiência de um escritório local, presente em Erechim desde 2010, a ferramentas digitais que simplificam a rotina: você envia documentos, recebe guias e acompanha relatórios sem sair da empresa e, quando precisar, conversa pessoalmente com a nossa equipe.</p>
+                                        <p>Unimos a experiência de um escritório local, presente em Erechim desde {site.foundedYear}, a ferramentas digitais que simplificam a rotina: você envia documentos, recebe guias e acompanha relatórios sem sair da empresa e, quando precisar, conversa pessoalmente com a nossa equipe.</p>
                                         <Link href="/contato" className="tg-btn white-btn">Fale com a Zambon
                                             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -52,7 +53,7 @@ const Choose = () => {
                     </div>
                 </div>
             </div>
-            <div className="choose__img" role="img" aria-label="Equipe reunida em escritório trabalhando com notebooks" style={{ backgroundImage: `url(${bg_img.src})` }}></div>
+            <div className="choose__img" role="img" aria-label="Produtora rural fotografa um documento com o celular ao lado do carro, no pátio da propriedade" style={{ backgroundImage: `url(${bg_img.src})` }}></div>
             <div className="choose__shape">
                 <Image src={shape} alt="" aria-hidden="true" />
             </div>

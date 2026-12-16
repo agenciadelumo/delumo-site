@@ -10,7 +10,7 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Gera as 9 páginas de serviço no build.
+// Gera uma página por serviço cadastrado em ServiceData no build.
 export function generateStaticParams() {
   return service_data.map((item) => ({ slug: item.slug }));
 }

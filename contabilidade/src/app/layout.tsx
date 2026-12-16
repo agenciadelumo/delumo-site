@@ -39,6 +39,9 @@ export const metadata: Metadata = {
     "troca de contador",
     "deixar de ser MEI",
     "gestão fiscal e tributária",
+    "folha de pagamento",
+    "departamento pessoal",
+    "folha de pagamento Erechim",
     "planejamento tributário",
     "reforma tributária",
     "declaração de imposto de renda",
@@ -85,7 +88,7 @@ const organizationJsonLd = {
   logo: `${site.url}/icon.png`,
   image: `${site.url}/opengraph-image.jpg`,
   description: site.description,
-  telephone: "+55-54-98400-8909",
+  telephone: site.phoneHref.replace("tel:", ""),
   email: site.email,
   foundingDate: String(site.foundedYear),
   address: {

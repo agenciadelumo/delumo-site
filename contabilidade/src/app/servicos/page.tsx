@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { shareMetadata } from "@/data/site";
 
 const description =
-  "Contabilidade completa, análise de riscos, IR, previdência, gestão fiscal, troca de contador, abertura de empresas e MEI para ME. Zambon Contabilidade.";
+  "Contabilidade completa, análise de riscos, IR, previdência, gestão fiscal, folha de pagamento, troca de contador, abertura de empresas e MEI para ME.";
 
 export const metadata: Metadata = {
   title: "Nossos Serviços",

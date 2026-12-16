@@ -50,7 +50,8 @@ const counter_icons: IconType[] = [
 
 const counter_data = counter_source
     .filter((item) => item.page === "home2_1")
-    .map((item, i) => ({ ...item, icon: counter_icons[i % counter_icons.length].icon }));
+    // Ícone pelo id do item (não pela posição), para que remover um item não troque os ícones dos demais.
+    .map((item) => ({ ...item, icon: (counter_icons.find((ic) => ic.id === item.id) ?? counter_icons[0]).icon }));
 
 const CounterTwo = () => {
     return (
@@ -58,7 +59,7 @@ const CounterTwo = () => {
             <div className="container">
                 <div className="row gutter-y-30 justify-content-center">
                     {counter_data.map((item) => (
-                        <div key={item.id} className="col-lg-3 col-md-3 col-6">
+                        <div key={item.id} className="col-lg-4 col-md-4 col-6">
                             <div className="counter__item-two">
                                 <div className="counter__icon">
                                     {item.icon}

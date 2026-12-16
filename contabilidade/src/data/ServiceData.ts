@@ -3,15 +3,18 @@ import { StaticImageData } from "next/image";
 import img_gestao from "@/assets/img/zambon/gestao.jpg";
 import img_mei from "@/assets/img/zambon/mei.jpg";
 import img_empreendedora from "@/assets/img/zambon/empreendedora.jpg";
-import img_dashboard from "@/assets/img/images/services_details.jpg";
-import img_reuniao from "@/assets/img/project/project_details.jpg";
-import img_company from "@/assets/img/images/company.jpg";
-import img_equipe from "@/assets/img/slider/slider_bg01.jpg";
-import img_laptop from "@/assets/img/slider/slider_bg02.jpg";
-import img_mesa from "@/assets/img/slider/slider_bg03.jpg";
-import img_about from "@/assets/img/images/about_img.jpg";
-import img_inner1 from "@/assets/img/images/inner_about-img02.jpg";
-import img_video from "@/assets/img/images/video_img.jpg";
+import img_troca_contador from "@/assets/img/zambon/hero-troca-de-contador.jpg";
+import img_padaria from "@/assets/img/zambon/sobre-padaria-familia.jpg";
+import img_atendimento from "@/assets/img/zambon/hero-atendimento-escritorio.jpg";
+import img_produtora_rural from "@/assets/img/zambon/produtora-rural-envio-documentos.jpg";
+import img_caixa_mercado from "@/assets/img/zambon/reforma-caixa-mercado.jpg";
+import img_metalurgica from "@/assets/img/zambon/reforma-b2b-metalurgica.jpg";
+import img_comercio from "@/assets/img/zambon/reforma-comercio-abrindo.jpg";
+import img_equipe_restaurante from "@/assets/img/zambon/escala-equipe-restaurante.jpg";
+import img_previdencia from "@/assets/img/zambon/previdencia-casal-documentos.jpg";
+import img_irpf from "@/assets/img/zambon/irpf-familia-recibos.jpg";
+import img_folha_admissao from "@/assets/img/zambon/folha-pagamento-admissao.jpg";
+import img_orientacao from "@/assets/img/zambon/orientacao-contadora-cliente.jpg";
 
 // Afirmações legais, tributárias e previdenciárias conferidas em fontes oficiais em 15/12/2026:
 // - LC 123/2006 (Simples Nacional), texto compilado: arts. 3º, 14, 16, 18 (§§ 5º-B, 5º-C, 5º-D, 5º-I, 5º-J,
@@ -73,7 +76,9 @@ export interface ServiceItem {
    desc: string; // resumo para os cards (até ~150 caracteres)
    thumb: StaticImageData; // imagem principal da página de detalhes
    thumb_alt: string; // descrição da foto principal (acessibilidade e compartilhamento)
+   thumb_position?: string; // opcional: object-position da foto principal (ex.: "50% 30%"), para não cortar rostos
    benefit_img: StaticImageData; // imagem do bloco de benefícios
+   benefit_position?: string; // opcional: object-position da foto dos benefícios
    heading: string; // título H2 da página de detalhes
    lead: string; // parágrafo de destaque (negrito) logo abaixo do título
    paragraphs: string[]; // 1 a 2 parágrafos de texto corrido
@@ -98,7 +103,7 @@ const service_data: ServiceItem[] = [
       desc: "Registros contábeis, guias de impostos e livros digitais da sua empresa em dia, com prazos acompanhados e informação clara para decidir.",
       thumb: img_gestao,
       thumb_alt: "Profissionais analisando gráficos e relatórios financeiros impressos ao lado de um notebook",
-      benefit_img: img_dashboard,
+      benefit_img: img_produtora_rural,
       heading: "Contabilidade completa para sua empresa crescer com segurança",
       lead: "Cuidamos de toda a rotina contábil do seu negócio: registros contábeis, guias de impostos e livros digitais entregues em dia, para você se concentrar no que realmente importa — vender, atender bem e crescer.",
       paragraphs: [
@@ -170,10 +175,10 @@ const service_data: ServiceItem[] = [
             question: "O que fica por minha conta e o que fica com a Zambon?",
             answer: "Você emite as notas fiscais, envia os documentos do mês (notas de compra, extratos e comprovantes) e paga as guias. A Zambon faz os registros contábeis, a conciliação, a apuração dos impostos, as guias, as declarações obrigatórias e os relatórios, e avisa você sobre prazos e pendências.",
          },
-         // TODO: confirmar com o cliente se a folha entra no mesmo contrato ou é cobrada à parte.
+         // TODO: confirmar com o cliente se a Folha de Pagamento entra no mesmo contrato da contabilidade ou é cobrada à parte.
          {
             question: "A Zambon cuida da folha de pagamento e do pró-labore?",
-            answer: "Sim. Cuidamos da folha de pagamento, do pró-labore dos sócios, dos encargos e das informações ao eSocial. Na proposta, deixamos claro o que entra no seu contrato, conforme o número de funcionários.",
+            answer: "Sim, pelo nosso serviço de Folha de Pagamento: cuidamos da folha dos funcionários, do pró-labore dos sócios, dos encargos e das informações ao eSocial, ao FGTS Digital e à DCTFWeb. Na proposta, deixamos claro o que entra no seu contrato, conforme o número de funcionários.",
          },
       ],
       cta_label: "Quero a contabilidade da minha empresa em dia",
@@ -188,9 +193,10 @@ const service_data: ServiceItem[] = [
       title: "Análise de Riscos",
       badge: "Novo | Recomendado",
       desc: "Avaliação preventiva de passivos e diagnóstico de riscos operacionais, tributários e financeiros antes que virem prejuízo.",
-      thumb: img_company,
-      thumb_alt: "Consultor conversando com clientes em uma reunião de trabalho",
-      benefit_img: img_mesa,
+      thumb: img_orientacao,
+      thumb_alt: "Especialista explica um relatório impresso ao dono de uma empresa, em uma mesa de reunião",
+      thumb_position: "20% 20%",
+      benefit_img: img_equipe_restaurante,
       heading: "Análise de riscos: descubra os problemas antes que virem prejuízo",
       lead: "Uma avaliação preventiva que revela passivos ocultos e pontos frágeis nas áreas tributária, trabalhista, operacional e financeira da sua empresa — com um plano claro para corrigir cada um deles.",
       paragraphs: [
@@ -266,9 +272,10 @@ const service_data: ServiceItem[] = [
       icon: "flaticon-wreath",
       title: "Planejamento Previdenciário",
       desc: "Estudo completo de tempo de contribuição, projeção de benefícios e otimização da sua aposentadoria.",
-      thumb: img_inner1,
-      thumb_alt: "Equipe sorridente conversando ao redor de uma mesa com notebooks",
-      benefit_img: img_about,
+      thumb: img_previdencia,
+      thumb_alt: "Casal na faixa dos 60 anos revisa carteiras de trabalho e extratos de contribuição na mesa da cozinha",
+      thumb_position: "50% 35%",
+      benefit_img: img_padaria,
       heading: "Planejamento previdenciário para se aposentar no momento certo",
       lead: "Analisamos todo o seu histórico de contribuições, simulamos as regras de aposentadoria aplicáveis ao seu caso e mostramos o caminho mais vantajoso para você buscar o melhor valor de benefício entre as regras a que tem direito.",
       paragraphs: [
@@ -344,9 +351,10 @@ const service_data: ServiceItem[] = [
       icon: "flaticon-test",
       title: "Declaração de Imposto de Renda",
       desc: "Elaboração, revisão e transmissão da Declaração de Ajuste Anual (IRPF), com análise completa de deduções.",
-      thumb: img_laptop,
-      thumb_alt: "Profissionais conferindo informações em um notebook",
-      benefit_img: img_dashboard,
+      thumb: img_irpf,
+      thumb_alt: "Pai organiza recibos e comprovantes para a declaração do Imposto de Renda na mesa de casa, ao lado da filha",
+      thumb_position: "55% 20%",
+      benefit_img: img_produtora_rural,
       heading: "Imposto de Renda feito com cuidado, do início ao fim",
       lead: "Elaboramos, revisamos e transmitimos a sua Declaração de Ajuste Anual do IRPF, aproveitando todas as deduções permitidas por lei e reduzindo o risco de cair na malha fina.",
       paragraphs: [
@@ -430,9 +438,10 @@ const service_data: ServiceItem[] = [
       icon: "flaticon-inspiration",
       title: "Consultoria Especializada",
       desc: "Orientação técnica personalizada para decisões estratégicas e estruturação societária do seu negócio.",
-      thumb: img_reuniao,
-      thumb_alt: "Equipe reunida ao redor de uma mesa analisando documentos e notebooks",
-      benefit_img: img_video,
+      thumb: img_atendimento,
+      thumb_alt: "Contadora atende um casal de jovens empreendedores em um escritório simples, mostrando informações no notebook",
+      thumb_position: "50% 35%",
+      benefit_img: img_metalurgica,
       heading: "Consultoria especializada para decisões estratégicas",
       lead: "Orientação técnica e personalizada para você decidir com base em números e na legislação: estrutura societária, regime tributário, distribuição de lucros, expansão e novos investimentos.",
       paragraphs: [
@@ -508,8 +517,9 @@ const service_data: ServiceItem[] = [
       icon: "flaticon-profit-margin",
       title: "Gestão Fiscal e Tributária",
       desc: "Apuração de impostos, conformidade fiscal, planejamento tributário e cumprimento das obrigações acessórias.",
-      thumb: img_dashboard,
-      thumb_alt: "Profissional acompanhando gráficos e indicadores em um monitor",
+      thumb: img_caixa_mercado,
+      thumb_alt: "Operadora de caixa entrega o cupom fiscal a um cliente que paga com cartão em um mercado de bairro",
+      thumb_position: "40% 30%",
       benefit_img: img_gestao,
       heading: "Gestão fiscal e tributária: impostos em dia e na medida certa",
       lead: "Apuramos os seus tributos, cumprimos todas as obrigações acessórias e buscamos, dentro da lei, a forma mais eficiente de tributação para a sua empresa.",
@@ -581,14 +591,92 @@ const service_data: ServiceItem[] = [
       seo_description: "Apuração de impostos, obrigações acessórias, planejamento tributário e preparação para a Reforma Tributária. Pague o imposto certo com a Zambon.",
    },
    {
+      id: 10,
+      slug: "folha-de-pagamento",
+      icon: "flaticon-folder",
+      title: "Folha de Pagamento",
+      sidebar_subject: "a folha de pagamento e o departamento pessoal",
+      desc: "Admissões, folha mensal, férias, 13º salário, rescisões e eSocial em dia, com portal para contratações e aplicativo de recibos para os funcionários.",
+      thumb: img_folha_admissao,
+      thumb_alt: "Responsável pelo departamento pessoal entrega o formulário de admissão a um novo funcionário, que assina o documento",
+      benefit_img: img_orientacao,
+      benefit_position: "10% center",
+      heading: "Folha de pagamento e departamento pessoal em dia e sem correria",
+      lead: "As rotinas do departamento pessoal são complexas, por isso cuidamos de tudo — da admissão à rescisão, passando pela folha mensal, pelas férias e pelo 13º salário — e oferecemos um portal que facilita a contratação e a demissão de funcionários, evitando erros na apuração das verbas trabalhistas.",
+      paragraphs: [
+         "Todo mês, a folha de pagamento reúne salários, horas extras, adicionais, faltas, descontos e encargos, além do envio de informações ao governo. Um detalhe esquecido pode virar diferença no salário do funcionário, multa ou passivo trabalhista. Na Zambon, calculamos a folha com conferência, enviamos os recibos e as guias com antecedência e acompanhamos as mudanças da legislação e da convenção coletiva da sua categoria.",
+         "Também cuidamos das informações exigidas pelo governo: os eventos do eSocial, a guia do FGTS Digital e a DCTFWeb, que reúne as contribuições previdenciárias. Pelo nosso portal, você informa admissões e desligamentos com segurança, e seus funcionários consultam os recibos de salário e os avisos da empresa em um aplicativo exclusivo para clientes da Zambon.",
+      ],
+      steps: [
+         {
+            title: "Cadastro da equipe",
+            desc: "Reunimos os dados da empresa e dos funcionários e conferimos contratos, jornadas e a convenção coletiva da categoria.",
+         },
+         {
+            title: "Admissões e desligamentos",
+            desc: "Você informa contratações e desligamentos pelo portal; nós fazemos os registros e os envios ao eSocial.",
+         },
+         {
+            title: "Folha do mês",
+            desc: "Você envia faltas, horas extras e demais variáveis; calculamos a folha, os encargos e os recibos de pagamento.",
+         },
+         {
+            title: "Guias e obrigações",
+            desc: "Enviamos as guias com antecedência e entregamos as declarações do mês.",
+         },
+      ],
+      checklist: [
+         "Admissões, desligamentos e registro dos funcionários no eSocial",
+         "Folha mensal, pró-labore, férias, 13º salário e rescisões",
+         "Guia do FGTS Digital, encargos e DCTFWeb com antecedência",
+         "Portal para contratações e aplicativo de recibos para os funcionários",
+      ],
+      benefits_title: "Equipe paga certo e empresa em dia",
+      benefits_text: "Com a folha conferida e as obrigações entregues no prazo, sua empresa reduz o risco de multas e de reclamações trabalhistas, mantém o FGTS e as contribuições em dia e ganha tempo para cuidar das pessoas e do negócio.",
+      benefits: [
+         {
+            title: "Menos erros nas verbas trabalhistas",
+            desc: "Salários, horas extras, férias, 13º salário e rescisões calculados com conferência, de acordo com a legislação e a convenção coletiva da categoria.",
+         },
+         {
+            title: "Praticidade para você e para a equipe",
+            desc: "Contratações e desligamentos informados pelo portal, e recibos de salário e avisos disponíveis aos funcionários em um aplicativo.",
+         },
+      ],
+      faqs: [
+         {
+            question: "Tenho poucos funcionários. Preciso de departamento pessoal?",
+            answer: "Sim. A partir do primeiro empregado, a empresa precisa registrar o contrato, calcular a folha, recolher o FGTS e os encargos e enviar as informações ao eSocial. E, mesmo sem funcionários, quando os sócios recebem pró-labore, esse pagamento também é informado e gera contribuição ao INSS. Cuidamos de toda essa rotina para você.",
+         },
+         {
+            question: "O que são o eSocial, o FGTS Digital e a DCTFWeb?",
+            answer: "São os sistemas do governo que recebem as informações da folha. No eSocial, a empresa informa admissões, salários, afastamentos e desligamentos; o FGTS Digital usa essas informações para gerar a guia do FGTS; e a DCTFWeb reúne as contribuições previdenciárias e gera a guia de pagamento. Fazemos os envios dentro dos prazos e avisamos você sobre os valores.",
+         },
+         {
+            question: "Vocês cuidam das férias, do 13º salário e das rescisões?",
+            answer: "Sim. Calculamos as férias e o 13º salário e emitimos os recibos, com orientação sobre as datas de pagamento. Nas rescisões, calculamos as verbas, preparamos os documentos, informamos o desligamento ao eSocial e emitimos a guia do FGTS rescisório no FGTS Digital.",
+         },
+         {
+            question: "A nova jornada de trabalho (fim da escala 6x1) muda a minha folha?",
+            answer: "Muda. Com as duas folgas semanais e a redução da jornada máxima, é preciso rever escalas e contratos, recalcular o salário-hora e as horas extras e atualizar as jornadas no eSocial. Explicamos as novas regras na página “Escala 6x1 x 4x2” (link no rodapé do site) e simulamos o impacto na folha da sua empresa.",
+         },
+      ],
+      cta_label: "Quero a folha da minha empresa em dia",
+      whatsapp_message: "Olá! Gostaria de saber mais sobre o serviço de Folha de Pagamento da Zambon.",
+      seo_title: "Folha de Pagamento em Erechim-RS | Zambon Contabilidade",
+      seo_description: "Departamento pessoal em Erechim-RS: admissões, folha mensal, férias, 13º salário, rescisões, eSocial, FGTS Digital e DCTFWeb. Fale com a Zambon.",
+   },
+   {
       id: 7,
       slug: "troca-de-contador",
       icon: "flaticon-settings",
       title: "Troca de Contador",
       desc: "Transição de contabilidade sem dor de cabeça: auditoria do balanço de entrada e migração segura de todos os registros.",
-      thumb: img_mesa,
-      thumb_alt: "Reunião de equipe em um escritório moderno",
-      benefit_img: img_reuniao,
+      thumb: img_troca_contador,
+      thumb_alt: "Contadora entrega documentos ao dono de uma loja de autopeças, no balcão da loja",
+      thumb_position: "55% 30%",
+      benefit_img: img_orientacao,
+      benefit_position: "10% center",
       heading: "Trocar de contador é mais simples do que parece",
       lead: "Conduzimos toda a transição com o seu contador atual, sem interromper a rotina da empresa: recebemos a documentação, auditamos o balanço de entrada e migramos os registros com segurança.",
       paragraphs: [
@@ -686,12 +774,12 @@ const service_data: ServiceItem[] = [
       desc: "Viabilidade, registro do contrato social, CNPJ, alvarás e enquadramento tributário inicial do jeito certo.",
       thumb: img_empreendedora,
       thumb_alt: "Empreendedora sorridente segurando um tablet em sua loja de roupas",
-      benefit_img: img_equipe,
+      benefit_img: img_comercio,
       heading: "Abra sua empresa do jeito certo desde o primeiro dia",
       lead: "Da análise de viabilidade ao CNPJ ativo, cuidamos de toda a burocracia e definimos com você o tipo de empresa e o regime tributário mais adequados ao seu negócio.",
       paragraphs: [
          "Abrir uma empresa envolve muitas decisões: natureza jurídica, atividades (CNAE), endereço, capital social, sócios e regime tributário. Escolhas feitas sem orientação podem gerar impostos mais altos, impedimentos para emitir notas fiscais ou problemas com alvarás. Por isso, começamos entendendo o seu plano de negócio.",
-         "Em seguida, fazemos a consulta de viabilidade, elaboramos o contrato social, registramos a empresa no órgão competente — a Junta Comercial, no caso de empresários e sociedades empresárias; o Cartório de Registro Civil das Pessoas Jurídicas, no caso de sociedades simples; e o Conselho Seccional da OAB, no caso de sociedades de advogados —, obtemos o CNPJ e as inscrições estadual e municipal e encaminhamos os alvarás e licenças exigidos para a atividade. Também orientamos profissionais liberais, como médicos, dentistas, advogados, psicólogos, engenheiros e programadores, que desejam atuar como pessoa jurídica.",
+         "Em seguida, fazemos a consulta de viabilidade, elaboramos o contrato social, registramos a empresa no órgão competente — a Junta Comercial, no caso de empresários e sociedades empresárias; o Cartório de Registro Civil das Pessoas Jurídicas, no caso de sociedades simples; e o Conselho Seccional da OAB, no caso de sociedades de advogados —, obtemos o CNPJ e as inscrições estadual e municipal e encaminhamos os alvarás e licenças exigidos para a atividade. Também orientamos profissionais liberais, como médicos, dentistas, advogados, psicólogos, fisioterapeutas, engenheiros e programadores, que desejam atuar como pessoa jurídica.",
       ],
       steps: [
          {
@@ -718,7 +806,7 @@ const service_data: ServiceItem[] = [
       checklist: [
          "Consulta de viabilidade e definição das atividades (CNAE)",
          "Contrato social e registro na Junta Comercial, no cartório ou na OAB",
-         "Obtenção do CNPJ, inscrições e dos alvarás e licenças exigidos",
+         "Obtenção do CNPJ, das inscrições e dos alvarás e licenças exigidos",
          "Enquadramento tributário inicial e orientação para emitir notas fiscais",
       ],
       benefits_title: "Comece com a estrutura certa",
@@ -825,7 +913,7 @@ const service_data: ServiceItem[] = [
          },
          {
             title: "Regime tributário ideal",
-            desc: "Comparamos Simples Nacional e Lucro Presumido com os seus números para escolher o regime de melhor custo-benefício.",
+            desc: "Comparamos Simples Nacional, Lucro Presumido e Lucro Real com os seus números para escolher o regime de melhor custo-benefício.",
          },
       ],
       faqs: [

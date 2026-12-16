@@ -1,11 +1,11 @@
 import site, { yearsOfExperience } from "./site";
 import service_data from "./ServiceData";
-import { home_segments } from "./HomeData";
 
 // Contadores da página inicial (e da página Quem Somos).
 // A Zambon não divulga números de clientes/projetos: usamos apenas fatos verificáveis e sem
-// repetição (anos de experiência, canais de atendimento, ano de fundação, quantidade de serviços,
-// profissões e segmentos destacados no site, fim da transição da Reforma Tributária — EC 132/2023).
+// repetição na mesma página (anos de experiência, soluções = serviços cadastrados em ServiceData,
+// cidades atendidas informadas pelo cliente, ano de fundação, profissões liberais destacadas no site
+// e fim da transição da Reforma Tributária — EC 132/2023).
 // Nada de percentuais ou "+" que exagerem os números.
 // TODO: pedir ao cliente o número real de empresas atendidas antes de criar um contador de clientes.
 
@@ -29,17 +29,17 @@ const counter_data: CounterDataType[] = [
     {
         id: 2,
         page: "home_1",
-        count: 7, // profissões liberais em destaque (Team.tsx / TeamData.ts)
-        title: "Profissões liberais em destaque",
+        count: service_data.length, // soluções = serviços cadastrados em ServiceData.ts (10 com Folha de Pagamento)
+        title: "Soluções em contabilidade",
     },
     {
         id: 3,
         page: "home_1",
-        count: 5, // os mesmos canais citados na página de contato (ContactArea.tsx): escritório, WhatsApp, telefone, e-mail e videochamada
-        title: "Canais de atendimento",
+        count: site.citiesServed, // cidades com empresas atendidas: número informado pelo cliente (dez/2026)
+        title: "Cidades atendidas",
     },
 
-    // home2_1: faixa azul com ícones (4 itens)
+    // home2_1: faixa azul com ícones (3 itens, sem repetir números da faixa home_1)
     {
         id: 1,
         page: "home2_1",
@@ -50,14 +50,8 @@ const counter_data: CounterDataType[] = [
     {
         id: 2,
         page: "home2_1",
-        count: service_data.length,
-        title: "Serviços contábeis",
-    },
-    {
-        id: 3,
-        page: "home2_1",
-        count: home_segments.length, // segmentos em destaque (mesma lista da faixa do Brand.tsx)
-        title: "Segmentos em destaque",
+        count: 7, // profissões liberais em destaque: Team.tsx (texto) e TeamData.ts (cards)
+        title: "Profissões liberais em destaque",
     },
     {
         id: 4,

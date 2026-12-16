@@ -16,7 +16,7 @@ const ServiceArea = () => {
                     <div className="col-xl-8 col-lg-10">
                         {/* Por onde começar: atalhos para os serviços mais procurados conforme a situação do visitante */}
                         <p className="text-center mb-50" style={{ textTransform: "none" }}>
-                            Não sabe por onde começar? Vai abrir a primeira empresa? Comece por <Link href="/servicos/abertura-de-empresas">Abertura de Empresas</Link>. Já tem CNPJ e quer mais atenção? Veja <Link href="/servicos/troca-de-contador">Troca de Contador</Link>. O MEI ficou pequeno? Conheça <Link href="/servicos/deixar-de-ser-mei">Deixar de Ser MEI</Link>. Se preferir, <Link href="/contato">fale com a gente</Link> e indicamos o caminho.
+                            Não sabe por onde começar? Vai abrir a primeira empresa? Comece por <Link href="/servicos/abertura-de-empresas">Abertura de Empresas</Link>. Já tem CNPJ e quer mais atenção? Veja <Link href="/servicos/troca-de-contador">Troca de Contador</Link>. O MEI ficou pequeno? Conheça <Link href="/servicos/deixar-de-ser-mei">Deixar de Ser MEI</Link>. Vai contratar o primeiro funcionário? Veja <Link href="/servicos/folha-de-pagamento">Folha de Pagamento</Link>. Se preferir, <Link href="/contato">fale com a gente</Link> e indicamos o caminho.
                         </p>
                     </div>
                 </div>

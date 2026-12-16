@@ -1,5 +1,6 @@
 import { home_process } from "@/data/HomeData"
 import { whatsappLink } from "@/data/site"
+import { WhatsAppIcon } from "@/components/pages/services/shared/icons"
 
 // "Como funciona": markup e classes do Process do template (home-two: work__area / work__item),
 // com ícones flaticon do projeto no lugar dos SVGs de exemplo.
@@ -32,11 +33,8 @@ const Process = () => {
                     ))}
                 </ol>
                 <div className="text-center mt-50">
-                    <a href={whatsappLink("Olá! Vim pelo site da Zambon Contabilidade e gostaria de conversar sobre a minha empresa.")} target="_blank" rel="noopener noreferrer" className="tg-btn">Fale com a Zambon
-                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                    <a href={whatsappLink("Olá! Vim pelo site da Zambon Contabilidade e gostaria de conversar sobre a minha empresa.")} target="_blank" rel="noopener noreferrer" className="tg-btn">Falar no WhatsApp
+                        <WhatsAppIcon size={16} />
                     </a>
                 </div>
             </div>

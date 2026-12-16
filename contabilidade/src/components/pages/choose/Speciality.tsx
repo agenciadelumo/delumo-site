@@ -23,7 +23,7 @@ const Speciality = () => {
                             <div className="row align-items-center justify-content-center">
                                 <div className={`col-lg-6 col-md-10 ${reverse ? "order-lg-2" : ""}`}>
                                     <div className="choose__img-four" style={reverse ? { marginRight: 0 } : undefined}>
-                                        <Image src={topic.image} alt="" style={{ aspectRatio: "4 / 3", height: "auto", ...(topic.image_position ? { objectPosition: topic.image_position } : {}) }} sizes="(max-width: 991px) 100vw, 560px" />
+                                        <Image src={topic.image} alt={topic.image_alt} style={{ aspectRatio: "4 / 3", height: "auto", ...(topic.image_position ? { objectPosition: topic.image_position } : {}) }} sizes="(max-width: 991px) 100vw, 960px" />
                                     </div>
                                 </div>
                                 <div className="col-lg-6">

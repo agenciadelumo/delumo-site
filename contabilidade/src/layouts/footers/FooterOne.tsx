@@ -3,7 +3,7 @@ import Image from "next/image"
 
 import logo from "@/assets/img/logo/logo-white.png"
 import bg_img from "@/assets/img/bg/footer_bg.jpg"
-import site from "@/data/site"
+import site, { hasSocialProfiles } from "@/data/site"
 import service_data from "@/data/ServiceData"
 import SocialLinks from "@/layouts/SocialLinks"
 
@@ -14,6 +14,7 @@ const footer_slugs = [
    "troca-de-contador",
    "deixar-de-ser-mei",
    "gestao-fiscal-e-tributaria",
+   "folha-de-pagamento",
 ];
 const footer_services = footer_slugs
    .map((slug) => service_data.find((item) => item.slug === slug))
@@ -32,7 +33,7 @@ const FooterOne = () => {
                      </svg>
                   </Link> conversar?
                </h2>
-               <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="tg-btn" style={{ textTransform: "none" }}>Fale com um especialista
+               <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="tg-btn" style={{ textTransform: "none" }}>Falar no WhatsApp
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                      <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                      <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -91,15 +92,19 @@ const FooterOne = () => {
          <div className="footer__bottom">
             <div className="container">
                <div className="row">
-                  <div className="col-sm-6 order-0 order-sm-2">
-                     <div className="footer__social">
-                        <ul className="list-wrap">
-                           <SocialLinks />
-                        </ul>
+                  {/* Ícones das redes sociais só quando houver perfis cadastrados em site.ts (o WhatsApp
+                      continua no botão flutuante e nos botões de contato); sem perfis, o copyright fica centralizado. */}
+                  {hasSocialProfiles && (
+                     <div className="col-sm-6 order-0 order-sm-2">
+                        <div className="footer__social">
+                           <ul className="list-wrap">
+                              <SocialLinks whatsapp={false} />
+                           </ul>
+                        </div>
                      </div>
-                  </div>
-                  <div className="col-sm-6">
-                     <div className="copyright__text">
+                  )}
+                  <div className={hasSocialProfiles ? "col-sm-6" : "col-12"}>
+                     <div className={hasSocialProfiles ? "copyright__text" : "copyright__text copyright__text--center"}>
                         <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
                      </div>
                   </div>

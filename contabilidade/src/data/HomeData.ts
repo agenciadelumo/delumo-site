@@ -1,3 +1,5 @@
+import site from "./site";
+
 // Conteúdos exclusivos da página inicial: "Como funciona" (4 etapas) e perguntas frequentes gerais.
 // Texto original, sem preços, números de clientes ou promessas que dependam de confirmação do cliente.
 
@@ -14,7 +16,7 @@ export interface HomeFaq {
    answer: string;
 }
 
-// Segmentos em destaque: usados na faixa do Brand.tsx (home e Quem Somos) e no contador de CunterData.ts.
+// Segmentos em destaque: usados na faixa do Brand.tsx (home e Quem Somos).
 // Mantenha a FAQ "Quais segmentos vocês atendem?" coerente com esta lista.
 export const home_segments: string[] = [
    "Prestação de Serviços",
@@ -65,7 +67,7 @@ export const home_process = {
 export const home_faqs: HomeFaq[] = [
    {
       question: "A Zambon atende empresas de outras cidades?",
-      answer: "Sim. O escritório fica em Erechim (RS), onde atendemos presencialmente, e acompanhamos empresas de outras cidades e estados de forma on-line, com o mesmo cuidado.",
+      answer: `Sim. O escritório fica em Erechim (RS), onde atendemos presencialmente, e hoje acompanhamos empresas de ${site.citiesServed} cidades, com atendimento on-line e o mesmo cuidado para quem está longe.`,
    },
    {
       question: "Quais segmentos vocês atendem?",

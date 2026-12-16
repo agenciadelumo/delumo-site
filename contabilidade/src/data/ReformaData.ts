@@ -1,10 +1,10 @@
 import { StaticImageData } from "next/image";
 
-import img_1 from "@/assets/img/project/project_img07.jpg";
-import img_2 from "@/assets/img/project/project_img10.jpg";
-import img_3 from "@/assets/img/images/inner_about-img01.jpg";
-import img_4 from "@/assets/img/zambon/restaurante.jpg";
-import img_5 from "@/assets/img/images/h3_about_img01.jpg";
+import img_1 from "@/assets/img/zambon/reforma-comercio-abrindo.jpg";
+import img_2 from "@/assets/img/zambon/gestao.jpg";
+import img_3 from "@/assets/img/zambon/mei.jpg";
+import img_4 from "@/assets/img/zambon/reforma-caixa-mercado.jpg";
+import img_5 from "@/assets/img/zambon/reforma-b2b-metalurgica.jpg";
 
 // Destaques da Reforma Tributária (briefing do cliente):
 // MUDANÇA – REFORMA TRIBUTÁRIA | PESQUISAR > ORIENTAÇÃO | IMPACTO NO SEU NEGÓCIO
@@ -45,7 +45,8 @@ export interface ReformaTopic {
    title: string; // título do destaque
    summary: string; // 1 a 2 frases para o card da home
    image: StaticImageData;
-   image_position?: string; // object-position opcional da imagem recortada em 4:3 (ex.: "center 10%")
+   image_alt: string; // descrição da foto (acessibilidade)
+   image_position?: string; // object-position opcional da foto, usado no recorte 4:3 da página interna e no card alto do carrossel da home (ex.: "20% center")
    text: string; // texto explicativo na página interna ("\n\n" separa parágrafos, para facilitar a leitura no celular)
    points: string[]; // 3 a 5 tópicos objetivos
 }
@@ -83,6 +84,7 @@ export const reforma_topics: ReformaTopic[] = [
       title: "O que muda com a Reforma Tributária",
       summary: "CBS e IBS substituem PIS, Cofins, ICMS e ISS. Em 2027, a CBS passa a ser cobrada de forma efetiva e o PIS e a Cofins deixam de existir.",
       image: img_1,
+      image_alt: "Comerciante levanta a porta de aço para abrir sua loja pela manhã",
       text: "A Reforma Tributária cria um IVA dual: a Contribuição sobre Bens e Serviços (CBS), de competência federal, e o Imposto sobre Bens e Serviços (IBS), compartilhado por estados e municípios. Juntos, eles substituem PIS, Cofins, ICMS e ISS.\n\nA partir de 2027, o IPI tem alíquota zero (exceto para produtos com industrialização incentivada na Zona Franca de Manaus) e passa a ser cobrado o Imposto Seletivo, que incide sobre bens e serviços prejudiciais à saúde ou ao meio ambiente.\n\nO novo modelo adota a não cumulatividade, com crédito amplo do imposto pago nas etapas anteriores (salvo exceções previstas em lei, como as aquisições de uso ou consumo pessoal), e a cobrança no destino, ou seja, pelas alíquotas do estado e do município de destino da operação.\n\nEm 2026, os novos tributos foram testados com alíquotas reduzidas (0,9% de CBS e 0,1% de IBS); a partir de 2027, a mudança passa a pesar no caixa das empresas.",
       points: [
          "CBS substitui PIS e Cofins a partir de janeiro de 2027",
@@ -99,6 +101,7 @@ export const reforma_topics: ReformaTopic[] = [
       title: "Da pesquisa à orientação prática",
       summary: "Nós pesquisamos leis, regulamentos e atos dos órgãos fiscais e transformamos tudo em orientação prática para a sua empresa.",
       image: img_2,
+      image_alt: "Duas pessoas apontam gráficos e relatórios financeiros impressos, ao lado de um notebook",
       text: "A regulamentação da reforma está sendo construída em etapas: leis complementares, resoluções do Senado, regulamentos da CBS e do IBS, atos da Receita Federal, do Comitê Gestor do IBS e do Comitê Gestor do Simples Nacional, além de novas regras para os documentos fiscais. Acompanhar esse volume de normas exige dedicação.\n\nNa Zambon, nossa equipe pesquisa cada novidade, avalia como ela se aplica ao seu segmento e traduz o conteúdo técnico em decisões claras. Assim, você sabe o que fazer, quando fazer e por quê, sem depender de informações soltas ou desencontradas.",
       points: [
          "Monitoramento da LC 214/2025, da LC 227/2026 e dos novos regulamentos",
@@ -114,6 +117,7 @@ export const reforma_topics: ReformaTopic[] = [
       title: "Impacto no seu negócio",
       summary: "Preços, margens, fluxo de caixa, sistemas e contratos serão afetados. Planejar com antecedência evita surpresas.",
       image: img_3,
+      image_alt: "Costureira sorridente trabalhando à máquina de costura em seu ateliê",
       text: "A troca de tributos altera a forma de calcular o custo e o preço de venda, porque a CBS e o IBS não integram a própria base de cálculo (são cobrados \"por fora\" do preço) e os créditos ficam mais amplos.\n\nDependendo do setor e do volume de compras que geram crédito, a carga tributária pode aumentar ou diminuir; atividades com poucos insumos, como muitos prestadores de serviços, merecem atenção especial.\n\nO split payment, que separa o imposto no momento do pagamento eletrônico, será implantado de forma gradual e tende a mudar o fluxo de caixa. Também será preciso adequar o sistema emissor de notas, o cadastro de produtos e serviços e as cláusulas de preço dos contratos de longo prazo.",
       points: [
          "Revisão da formação de preços e das margens de lucro",
@@ -130,6 +134,8 @@ export const reforma_topics: ReformaTopic[] = [
       title: "Impacto para quem vende ao consumidor final",
       summary: "No varejo e nos serviços ao consumidor, o imposto fica visível na nota e a definição do preço final passa a exigir mais atenção.",
       image: img_4,
+      image_alt: "Operadora de caixa entrega o cupom fiscal a um cliente que paga com cartão em um mercado de bairro",
+      image_position: "20% center", // operadora à esquerda: continua visível no card estreito da home
       text: "Para quem vende diretamente ao consumidor, como comércio varejista, bares, restaurantes, padarias e e-commerce, a reforma muda a composição do preço final. A CBS e o IBS são destacados nos documentos fiscais, o que dá ao cliente mais transparência sobre o quanto paga de imposto.\n\nOs alimentos da Cesta Básica Nacional têm alíquota zero, e famílias de baixa renda inscritas no CadÚnico, com renda mensal de até meio salário mínimo por pessoa, têm direito à devolução de parte desses tributos (cashback), o que pode influenciar o consumo.\n\nComo o consumidor final não aproveita crédito, permanecer no Simples Nacional tradicional pode continuar fazendo sentido nesse mercado, mas cada caso precisa ser simulado.",
       points: [
          "Revisão do preço final e da comunicação de preços ao cliente",
@@ -146,7 +152,7 @@ export const reforma_topics: ReformaTopic[] = [
       title: "Impacto para quem vende B2B",
       summary: "Quem vende para outras empresas precisa avaliar quanto crédito gera ao cliente, pois isso pode influenciar a decisão de compra.",
       image: img_5,
-      image_position: "center 15%", // retrato: mantém o rosto visível no recorte 4:3
+      image_alt: "Dono de uma pequena metalúrgica mostra peças usinadas a um comprador de outra empresa",
       text: "Nas vendas entre empresas, o crédito passa a ser um diferencial competitivo: o cliente que apura CBS e IBS no regime regular abate do seu imposto o valor pago na compra. Quando ele compra de uma empresa do Simples Nacional, o crédito se limita ao valor de CBS e IBS cobrado dentro do regime unificado, em regra menor.\n\nPor isso, a lei permite que a empresa do Simples recolha IBS e CBS pelo regime regular, fora da guia única, gerando crédito integral ao comprador. A escolha vale por semestre, é feita em setembro (para o semestre que começa em janeiro) ou em março (para o que começa em julho) e precisa ser bem calculada, porque pode aumentar a carga da própria empresa.\n\nTambém é hora de revisar contratos, tabelas de preço e a cadeia de fornecedores, priorizando parceiros que gerem crédito e estejam em dia com as novas obrigações.",
       points: [
          "Simulação do crédito de CBS e IBS gerado aos seus clientes",
