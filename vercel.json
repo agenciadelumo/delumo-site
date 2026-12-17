@@ -125,6 +125,10 @@
       "destination": "https://metatrade-two.vercel.app/metatrade/:path*"
     },
     {
+      "source": "/contabilidade/landing",
+      "destination": "/contabilidade/troca-de-contador-erechim"
+    },
+    {
       "source": "/contabilidade/:path*",
       "destination": "/contabilidade/404"
     }
