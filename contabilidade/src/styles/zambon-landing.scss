@@ -1,0 +1,1144 @@
+/* =========================================================
+   Landing page "Troca de Contador em Erechim" (/troca-de-contador-erechim)
+   + banner de consentimento de cookies (site inteiro).
+   Tudo escopado em .lp-troca / .zb-consent; usa as variáveis do template
+   (cores, Raleway/Montserrat e botões tg-btn). Não altera o SCSS do template.
+   ========================================================= */
+
+$lp-navy: var(--tg-theme-secondary); // #22315E
+$lp-navy-dark: var(--tg-color-dark-2); // #192445
+$lp-blue: var(--tg-theme-primary); // #3E7CBE
+$lp-blue-text: #326aa6; // mesmo tom, mais escuro: textos pequenos com contraste >= 4,5:1 (WCAG AA) em branco e em #EEF3F9
+$lp-gray: var(--tg-color-gray-1); // #EEF3F9
+$lp-green: #168344; // verde do WhatsApp escurecido: contraste 4,8:1 com texto branco
+$lp-green-hover: #0f6e38;
+$lp-light-blue: #b9d3f2; // destaques sobre o azul-marinho (contraste > 8:1)
+
+.lp-troca {
+   overflow-x: clip;
+
+
+   & h1,
+   & h2,
+   & h3,
+   & p,
+   & li,
+   & .tg-btn,
+   & label,
+   & legend {
+      text-transform: none;
+   }
+
+   & a:focus-visible,
+   & button:focus-visible,
+   & input:focus-visible,
+   & select:focus-visible,
+   & textarea:focus-visible,
+   & summary:focus-visible {
+      outline: 3px solid #f2b84b;
+      outline-offset: 2px;
+   }
+
+   & .tg-btn {
+      min-height: 50px;
+      white-space: normal;
+      justify-content: center;
+      line-height: 1.25;
+      & svg {
+         width: auto;
+         flex-shrink: 0;
+      }
+   }
+}
+
+.lp-btn-whatsapp,
+.lp-troca .lp-btn-whatsapp {
+   background: $lp-green;
+   color: #fff;
+   &:hover,
+   &:focus-visible {
+      background: $lp-green-hover;
+      color: #fff;
+   }
+   &::before {
+      display: none;
+   }
+}
+
+.lp-eyebrow {
+   display: inline-block;
+   font-family: var(--tg-heading-font-family);
+   font-weight: 700;
+   font-size: 14px;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+   color: $lp-light-blue;
+   margin-bottom: 12px;
+   &--blue {
+      color: $lp-blue-text;
+   }
+}
+
+.lp-optional {
+   font-weight: 400;
+   color: var(--tg-body-color);
+   font-size: 13px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.lp-header {
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   z-index: 5;
+   padding: 18px 0;
+   &__wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+   }
+   &__logo {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+   }
+   &__actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+   }
+   &__phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      color: #fff;
+      font-family: var(--tg-heading-font-family);
+      font-weight: 700;
+      font-size: 16px;
+      &:hover {
+         color: $lp-light-blue;
+      }
+   }
+   & .lp-header__wa {
+      min-height: 46px;
+      padding: 12px 22px;
+   }
+   @media (max-width: 575.98px) {
+      padding: 12px 0;
+      & img {
+         height: 38px !important;
+      }
+      &__actions {
+         gap: 6px;
+      }
+      &__phone,
+      & .lp-header__wa {
+         width: 46px;
+         height: 46px;
+         min-height: 46px;
+         padding: 0;
+         justify-content: center;
+         border-radius: 50%;
+         & span {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+         }
+      }
+      &__phone {
+         border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+   }
+}
+
+/* ---------- Hero ---------- */
+.lp-hero {
+   position: relative;
+   overflow: hidden;
+   background: $lp-navy-dark;
+   padding: 130px 0 70px;
+   color: #fff;
+   @media (max-width: 991.98px) {
+      padding: 110px 0 50px;
+   }
+   @media (max-width: 575.98px) {
+      padding: 96px 0 40px;
+   }
+   &__bg {
+      z-index: 0;
+   }
+   &__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(25, 36, 69, 0.96) 0%, rgba(25, 36, 69, 0.9) 50%, rgba(25, 36, 69, 0.62) 100%);
+      @media (max-width: 991.98px) {
+         background: rgba(25, 36, 69, 0.9);
+      }
+   }
+   & .container {
+      position: relative;
+      z-index: 2;
+   }
+   // Título e subtítulo mudam conforme o anúncio (variantes): a altura mínima reserva o espaço da
+   // variante mais longa, para o conteúdo não "pular" depois que a página carrega (CLS).
+   &__title {
+      color: #fff;
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+      min-height: calc(3 * 1.15em);
+      @media (max-width: 575.98px) {
+         min-height: calc(4 * 1.15em);
+      }
+      @media (max-width: 1199.98px) {
+         font-size: 38px;
+      }
+      @media (max-width: 767.98px) {
+         font-size: 30px;
+      }
+      @media (max-width: 400px) {
+         font-size: 27px;
+      }
+   }
+   &__text {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 620px;
+      margin-bottom: 20px;
+      min-height: calc(4 * 1.6em);
+      @media (max-width: 575.98px) {
+         font-size: 16px;
+         min-height: calc(5 * 1.6em);
+      }
+      @media (max-width: 380px) {
+         min-height: calc(6 * 1.6em);
+      }
+   }
+   &__bullets {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 26px;
+      & li {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         font-weight: 600;
+         color: #fff;
+         font-size: 16px;
+      }
+      & svg {
+         width: 22px;
+         height: 22px;
+         flex-shrink: 0;
+         color: $lp-blue;
+      }
+   }
+}
+
+.lp-cta-buttons {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 12px;
+   margin-top: 8px;
+   &--center {
+      justify-content: center;
+      margin-top: 40px;
+   }
+   @media (max-width: 575.98px) {
+      & .tg-btn {
+         flex: 1 1 100%;
+      }
+   }
+}
+
+/* ---------- Formulário ---------- */
+.lp-form {
+   background: #fff;
+   color: var(--tg-body-color);
+   border-radius: 20px;
+   padding: 28px 28px 22px;
+   box-shadow: 0 24px 60px rgba(10, 18, 40, 0.35);
+   @media (max-width: 575.98px) {
+      padding: 22px 18px 18px;
+   }
+   &__title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: $lp-navy;
+   }
+   &__text {
+      font-size: 14px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+   }
+   &__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 14px;
+      @media (max-width: 575.98px) {
+         grid-template-columns: 1fr;
+      }
+      // Coluna do formulário estreita (992 a 1199px): um campo por linha, para os rótulos não quebrarem em alturas diferentes
+      @media (min-width: 992px) and (max-width: 1199.98px) {
+         grid-template-columns: 1fr;
+      }
+   }
+   &__submit {
+      width: 100%;
+      margin-top: 4px;
+      font-size: 16px;
+      background-color: $lp-blue-text; // contraste do texto branco >= 4,5:1
+   }
+   &__error {
+      &:empty {
+         display: none;
+      }
+      & .lp-field__error {
+         margin: 0 0 10px;
+         font-size: 14px;
+         line-height: 1.45;
+      }
+      & a {
+         color: #b3261e;
+         text-decoration: underline;
+      }
+   }
+   &__privacy {
+      font-size: 13px;
+      margin: 10px 0 0;
+      line-height: 1.5;
+      & a {
+         color: $lp-blue-text;
+         text-decoration: underline;
+      }
+   }
+   &--sent {
+      & .lp-form__title:focus {
+         outline: none;
+      }
+      & p {
+         margin-bottom: 12px;
+      }
+   }
+}
+
+.lp-field {
+   margin-bottom: 14px;
+   &--full {
+      grid-column: 1 / -1;
+   }
+   & label {
+      display: block;
+      font-family: var(--tg-heading-font-family);
+      font-weight: 700;
+      font-size: 14px;
+      color: $lp-navy;
+      margin-bottom: 6px;
+   }
+   & input,
+   & select,
+   & textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #c9d2df;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--tg-heading-color);
+      font-size: 16px; // evita zoom automático no iPhone
+      padding: 10px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      &:focus {
+         border-color: $lp-blue;
+         box-shadow: 0 0 0 3px rgba(62, 124, 190, 0.25);
+         outline: none;
+      }
+      &[aria-invalid="true"] {
+         border-color: #b3261e;
+      }
+   }
+   & select {
+      appearance: auto;
+      text-transform: none;
+   }
+   & textarea {
+      min-height: 70px;
+      resize: vertical;
+   }
+   &__error {
+      color: #b3261e;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 6px 0 0;
+   }
+}
+
+.lp-chips {
+   border: 0;
+   padding: 0;
+   margin: 0 0 14px;
+   min-width: 0;
+   & legend {
+      float: none;
+      width: auto;
+      font-family: var(--tg-heading-font-family);
+      font-weight: 700;
+      font-size: 14px;
+      color: $lp-navy;
+      margin-bottom: 6px;
+      padding: 0;
+   }
+   &__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+   }
+}
+
+.lp-chip {
+   position: relative;
+   cursor: pointer;
+   margin: 0;
+   & input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+   }
+   & span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 6px 14px;
+      border: 1px solid #c9d2df;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      color: $lp-navy;
+      background: #fff;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      @media (pointer: coarse) {
+         min-height: 44px;
+      }
+   }
+   & input:checked + span {
+      background: $lp-navy;
+      border-color: $lp-navy;
+      color: #fff;
+   }
+   & input:focus-visible + span {
+      outline: 3px solid #f2b84b;
+      outline-offset: 2px;
+   }
+   &:hover span {
+      border-color: $lp-blue;
+   }
+}
+
+/* ---------- Faixa de confiança ---------- */
+.lp-trust {
+   background: #fff;
+   border-bottom: 1px solid #e3e8f0;
+   padding: 26px 0;
+   &__list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      @media (max-width: 991.98px) {
+         grid-template-columns: repeat(3, 1fr);
+      }
+      @media (max-width: 575.98px) {
+         grid-template-columns: 1fr 1fr;
+      }
+      & li {
+         display: flex;
+         flex-direction: column;
+         gap: 2px;
+         padding-left: 14px;
+         border-left: 3px solid $lp-blue;
+      }
+      & strong {
+         font-family: var(--tg-heading-font-family);
+         font-size: 18px;
+         font-weight: 800;
+         color: $lp-navy;
+         line-height: 1.3;
+      }
+      & span {
+         font-size: 14px;
+         line-height: 1.4;
+      }
+   }
+}
+
+/* ---------- Seções ---------- */
+.lp-section {
+   padding: 100px 0;
+   @media (max-width: 991.98px) {
+      padding: 80px 0;
+   }
+   @media (max-width: 575.98px) {
+      padding: 60px 0;
+   }
+   &--gray {
+      background: $lp-gray;
+   }
+   &__head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 48px;
+      @media (max-width: 575.98px) {
+         margin-bottom: 32px;
+      }
+      & p {
+         font-size: 17px;
+         margin: 0;
+      }
+   }
+   &__title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: $lp-navy;
+      margin-bottom: 16px;
+      @media (max-width: 991.98px) {
+         font-size: 32px;
+      }
+      @media (max-width: 575.98px) {
+         font-size: 27px;
+      }
+   }
+}
+
+.lp-cards {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 24px;
+   @media (max-width: 991.98px) {
+      grid-template-columns: repeat(2, 1fr);
+   }
+   @media (max-width: 575.98px) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+   }
+}
+
+.lp-card {
+   background: var(--tg-color-gray-2);
+   border: 1px solid #e3e8f0;
+   border-radius: 16px;
+   padding: 28px 26px;
+   &__icon {
+      display: inline-block;
+      font-size: 40px;
+      line-height: 1;
+      color: $lp-blue;
+      margin-bottom: 16px;
+   }
+   &__title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: $lp-navy;
+   }
+   & p {
+      margin: 0;
+   }
+   // No celular: ícone ao lado do título, cartões mais baixos
+   @media (max-width: 575.98px) {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      column-gap: 14px;
+      align-items: center;
+      padding: 20px 18px;
+      &__icon {
+         font-size: 32px;
+         margin: 0;
+      }
+      &__title {
+         margin: 0;
+         font-size: 18px;
+      }
+      & p {
+         grid-column: 1 / -1;
+         margin-top: 8px;
+      }
+   }
+}
+
+.lp-steps {
+   display: grid;
+   grid-template-columns: repeat(5, 1fr);
+   gap: 20px;
+   counter-reset: none;
+   @media (max-width: 1199.98px) {
+      grid-template-columns: repeat(3, 1fr);
+   }
+   @media (max-width: 767.98px) {
+      grid-template-columns: 1fr;
+      gap: 14px;
+   }
+}
+
+.lp-step {
+   background: #fff;
+   border-radius: 16px;
+   padding: 26px 22px;
+   box-shadow: 0 10px 30px rgba(34, 49, 94, 0.08);
+   &__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: $lp-blue-text;
+      color: #fff;
+      font-family: var(--tg-heading-font-family);
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 14px;
+   }
+   &__title {
+      font-size: 19px;
+      font-weight: 700;
+      color: $lp-navy;
+      margin-bottom: 8px;
+   }
+   & p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+   }
+}
+
+.lp-photo {
+   border-radius: 20px;
+   overflow: hidden;
+   aspect-ratio: 4 / 3;
+   & img {
+      display: block;
+   }
+   &--square {
+      aspect-ratio: 1 / 1;
+      @media (max-width: 991.98px) {
+         aspect-ratio: 4 / 3;
+      }
+   }
+}
+
+.lp-doc-card {
+   background: #fff;
+   border-radius: 16px;
+   padding: 30px 28px 14px;
+   height: 100%;
+   &__title {
+      font-size: 21px;
+      font-weight: 700;
+      color: $lp-navy;
+      margin-bottom: 18px;
+   }
+}
+
+/* Listas com o "check" do template */
+.lp-troca .choose__list li {
+   text-transform: none;
+}
+
+/* ---------- Nova jornada (fim da escala 6x1) ---------- */
+.lp-escala {
+   background: $lp-navy-dark;
+   color: rgba(255, 255, 255, 0.88);
+   & .lp-section__title {
+      color: #fff;
+   }
+   & a {
+      color: $lp-light-blue;
+      text-decoration: underline;
+      &:hover {
+         color: #fff;
+      }
+   }
+   & .tg-btn {
+      text-decoration: none;
+   }
+   & .tg-btn.white-btn {
+      color: $lp-navy;
+   }
+   &__note {
+      font-size: 15px;
+   }
+   &__more {
+      margin: 20px 0 8px;
+      font-weight: 600;
+   }
+   &__sources {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.75);
+      margin: 0;
+   }
+}
+
+.lp-timeline {
+   margin: 24px 0;
+   display: grid;
+   gap: 14px;
+   & li {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid $lp-blue;
+      border-radius: 0 10px 10px 0;
+      @media (max-width: 575.98px) {
+         grid-template-columns: 1fr;
+         gap: 4px;
+      }
+   }
+   & strong {
+      color: $lp-light-blue;
+      font-family: var(--tg-heading-font-family);
+      font-weight: 800;
+      font-size: 17px;
+   }
+   & span {
+      color: #fff;
+   }
+}
+
+/* ---------- Segmentos ---------- */
+.lp-tags {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 12px;
+   & li {
+      background: $lp-gray;
+      color: $lp-navy;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-size: 15px;
+   }
+}
+
+/* ---------- Quem atende (vídeo + depoimentos) ---------- */
+.lp-video {
+   position: relative;
+   border-radius: 20px;
+   overflow: hidden;
+   & img {
+      display: block;
+      width: 100%;
+      height: auto;
+   }
+   & .video__icon {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 76px;
+      height: 76px;
+      border: 0;
+      cursor: pointer;
+      color: $lp-navy;
+   }
+}
+
+.lp-quotes {
+   display: grid;
+   gap: 16px;
+   margin-top: 24px;
+}
+
+.lp-quote {
+   margin: 0;
+   background: #fff;
+   border-left: 4px solid $lp-blue;
+   border-radius: 0 14px 14px 0;
+   padding: 18px 22px;
+   & blockquote {
+      margin: 0 0 8px;
+      padding: 0;
+      border: 0;
+      background: none;
+      &::before,
+      &::after {
+         display: none;
+      }
+      & p {
+         margin: 0;
+         font-style: italic;
+         color: var(--tg-heading-color);
+      }
+   }
+   & figcaption {
+      font-size: 14px;
+      font-weight: 700;
+      color: $lp-navy;
+   }
+}
+
+/* ---------- FAQ ---------- */
+.lp-faq .faq__wrap > .title {
+   font-size: 34px;
+   font-weight: 800;
+   text-align: center;
+   margin-bottom: 30px;
+   @media (max-width: 575.98px) {
+      font-size: 26px;
+   }
+}
+.lp-faq .accordion-button {
+   min-height: 56px;
+   &:not(.collapsed) {
+      color: $lp-blue-text; // pergunta aberta: contraste >= 4,5:1 sobre o fundo claro do acordeão
+   }
+}
+.lp-updated {
+   text-align: center;
+   font-size: 14px;
+   margin: 24px 0 0;
+}
+
+/* ---------- Chamada final ---------- */
+.lp-final {
+   padding: 0 0 100px;
+   @media (max-width: 575.98px) {
+      padding-bottom: 60px;
+   }
+   &__box {
+      background: $lp-navy;
+      border-radius: 24px;
+      padding: 60px 40px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+      @media (max-width: 575.98px) {
+         padding: 40px 20px;
+      }
+      & p {
+         max-width: 640px;
+         margin: 0 auto;
+         font-size: 17px;
+      }
+      & .tg-btn.white-btn {
+         color: $lp-navy;
+      }
+   }
+   &__title {
+      color: #fff;
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      @media (max-width: 575.98px) {
+         font-size: 26px;
+      }
+   }
+   & .lp-cta-buttons--center {
+      margin-top: 28px;
+   }
+}
+
+/* ---------- Endereço e mapa ---------- */
+.lp-location {
+   background: $lp-gray;
+}
+.lp-nap {
+   display: grid;
+   gap: 18px;
+   margin-top: 10px;
+   & li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+   }
+   & svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      color: $lp-blue;
+   }
+   & span {
+      display: flex;
+      flex-direction: column;
+      color: var(--tg-heading-color);
+      font-weight: 500;
+   }
+   & strong {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tg-body-color);
+   }
+   & a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--tg-heading-color);
+      overflow-wrap: anywhere;
+      &:hover {
+         color: $lp-blue;
+      }
+   }
+}
+.lp-map {
+   border-radius: 20px;
+   overflow: hidden;
+   background: #dfe6ef;
+   aspect-ratio: 16 / 10;
+   & iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+   }
+}
+
+/* ---------- Rodapé enxuto ---------- */
+.lp-footer {
+   background: $lp-navy-dark;
+   color: rgba(255, 255, 255, 0.8);
+   padding: 50px 0 24px;
+   font-size: 15px;
+   // Barra fixa de contato (celular e tablet): espaço no fim da página para não cobrir o rodapé
+   @media (max-width: 991.98px) {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+   }
+   &__grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr 1fr;
+      gap: 30px;
+      @media (max-width: 767.98px) {
+         grid-template-columns: 1fr;
+      }
+   }
+   &__slogan {
+      margin: 12px 0 0;
+      color: rgba(255, 255, 255, 0.8);
+   }
+   &__contact {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-style: normal;
+      margin: 0;
+   }
+   & a,
+   &__linkbtn {
+      color: #fff;
+      &:hover {
+         color: $lp-light-blue;
+      }
+   }
+   &__links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      & a,
+      & .lp-footer__linkbtn {
+         display: inline-flex;
+         align-items: center;
+         min-height: 44px;
+      }
+   }
+   &__linkbtn {
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font-size: 15px;
+      cursor: pointer;
+   }
+   &__bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 30px;
+      padding-top: 18px;
+      & p {
+         margin: 0;
+         font-size: 14px;
+         color: rgba(255, 255, 255, 0.7);
+      }
+   }
+}
+
+/* ---------- Barra fixa de contato (celular e tablet, até 991px) ---------- */
+.lp-sticky {
+   display: none;
+   @media (max-width: 991.98px) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 98;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: #fff;
+      box-shadow: 0 -6px 20px rgba(25, 36, 69, 0.15);
+   }
+   &__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      border-radius: 50px;
+      font-family: var(--tg-heading-font-family);
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      &:hover,
+      &:focus-visible {
+         color: #fff;
+      }
+      &--wa {
+         background: $lp-green;
+      }
+      &--tel {
+         background: $lp-navy;
+      }
+      & svg {
+         width: 20px;
+         height: 20px;
+      }
+   }
+}
+
+/* Botão flutuante (só no computador, a partir de 992px) e "voltar ao topo" acima da barra no celular/tablet */
+.lp-float {
+   @media (max-width: 991.98px) {
+      display: none !important;
+   }
+}
+body:has(.lp-sticky) .scroll__top.open {
+   @media (max-width: 991.98px) {
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+   }
+}
+body:has(.lp-sticky) .Toastify__toast-container--top-center {
+   @media (max-width: 991.98px) {
+      top: 8px;
+   }
+}
+
+/* ---------- Banner de consentimento (LGPD), só aparece com IDs de medição configurados ---------- */
+.zb-consent {
+   position: fixed;
+   left: 16px;
+   right: 16px;
+   bottom: 16px;
+   z-index: 1000;
+   max-width: 760px;
+   margin: 0 auto;
+   background: #fff;
+   color: var(--tg-body-color);
+   border-radius: 16px;
+   box-shadow: 0 16px 40px rgba(25, 36, 69, 0.3);
+   padding: 18px 20px;
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 14px 20px;
+   & p {
+      flex: 1 1 320px;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      text-transform: none;
+      & a {
+         color: var(--tg-theme-primary);
+         text-decoration: underline;
+      }
+   }
+   &__actions {
+      display: flex;
+      gap: 10px;
+      & .tg-btn {
+         min-width: 120px;
+         min-height: 46px;
+         justify-content: center;
+         text-transform: none;
+      }
+   }
+}
+/* Celular: aviso mais baixo (texto menor, botões lado a lado), para cobrir menos a primeira tela */
+@media (max-width: 575.98px) {
+   .zb-consent {
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 12px 14px;
+      gap: 10px;
+      & p {
+         flex-basis: 100%;
+         font-size: 13px;
+         line-height: 1.45;
+      }
+      &__actions {
+         width: 100%;
+         & .tg-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: 44px;
+            padding: 10px 14px;
+         }
+      }
+   }
+}
+/* Botão flutuante do WhatsApp (demais páginas) não fica sob o aviso enquanto ele está aberto, em telas estreitas */
+body:has(.zb-consent) .whatsapp-float {
+   @media (max-width: 991.98px) {
+      visibility: hidden;
+   }
+}
+body:has(.lp-sticky) .zb-consent {
+   @media (max-width: 991.98px) {
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+   }
+}
+
+/* Chamada da página de serviço "Troca de Contador" para a landing page de Erechim */
+.zb-local-callout {
+   margin-top: 40px;
+   padding: 24px 26px;
+   border-radius: 16px;
+   background: var(--tg-color-gray-1);
+   border-left: 4px solid var(--tg-theme-primary);
+   & p {
+      margin: 0 0 10px;
+      text-transform: none;
+      color: var(--tg-heading-color);
+      font-weight: 500;
+   }
+   &__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-family: var(--tg-heading-font-family);
+      font-weight: 700;
+      color: var(--tg-theme-primary);
+      text-decoration: underline;
+      text-transform: none;
+      &:hover {
+         color: var(--tg-theme-secondary);
+      }
+   }
+}

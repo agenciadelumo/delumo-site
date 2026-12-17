@@ -1,0 +1,42 @@
+# Zambon Contabilidade
+
+> Escritório de contabilidade em Erechim-RS (região do Alto Uruguai), fundado em 2010 e conduzido pelo sócio-proprietário Edison Zambon. Endereço: Rua Itália, 169, sala 04, Erechim/RS. Telefone e WhatsApp: (54) 98400-8909. E-mail: contato@zamboncontabilidade.com.br. Atendimento de segunda a sexta, das 7h30 às 18h, presencial no escritório e on-line, para empresas de 34 cidades.
+
+A Zambon Contabilidade atende MEI, microempresas e empresas de pequeno porte com contabilidade, gestão fiscal e tributária, folha de pagamento e departamento pessoal, abertura de empresas e troca de contador. O site mantém uma página de referência, com fontes oficiais e data de atualização, sobre o fim da escala 6x1 e a nova jornada de trabalho (Emenda Constitucional nº 141/2026).
+
+Versão completa em texto, com perguntas e respostas: https://zamboncontabilidade.com.br/llms-full.txt
+
+## Troca de contador em Erechim
+
+- [Troca de Contador em Erechim e Região](https://zamboncontabilidade.com.br/troca-de-contador-erechim): como a Zambon conduz a troca com o escritório atual, os documentos e acessos pedidos, a conferência do balanço de entrada e perguntas frequentes.
+- [Troca de Contador: como funciona](https://zamboncontabilidade.com.br/servicos/troca-de-contador): o serviço de troca de contador, em visão geral.
+
+## Nova jornada de trabalho (fim da escala 6x1)
+
+- [Fim da escala 6x1 e a nova jornada de trabalho](https://zamboncontabilidade.com.br/escala-6x1-x-4x2): situação em dezembro de 2026, com duas folgas semanais e 42 horas desde 16/12/2026, 40 horas a partir de 16/12/2027 e o prazo do eSocial de 15/01/2027. Inclui comparação entre as escalas 6x1 e 4x2, impactos na folha, perguntas frequentes e links para as fontes oficiais.
+
+## Serviços
+
+- [Contabilidade Completa](https://zamboncontabilidade.com.br/servicos/contabilidade-completa): registros contábeis, guias de impostos e livros digitais em dia.
+- [Análise de Riscos](https://zamboncontabilidade.com.br/servicos/analise-de-riscos): diagnóstico preventivo de riscos tributários, trabalhistas e financeiros.
+- [Planejamento Previdenciário](https://zamboncontabilidade.com.br/servicos/planejamento-previdenciario): tempo de contribuição, projeção de benefícios e regras de aposentadoria.
+- [Declaração de Imposto de Renda](https://zamboncontabilidade.com.br/servicos/declaracao-de-imposto-de-renda): elaboração, revisão e transmissão da declaração do IRPF.
+- [Consultoria Especializada](https://zamboncontabilidade.com.br/servicos/consultoria-especializada): orientação para decisões estratégicas e estruturação societária.
+- [Gestão Fiscal e Tributária](https://zamboncontabilidade.com.br/servicos/gestao-fiscal-e-tributaria): apuração de impostos, obrigações acessórias e planejamento tributário.
+- [Folha de Pagamento](https://zamboncontabilidade.com.br/servicos/folha-de-pagamento): admissões, folha mensal, férias, 13º salário, rescisões, eSocial e FGTS Digital.
+- [Abertura de Empresas](https://zamboncontabilidade.com.br/servicos/abertura-de-empresas): viabilidade, contrato social, CNPJ, alvarás e regime tributário inicial.
+- [Deixar de Ser MEI](https://zamboncontabilidade.com.br/servicos/deixar-de-ser-mei): migração de MEI para microempresa com a escolha do regime tributário.
+
+## Reforma Tributária
+
+- [Reforma Tributária para empresas](https://zamboncontabilidade.com.br/reforma-tributaria): CBS e IBS, fim do PIS e da Cofins em 2027 e a transição até 2033.
+
+## Contato
+
+- [Contato](https://zamboncontabilidade.com.br/contato): endereço, mapa, telefone, WhatsApp, e-mail e formulário.
+- [Quem Somos](https://zamboncontabilidade.com.br/quem-somos): história do escritório desde 2010 e forma de atendimento.
+
+## Optional
+
+- [Todos os serviços](https://zamboncontabilidade.com.br/servicos): lista dos 10 serviços.
+- [Política de Privacidade](https://zamboncontabilidade.com.br/politica-de-privacidade): como os dados enviados pelo site, formulários e WhatsApp são tratados (LGPD).

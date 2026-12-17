@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import site from "@/data/site";
 import JsonLd from "@/components/common/JsonLd";
+import Analytics from "@/components/common/Analytics";
+import service_data from "@/data/ServiceData";
 import "../styles/index.scss";
 import { Montserrat, Raleway } from "next/font/google";
 
@@ -18,6 +20,9 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
   display: "swap",
 });
+
+// Perfis sociais cadastrados (vazios por enquanto: nada é publicado em sameAs).
+const socialProfiles = [site.social.facebook, site.social.instagram, site.social.linkedin].filter(Boolean);
 
 const defaultTitle = "Zambon Contabilidade | Contabilidade em Erechim-RS";
 
@@ -77,45 +82,118 @@ export const metadata: Metadata = {
   },
 };
 
-// Escritório local (schema.org AccountingService): somente fatos confirmados (endereço, telefone,
-// e-mail, horário, ano de fundação e coordenadas). Sem CEP, fundador ou avaliações até o cliente confirmar.
+// Entidades do site inteiro (schema.org), num único @graph:
+// - o escritório (AccountingService, que já é LocalBusiness, + ProfessionalService) com @id estável
+//   `${site.url}/#organization`, referenciado pelas demais páginas (Service, Article, WebPage...);
+// - o WebSite (@id `${site.url}/#website`).
+// Somente fatos confirmados (endereço, telefone, e-mail, horário, ano de fundação, coordenadas e serviços).
+// Sem CEP, CNPJ, CRC, fundador ou avaliações até o cliente confirmar (site.registration fica vazio).
+const orgId = `${site.url}/#organization`;
+const { crc, cnpj } = site.registration;
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "AccountingService",
-  "@id": `${site.url}/#organization`,
-  name: site.name,
-  url: site.url,
-  logo: `${site.url}/icon.png`,
-  image: `${site.url}/opengraph-image.jpg`,
-  description: site.description,
-  telephone: site.phoneHref.replace("tel:", ""),
-  email: site.email,
-  foundingDate: String(site.foundedYear),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    addressLocality: site.address.city,
-    addressRegion: site.address.state,
-    addressCountry: "BR",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: site.address.lat,
-    longitude: site.address.lng,
-  },
-  openingHoursSpecification: [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "07:30",
-      closes: "18:00",
+      "@type": ["AccountingService", "ProfessionalService"],
+      "@id": orgId,
+      name: site.name,
+      alternateName: "Zambon Contabilidade Erechim",
+      slogan: site.slogan,
+      url: site.url,
+      logo: { "@type": "ImageObject", url: `${site.url}/icon.png` },
+      image: `${site.url}/opengraph-image.jpg`,
+      description: site.description,
+      telephone: site.phoneHref.replace("tel:", ""),
+      email: site.email,
+      foundingDate: String(site.foundedYear),
+      ...(cnpj ? { taxID: cnpj } : {}),
+      ...(crc ? { hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "Registro no CRC", identifier: crc } } : {}),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.address.street,
+        addressLocality: site.address.city,
+        addressRegion: site.address.state,
+        addressCountry: "BR",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: site.address.lat,
+        longitude: site.address.lng,
+      },
+      hasMap: site.address.mapsUrl,
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "07:30",
+          closes: "18:00",
+        },
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: site.phoneHref.replace("tel:", ""),
+        email: site.email,
+        contactType: "customer service",
+        availableLanguage: "pt-BR",
+      },
+      areaServed: [
+        { "@type": "City", name: "Erechim", containedInPlace: { "@type": "State", name: "Rio Grande do Sul" } },
+        { "@type": "AdministrativeArea", name: "Região do Alto Uruguai (RS)" },
+        { "@type": "State", name: "Rio Grande do Sul" },
+      ],
+      employee: {
+        "@type": "Person",
+        "@id": `${site.url}/#edison-zambon`,
+        name: "Edison Zambon",
+        jobTitle: "Sócio-proprietário",
+        worksFor: { "@id": orgId },
+      },
+      knowsAbout: [
+        "Contabilidade empresarial",
+        "Troca de contador",
+        "Abertura de empresas",
+        "MEI e transição de MEI para ME",
+        "Simples Nacional",
+        "Lucro Presumido e Lucro Real",
+        "Gestão fiscal e tributária",
+        "Folha de pagamento e departamento pessoal",
+        "eSocial",
+        "FGTS Digital",
+        "Fim da escala 6x1",
+        "Nova jornada de trabalho (42 e 40 horas semanais)",
+        "Escalas 5x2, 4x2 e 12x36",
+        "Reforma Tributária (CBS e IBS)",
+        "Declaração de Imposto de Renda",
+        "Planejamento previdenciário",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Serviços contábeis da Zambon Contabilidade",
+        itemListElement: service_data.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": `${site.url}/servicos/${service.slug}#service`,
+            name: service.title,
+            description: service.desc,
+            url: `${site.url}/servicos/${service.slug}`,
+            provider: { "@id": orgId },
+          },
+        })),
+      },
+      ...(socialProfiles.length ? { sameAs: socialProfiles } : {}),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: site.description,
+      inLanguage: "pt-BR",
+      publisher: { "@id": orgId },
     },
   ],
-  areaServed: [
-    { "@type": "City", name: "Erechim" },
-    { "@type": "Country", name: "Brasil" },
-  ],
-  sameAs: [site.social.facebook, site.social.instagram, site.social.linkedin].filter(Boolean),
 };
 
 export const viewport: Viewport = {
@@ -132,6 +210,9 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${raleway.variable} ${montserrat.variable}`}>
       <body>
+        {/* Medição (GTM/Google Ads/Meta Pixel) e banner de cookies: só com IDs em NEXT_PUBLIC_* (README.md).
+            Fica no início do <body> para o aviso de cookies (fixo no rodapé da tela) ser o primeiro item do Tab. */}
+        <Analytics />
         <JsonLd data={organizationJsonLd} />
         {children}
       </body>

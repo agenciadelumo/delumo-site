@@ -18,7 +18,7 @@ const EscalaBanner = () => {
                                 <span className="sub-title">{escala_intro.sub_title}</span>
                                 <h2 className="title">{escala_intro.title}</h2>
                             </div>
-                            <p>{escala_intro.text}</p>
+                            <p>{escala_intro.banner_text}</p>
                             <div className="cta__content-bottom">
                                 <Link href="/escala-6x1-x-4x2" className="tg-btn white-btn">Entenda a mudança
                                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">

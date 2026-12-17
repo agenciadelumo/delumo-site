@@ -51,7 +51,7 @@ const hero_data: DataType[] = [
         bg_position: "58% center",
         sub_title: "Troca de contador",
         title: "Trocar de contador pode ser simples e seguro",
-        desc: "Cuidamos de toda a transição: auditoria do balanço de entrada, migração dos registros e contato com o contador anterior, sem interromper a rotina da sua empresa.",
+        desc: "Cuidamos de toda a transição: conferência do balanço de entrada, migração dos registros e contato com o contador anterior, sem interromper a rotina da sua empresa.",
         btn_primary: { label: "Quero trocar de contador", href: "/servicos/troca-de-contador" },
         btn_secondary: {
             label: "Falar no WhatsApp",

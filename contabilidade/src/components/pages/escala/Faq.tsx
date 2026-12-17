@@ -4,7 +4,7 @@ import FaqAccordion from "@/components/pages/services/shared/FaqAccordion"
 const Faq = () => {
     if (!escala_faqs.length) return null;
     return (
-        <section className="faq__area section-py-140">
+        <section className="faq__area section-pt-140">
             <div className="container">
                 <div className="row justify-content-center">
                     <div className="col-xl-9 col-lg-10">

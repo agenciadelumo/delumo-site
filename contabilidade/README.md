@@ -31,6 +31,7 @@ Para usar outra porta: `npx next dev -p 3100` ou `npx next start -p 3100`.
 | `/reforma-tributaria` | `src/app/reforma-tributaria/page.tsx` → `src/components/pages/choose/` | Reforma Tributária |
 | `/escala-6x1-x-4x2` | `src/app/escala-6x1-x-4x2/page.tsx` → `src/components/pages/escala/` | Fim da escala 6x1 |
 | `/contato` | `src/app/contato/page.tsx` → `src/components/pages/contact/` | Contato, mapa e formulário |
+| `/troca-de-contador-erechim` | `src/app/troca-de-contador-erechim/page.tsx` → `src/components/pages/lp-troca/` | Landing page de campanhas (Google Ads e Instagram/Facebook): troca de contador em Erechim. Fora do menu; textos em `src/data/LandingTrocaData.ts` |
 
 O título, a descrição e o link canônico de cada página ficam no `metadata` do `page.tsx` correspondente. O título e a descrição padrão do site ficam em `src/app/layout.tsx`.
 
@@ -84,6 +85,36 @@ Os textos que não estão em `src/data/` (títulos de seções e chamadas) ficam
 
 Sem `SMTP_HOST`, `SMTP_USER` e `SMTP_PASS`, o site continua funcionando. Nesse caso o formulário mostra um aviso que sugere o contato pelo WhatsApp. Há também um campo oculto contra robôs (honeypot).
 
+## Landing page de campanhas e medição (variáveis de ambiente)
+
+A página `/troca-de-contador-erechim` recebe o tráfego dos anúncios. Ela não aparece no menu principal; há links na página do serviço "Troca de Contador" e no sitemap.
+
+**Personalização pelo anúncio** (`src/lib/campaign.ts` e `src/components/pages/lp-troca/CampaignContext.tsx`):
+
+- Lê `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `kw`, `gclid`, `gbraid`, `wbraid` e `fbclid`.
+- Guarda o primeiro e o último contato no navegador (localStorage, 90 dias) e o contato da sessão (sessionStorage).
+- O termo do anúncio escolhe o título e o subtítulo de uma lista fechada (`hero_variants` em `LandingTrocaData.ts`): troca, local (Erechim), insatisfação, MEI, regime tributário, escala 6x1/jornada e folha. O texto da URL nunca é exibido.
+- Instagram/Facebook: texto mais curto e WhatsApp em destaque. Google (cpc): ligação e formulário em destaque.
+- A mensagem do WhatsApp diz de onde a pessoa veio (ex.: "Vim pelo anúncio do Instagram...").
+- O formulário envia o campo `origem` (até 400 caracteres), por exemplo `lp-troca|src=google|med=cpc|camp=...|term=...|click=gclid|ses=new|ft=google/cpc|v=escala` (`ses=ret` quando a pessoa volta sem parâmetros e os campos repetem o último contato salvo). IDs de clique não são guardados por inteiro, só o tipo.
+- Sugestão de sufixo de URL no Google Ads: `utm_source=google&utm_medium=cpc&utm_campaign={_campanha}&utm_term={keyword}&utm_content={creative}`. Na Meta: `utm_source=instagram&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}`.
+
+**Medição de conversões** (`src/lib/tracking.ts` e `src/components/common/Analytics.tsx`). Todas as variáveis são opcionais; sem elas nenhum script externo é carregado e o aviso de cookies não aparece:
+
+| Variável | Descrição |
+| --- | --- |
+| `NEXT_PUBLIC_GTM_ID` | Contêiner do Google Tag Manager (ex.: `GTM-XXXXXXX`) |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | ID da conta do Google Ads para a tag do Google (ex.: `AW-123456789`) |
+| `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL` | Rótulo da conversão "Lead" do Google Ads (envio do formulário) |
+| `NEXT_PUBLIC_META_PIXEL_ID` | ID do Pixel da Meta (Instagram/Facebook) |
+
+- Eventos no `dataLayer`: `lp_view`, `form_start`, `generate_lead` (envio aceito), `whatsapp_click` e `phone_click` (qualquer link de WhatsApp ou telefone do site).
+- Com `NEXT_PUBLIC_GOOGLE_ADS_ID` e `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`: `gtag('event','conversion')` no envio do formulário.
+- Com `NEXT_PUBLIC_META_PIXEL_ID`: `fbq('track','Lead')` no envio e `fbq('track','Contact')` nos cliques de WhatsApp e telefone.
+- LGPD: o Consent Mode v2 do Google é declarado com tudo negado e **nenhum script externo (GTM, gtag.js ou Pixel da Meta) é carregado antes do "Aceitar"** (Consent Mode "básico": sem pings sem cookies antes do consentimento, como diz a Política de Privacidade). Consequência: sem consentimento não há modelagem de conversões do Google. Se o cliente preferir o modo "avançado" (tags do Google carregadas antes, sem cookies), é preciso mudar `Analytics.tsx` **e** reescrever o item 5 da Política de Privacidade. O aviso tem "Aceitar" e "Recusar" com o mesmo peso e link para a Política de Privacidade; "Preferências de cookies" no rodapé de todas as páginas reabre a escolha.
+- Imagens de compartilhamento no ambiente de teste: com `NEXT_PUBLIC_BASE_PATH` (ex.: delumo.com.br/contabilidade), o Next.js monta as URLs de `og:image`/`twitter:image` com o domínio de produção + o caminho base (`https://zamboncontabilidade.com.br/contabilidade/...`), que não existe. Só as prévias de links do ambiente de teste ficam sem imagem; o build de produção (sem caminho base) não é afetado.
+- As variáveis `NEXT_PUBLIC_*` entram no código no momento do build: depois de cadastrá-las, gere o site de novo.
+
 ## Estrutura resumida
 
 ```
@@ -105,19 +136,21 @@ Itens marcados com `TODO` no código (`grep -rn "TODO" src`):
 1. `src/data/site.ts`: informar os perfis oficiais de Facebook, Instagram e LinkedIn. Enquanto estiverem vazios, os ícones de redes sociais ficam ocultos (rodapé, menu lateral e menu mobile).
 2. `src/data/TestimonialData.ts`: confirmar a atividade ou empresa de cada depoente, hoje exibida como "Cliente Zambon", e se autorizam o uso de foto.
 3. `src/data/CunterData.ts`: dizer se quer exibir números reais, como a quantidade de empresas atendidas.
+4. `src/data/site.ts` (`registration`): número de registro no CRC e CNPJ do escritório. O Código de Ética do contador (NBC PG 01) pede esses dados em anúncios e na publicidade digital; quando preenchidos, aparecem no rodapé da landing page.
+5. IDs de medição (GTM, Google Ads, Pixel da Meta), se o cliente quiser medir as campanhas (seção "Landing page de campanhas e medição").
 
 Outros pontos para confirmar antes de publicar:
 
-4. Link do Portal do Cliente (Onvio) em `site.panelUrl`.
-5. SMTP do formulário (veja a seção acima).
-6. **Textos legais:**
+6. Link do Portal do Cliente (Onvio) em `site.panelUrl`.
+7. SMTP do formulário (veja a seção acima).
+8. **Textos legais:**
    - Reforma Tributária (`ReformaData.ts`) e Escala 6x1 (`EscalaData.ts`): conferir com o texto oficial da EC 141/2026, do Decreto 13.173/2026, da Resolução do Senado 61/2026 e da LC 227/2026. Revisar as datas ("a partir de 16 de dezembro de 2026") depois da publicação.
    - Limite de faturamento do MEI: se a nova lei for sancionada, citar o valor vigente no FAQ de "Deixar de Ser MEI".
-7. **Processos descritos nos serviços:**
+9. **Processos descritos nos serviços:**
    - atendimento digital para outras cidades;
    - consultoria presencial ou por videochamada;
    - integração com conta bancária e emissor de notas;
    - holding e planejamento sucessório;
    - acompanhamento de malha fina;
    - contato com o contador anterior e termo de entrega na troca de contador.
-8. Fotos: as imagens de pessoas e escritórios são de banco de imagens. Se houver fotos próprias da equipe e do escritório, é só substituí-las em `src/assets/img/`.
+10. Fotos: as imagens de pessoas e escritórios são de banco de imagens. Se houver fotos próprias da equipe e do escritório, é só substituí-las em `src/assets/img/`.

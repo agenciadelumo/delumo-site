@@ -1,0 +1,95 @@
+# Zambon Contabilidade — base de conhecimento
+
+> Escritório de contabilidade em Erechim-RS, região do Alto Uruguai, fundado em 2010. Atende MEI, microempresas e empresas de pequeno porte, presencialmente e on-line. Este arquivo resume, em texto simples, as informações publicadas em https://zamboncontabilidade.com.br. Última atualização: 17/12/2026.
+
+## Dados do escritório
+
+- Nome: Zambon Contabilidade
+- Sócio-proprietário: Edison Zambon
+- Endereço: Rua Itália, 169, sala 04, Erechim/RS
+- Telefone e WhatsApp: (54) 98400-8909 (+55 54 98400-8909)
+- E-mail: contato@zamboncontabilidade.com.br
+- Horário: segunda a sexta, das 7h30 às 18h
+- Fundação: 2010
+- Atendimento: presencial no escritório em Erechim e on-line (WhatsApp, telefone, e-mail e videochamada), para empresas de 34 cidades. Documentos e guias ficam disponíveis no Portal do Cliente.
+- Site: https://zamboncontabilidade.com.br
+- Contato: https://zamboncontabilidade.com.br/contato
+
+## Serviços
+
+- Contabilidade Completa: registros contábeis, guias de impostos e livros digitais da empresa em dia, com prazos acompanhados e informação clara para decidir. https://zamboncontabilidade.com.br/servicos/contabilidade-completa
+- Análise de Riscos: avaliação preventiva de passivos e diagnóstico de riscos operacionais, tributários e financeiros. https://zamboncontabilidade.com.br/servicos/analise-de-riscos
+- Planejamento Previdenciário: estudo do tempo de contribuição, projeção de benefícios e análise das regras de aposentadoria. https://zamboncontabilidade.com.br/servicos/planejamento-previdenciario
+- Declaração de Imposto de Renda: elaboração, revisão e transmissão da Declaração de Ajuste Anual (IRPF), com análise de deduções. https://zamboncontabilidade.com.br/servicos/declaracao-de-imposto-de-renda
+- Consultoria Especializada: orientação técnica para decisões estratégicas e estruturação societária. https://zamboncontabilidade.com.br/servicos/consultoria-especializada
+- Gestão Fiscal e Tributária: apuração de impostos, conformidade fiscal, planejamento tributário e obrigações acessórias. https://zamboncontabilidade.com.br/servicos/gestao-fiscal-e-tributaria
+- Folha de Pagamento: admissões, folha mensal, férias, 13º salário, rescisões, eSocial, FGTS Digital e DCTFWeb. https://zamboncontabilidade.com.br/servicos/folha-de-pagamento
+- Troca de Contador: transição de contabilidade com conferência do balanço de entrada e migração dos registros. https://zamboncontabilidade.com.br/servicos/troca-de-contador
+- Abertura de Empresas: viabilidade, registro do contrato social, CNPJ, alvarás e enquadramento tributário inicial. https://zamboncontabilidade.com.br/servicos/abertura-de-empresas
+- Deixar de Ser MEI: migração de MEI para microempresa com a escolha do regime tributário. https://zamboncontabilidade.com.br/servicos/deixar-de-ser-mei
+
+## Troca de contador em Erechim: como funciona
+
+Página: https://zamboncontabilidade.com.br/troca-de-contador-erechim
+
+A troca de contador pode ser feita em qualquer época do ano e não muda o regime tributário da empresa. A Zambon conduz a transição em cinco etapas, com datas combinadas entre a empresa, a Zambon e o escritório anterior:
+
+1. Diagnóstico e proposta: conversa no escritório ou on-line sobre regime tributário, funcionários e pendências conhecidas. Escopo e valores são apresentados por escrito antes de qualquer contratação.
+2. Comunicação ao contador atual: a empresa comunica a decisão por escrito, respeitando o aviso e as condições do contrato atual, e o encerramento é formalizado em distrato. Pelo Código de Ética do contador (NBC PG 01, item 4, alínea l), o contador substituído informa ao novo os fatos que ele precisa conhecer. O contato técnico com o escritório anterior fica com a Zambon.
+3. Documentos e acessos: livros, balancetes, declarações e dados da folha são recebidos por termo de entrega. A empresa autoriza a Zambon no e-CAC (Autorizações de Acesso), no FGTS Digital e na Receita Estadual do RS e, se for o caso, revoga as autorizações antigas.
+4. Conferência do balanço de entrada: antes de assumir, a Zambon confere saldos contábeis, guias pagas, obrigações entregues e pendências.
+5. Rotina assumida e planejamento: no mês combinado, guias, folha e obrigações passam a sair pela Zambon, com revisão do regime tributário.
+
+Documentos e acessos pedidos à empresa (a lista exata depende do porte e do regime): contrato social e alterações (ou certificado do MEI); contrato atual de serviços contábeis; certificado digital ou Autorização de Acesso no e-CAC (conta gov.br prata ou ouro); autorização no FGTS Digital e no DET, quando houver funcionários; autorização na Receita Estadual do RS, quando houver inscrição estadual; acesso ao emissor de notas fiscais de serviço (NFS-e).
+
+Pedidos ao escritório anterior, com autorização da empresa: livros contábeis e fiscais, balancetes e último balanço; declarações entregues e recibos; guias pagas e parcelamentos; dados da folha (empregados, férias, banco de horas e eventos do eSocial).
+
+### Perguntas frequentes sobre troca de contador
+
+- Posso trocar de contador no meio do ano? Sim. Combina-se o mês (competência) a partir do qual o novo escritório assume; até ali, o escritório anterior conclui as obrigações do período do contrato dele, salvo se o distrato disser outra coisa.
+- Preciso avisar o contador atual? Sim, por escrito, respeitando o prazo de aviso e as condições do contrato atual. O distrato define como e quando os documentos serão devolvidos.
+- Quanto tempo leva a troca? Depende do prazo de aviso do contrato atual, da organização dos documentos, da liberação dos acessos e da entrega do escritório anterior. Não há prazo fixo: o cronograma é montado no diagnóstico.
+- O contador anterior pode ficar com os documentos? Os livros e documentos são da empresa. A forma e a data da devolução costumam constar do distrato, e a entrega é registrada em termo ou protocolo.
+- A empresa fica sem contador durante a transição? Não. Antes de começar, combina-se a data de corte entre o escritório anterior e a Zambon.
+- Preciso trocar o certificado digital e as senhas? Trocar o certificado não é obrigatório. O recomendado é revogar as autorizações dadas ao escritório anterior (e-CAC, FGTS Digital e Receita Estadual) e trocar senhas que eram compartilhadas, como a do emissor de notas.
+- Quanto custa trocar de contador? Depende do porte, do regime tributário, do número de funcionários e do volume de notas. A Zambon não divulga tabela: apresenta escopo e valores por escrito antes da contratação.
+- A Zambon atende fora de Erechim? Sim, empresas de 34 cidades, presencialmente ou a distância.
+
+## Fim da escala 6x1 e a nova jornada de trabalho
+
+Página de referência: https://zamboncontabilidade.com.br/escala-6x1-x-4x2
+Situação em 17/12/2026, conferida nos textos oficiais (o item do STF se baseia em notícias):
+
+- A Emenda Constitucional nº 141, de 16/10/2026, acabou com a escala 6x1 como regra geral.
+- Desde 16/12/2026: dois dias de descanso semanal remunerado (cada um de 24 horas seguidas, um preferencialmente aos domingos) e jornada máxima de 42 horas semanais, sem redução de salário, inclusive dos pisos.
+- A partir de 16/12/2027: limite de 40 horas semanais, mantidas as duas folgas.
+- O limite de 8 horas diárias continua na Constituição. Sobre fechar as 42 horas em cinco dias de 8h24: segundo o noticiado sobre a liminar do STF (ADIs 8.041 e 8.042), os 24 minutos não seriam hora extra até 15/12/2027; a página do Ministério do Trabalho orienta que, sem acordo de compensação, eles sejam pagos como hora extra.
+- STF: em 12/11/2026, o relator das ações sobre as regras de transição (entre elas as ADIs 8.041 e 8.042), ministro Flávio Dino, manteve o calendário em decisão liminar, levada a referendo do Plenário em sessão virtual marcada para 14 e 15/12/2026. O resultado oficial ainda não foi publicado.
+- Exceção (art. 8º da EC 141): ao empregado com diploma de nível superior e salário mensal igual ou superior a duas vezes e meia o teto dos benefícios do INSS não se aplicam as regras de duração e de controle de jornada, salvo liberalidade do empregador ou norma coletiva; as duas folgas semanais continuam valendo.
+- Convenção ou acordo coletivo pode prever regime de compensação com semanas de uma só folga, desde que o mês garanta a média de duas folgas por semana.
+- Salário-hora: divisor 210 na fase de 42 horas e 200 na de 40 horas (Decreto nº 13.173/2026).
+- Comércio: onde há trabalho aos domingos, a folga deve coincidir com o domingo ao menos uma vez a cada três semanas (Portaria MTE nº 2.041/2026).
+- eSocial: todos os empregadores devem atualizar a jornada de todos os vínculos ativos pelo evento S-2206 até 15/01/2027. Admissões a partir de 16/12/2026 já usam os novos códigos.
+- MEI, microempresas e empresas de pequeno porte seguem as mesmas datas por enquanto. A lei complementar com medidas transitórias prevista na emenda ainda não existe.
+- Banco de horas: o saldo acumulado até 15/12/2026 segue o acordo que o criou.
+- Fiscalização: nos primeiros 90 dias de cada nova obrigação, aplica-se a dupla visita (orientação antes da autuação), exceto em falta de registro do empregado, fraude ou embaraço à fiscalização.
+- Ainda pendente: lei complementar para MEI, ME e EPP; lei sobre regimes diferenciados; resultado oficial do referendo no STF e publicação do acórdão; renegociação das convenções coletivas.
+
+A Zambon simula o impacto da nova jornada na folha de pagamento (escalas 5x2, 4x2 ou 12x36, salário-hora, horas extras e cobertura de turnos) e atualiza as jornadas no eSocial: https://zamboncontabilidade.com.br/servicos/folha-de-pagamento
+
+Fontes oficiais:
+- Emenda Constitucional nº 141/2026: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm
+- Decreto nº 13.173/2026: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm
+- Portaria MTE nº 2.041/2026 (compilada em 11/12/2026): https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf
+- Ministério do Trabalho e Emprego, fim da escala 6x1: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1
+- eSocial, prazo de 15/01/2027: https://www.gov.br/esocial/pt-br/noticias/fim-da-escala-6x1-empregadores-devem-informar-as-mudancas-nas-jornadas-de-trabalho-no-esocial-ate-15-de-janeiro
+
+## Reforma Tributária
+
+Página: https://zamboncontabilidade.com.br/reforma-tributaria
+
+A Reforma Tributária do consumo (Emenda Constitucional 132/2023 e Leis Complementares 214/2025 e 227/2026) substitui PIS, Cofins, ICMS e ISS pela CBS (federal) e pelo IBS (estados e municípios). Depois do ano-teste de 2026, a CBS passa a ser cobrada de forma efetiva em janeiro de 2027, quando o PIS e a Cofins são extintos. A transição vai até 2033. A Zambon simula o impacto da CBS e do IBS e orienta sobre créditos, preços, notas fiscais e a opção das empresas do Simples Nacional.
+
+## Privacidade
+
+Política de Privacidade (LGPD): https://zamboncontabilidade.com.br/politica-de-privacidade

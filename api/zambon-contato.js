@@ -47,6 +47,8 @@ const clean = (value, max) =>
     .trim()
     .slice(0, max);
 
+const ORIGEM_MAX = 400;
+
 function validate(body) {
   if (!body || typeof body !== "object") throw Error("Dados inválidos.");
   const nome = clean(body.nome, 120);
@@ -60,7 +62,8 @@ function validate(body) {
   if (digits.length < 10 || digits.length > 13) throw Error("Informe um telefone ou WhatsApp válido, com DDD.");
   if (!servicos.has(servico)) throw Error("Selecione o serviço de interesse.");
   if (mensagem.length < 5) throw Error("Escreva uma mensagem contando como podemos ajudar.");
-  return { nome, email, telefone, servico, mensagem, origem: clean(body.origem, 120) };
+  // origem: página + resumo da campanha (utm/clique) montado pela landing page; até ORIGEM_MAX caracteres.
+  return { nome, email, telefone, servico, mensagem, origem: clean(body.origem, ORIGEM_MAX) };
 }
 
 async function db() {

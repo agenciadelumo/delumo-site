@@ -24,7 +24,7 @@ const HowWeHelp = () => {
                                 <span className="sub-title">Como ajudamos</span>
                                 <h2 className="title">A Zambon cuida da transição com você</h2>
                             </div>
-                            <p style={{ textTransform: "none", fontWeight: 500, color: "var(--tg-body-color)" }}>Nosso <Link href="/servicos/folha-de-pagamento">departamento pessoal</Link> analisa a realidade da sua empresa e da sua categoria para indicar a escala mais adequada, com segurança jurídica e custo sob controle.</p>
+                            <p style={{ textTransform: "none", fontWeight: 500, color: "var(--tg-body-color)" }}>Nosso <Link href="/servicos/folha-de-pagamento">departamento pessoal</Link> analisa a realidade da sua empresa e da sua categoria para indicar a escala mais adequada, com segurança jurídica e custo sob controle. Vai mudar de escritório? Revisamos escalas, folha e eSocial já na <Link href="/troca-de-contador-erechim">troca de contador em Erechim</Link>.</p>
                             {escala_how_we_help.length > 0 && (
                                 <ul className="choose__list choose__list-three list-wrap" style={{ marginBottom: "35px" }}>
                                     {escala_how_we_help.map((item, i) => (

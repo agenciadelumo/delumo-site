@@ -16,7 +16,9 @@ const submitContact = async (formData: FormData): Promise<ContactFormState> => {
         const response = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...body, origem: window.location.pathname }),
+            // origem: resumo da campanha enviado pela landing page (campo oculto "origem") ou, nos demais
+            // formulários, o caminho da página. A API guarda até 400 caracteres.
+            body: JSON.stringify({ ...body, origem: String(formData.get("origem") || window.location.pathname).slice(0, 400) }),
         });
         const data = await response.json().catch(() => ({}));
         if (response.ok) return { success: true, ts: Date.now() };

@@ -1,14 +1,14 @@
 import site from "@/data/site";
 
 // Botão flutuante de WhatsApp (canto inferior esquerdo; o "voltar ao topo" fica à direita).
-// Estilos em src/styles/zambon-common.scss
-const WhatsAppFloat = () => {
+// Estilos em src/styles/zambon-common.scss. A landing page passa a mensagem da campanha (href) e uma classe extra.
+const WhatsAppFloat = ({ href = site.whatsappUrl, className = "whatsapp-float" }: { href?: string; className?: string }) => {
    return (
       <a
-         href={site.whatsappUrl}
+         href={href}
          target="_blank"
          rel="noopener noreferrer"
-         className="whatsapp-float"
+         className={className}
          aria-label="Fale com a Zambon Contabilidade pelo WhatsApp"
          title="Fale conosco pelo WhatsApp"
       >

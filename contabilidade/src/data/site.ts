@@ -34,6 +34,11 @@ const site = {
    hours: "Segunda a sexta, das 7h30 às 18h",
    whatsappNumber,
    whatsappUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
+   // Registro profissional. O Código de Ética do contador (NBC PG 01, item 4, alínea r) pede o nome, a categoria e
+   // o número de registro no CRC em todo anúncio; a orientação do CFC para organizações contábeis acrescenta o
+   // CNPJ na publicidade digital (conferir no site do CFC antes de publicar). Vazios = não exibidos.
+   // TODO: preencher com os dados oficiais informados pelo cliente (não inventar).
+   registration: { crc: "", cnpj: "" } as { crc: string; cnpj: string },
    // Portal do Cliente (Onvio) - mesmo link do botão "Acessar Painel" do site antigo
    panelUrl: "https://onvio.com.br/br-portal-do-cliente/",
    // Enquanto estiverem vazias, os ícones não são exibidos (o WhatsApp continua).

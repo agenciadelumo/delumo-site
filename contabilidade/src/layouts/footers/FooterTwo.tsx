@@ -8,6 +8,7 @@ import shape_1 from "@/assets/img/images/footer_shape.svg"
 import site, { hasSocialProfiles } from "@/data/site"
 import service_data from "@/data/ServiceData"
 import SocialLinks from "@/layouts/SocialLinks"
+import CookiePrefsLink from "@/components/common/CookiePrefsLink"
 
 // Principais serviços exibidos no rodapé (ordem do briefing do cliente)
 const footer_slugs = [
@@ -51,6 +52,7 @@ const FooterTwo = () => {
                            <li><Link href="/quem-somos" style={{ textTransform: "none" }}>Quem Somos</Link></li>
                            <li><Link href="/reforma-tributaria" style={{ textTransform: "none" }}>Reforma Tributária</Link></li>
                            <li><Link href="/escala-6x1-x-4x2" style={{ textTransform: "none" }}>Escala 6x1 x 4x2</Link></li>
+                           <li><Link href="/troca-de-contador-erechim" style={{ textTransform: "none" }}>Troca de Contador em Erechim</Link></li>
                            <li><Link href="/contato" style={{ textTransform: "none" }}>Contato</Link></li>
                         </ul>
                      </div>
@@ -119,7 +121,7 @@ const FooterTwo = () => {
                   )}
                   <div className={hasSocialProfiles ? "col-sm-6" : "col-12"}>
                      <div className={hasSocialProfiles ? "copyright__text" : "copyright__text copyright__text--center"}>
-                        <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
+                        <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados. <Link href="/politica-de-privacidade" className="zb-copyright-link">Política de Privacidade</Link><CookiePrefsLink /></p>
                      </div>
                   </div>
                </div>

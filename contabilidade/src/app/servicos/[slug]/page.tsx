@@ -53,11 +53,30 @@ const page = async ({ params }: PageProps) => {
     "@graph": [
       {
         "@type": "Service",
+        "@id": `${pageUrl}#service`, // mesmo @id do catálogo de serviços do escritório (layout.tsx)
         name: service.title,
+        serviceType: service.title,
         description: service.seo_description,
         url: pageUrl,
         provider: { "@id": `${site.url}/#organization` },
-        areaServed: "BR",
+        // Mesma área do escritório (layout.tsx): Erechim, Alto Uruguai e RS (atendimento local, sem "todo o Brasil").
+        areaServed: [
+          { "@type": "City", name: "Erechim", containedInPlace: { "@type": "State", name: "Rio Grande do Sul" } },
+          { "@type": "AdministrativeArea", name: "Região do Alto Uruguai (RS)" },
+          { "@type": "State", name: "Rio Grande do Sul" },
+        ],
+        // Página local da troca de contador (Erechim e região): ligação explícita entre as duas páginas.
+        // O nó é tipado e tem nome/URL para ser entendido mesmo por quem lê só esta página.
+        ...(service.local_page
+          ? {
+              isRelatedTo: {
+                "@type": "Service",
+                "@id": `${site.url}${service.local_page.href}#service`,
+                name: "Troca de contador em Erechim e região",
+                url: `${site.url}${service.local_page.href}`,
+              },
+            }
+          : {}),
       },
       ...(service.faqs.length
         ? [{

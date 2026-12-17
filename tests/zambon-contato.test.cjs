@@ -95,3 +95,13 @@ test("zambon: POST da própria origem de teste passa pela checagem de origem", a
     Object.assign(process.env, saved);
   }
 });
+
+test("zambon: origem da landing page guarda até 400 caracteres, sem quebras de linha", () => {
+  const origem = "lp-troca|src=google|med=cpc|camp=troca-erechim|term=trocar de contador erechim|click=gclid|ft=google";
+  assert.equal(handler.validate({ ...valid, origem }).origem, origem);
+  const longa = "x".repeat(150) + "\n" + "y".repeat(400);
+  const c = handler.validate({ ...valid, origem: longa });
+  assert.equal(c.origem.length, 400);
+  assert.ok(c.origem.startsWith("x".repeat(150) + " y"));
+  assert.equal(handler.validate(valid).origem, "");
+});

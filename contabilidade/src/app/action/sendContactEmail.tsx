@@ -43,6 +43,8 @@ export async function sendContactEmail(formData: FormData): Promise<ContactFormS
     const telefone = clean(formData.get('telefone'), 30)
     const servico = clean(formData.get('servico'), 120)
     const mensagem = String(formData.get('mensagem') ?? '').trim().slice(0, 5000)
+    // Página/campanha de origem (landing page: resumo de utm_* e tipo de clique, sem dados pessoais)
+    const origem = clean(formData.get('origem'), 400)
 
     // Validação no servidor
     if (nome.length < 2) return fail('Informe seu nome.')
@@ -72,6 +74,7 @@ export async function sendContactEmail(formData: FormData): Promise<ContactFormS
         ['Telefone/WhatsApp', telefone],
         ['Serviço de interesse', servico],
     ]
+    if (origem) rows.push(['Origem', origem])
 
     const html = `
       <h2 style="margin:0 0 16px">Nova mensagem pelo site</h2>

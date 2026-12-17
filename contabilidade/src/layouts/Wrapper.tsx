@@ -7,9 +7,11 @@ import { ToastContainer } from "react-toastify";
 
 type WrapperProps = {
   children: ReactNode;
+  // false: a página renderiza o próprio botão de WhatsApp (landing page com mensagem da campanha)
+  whatsappFloat?: boolean;
 };
 
-const Wrapper = ({ children }: WrapperProps) => {
+const Wrapper = ({ children, whatsappFloat = true }: WrapperProps) => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -23,7 +25,7 @@ const Wrapper = ({ children }: WrapperProps) => {
   return (
     <>
       {children}
-      <WhatsAppFloat />
+      {whatsappFloat && <WhatsAppFloat />}
       <ScrollToTop />
       <ToastContainer position="top-center" />
     </>

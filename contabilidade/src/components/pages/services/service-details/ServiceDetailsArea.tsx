@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import ServiceSidebar from "./ServiceSidebar";
 import CheckList from "../shared/CheckList";
 import FaqAccordion from "../shared/FaqAccordion";
@@ -77,6 +78,16 @@ const ServiceDetailsArea = ({ service }: { service: ServiceItem }) => {
                                             ))}
                                         </div>
                                     </div>
+                                )}
+                                {service.local_page && (
+                                    <aside className="zb-local-callout" aria-label={service.local_page.label}>
+                                        <p>{service.local_page.text}</p>
+                                        <Link href={service.local_page.href} className="zb-local-callout__link">{service.local_page.label}
+                                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                        </Link>
+                                    </aside>
                                 )}
                                 {/* Ação dentro do conteúdo: no celular a barra lateral só aparece depois das perguntas frequentes */}
                                 <div className="d-flex flex-wrap align-items-center gap-3 mt-40">

@@ -90,6 +90,7 @@ export interface ServiceItem {
    faqs: ServiceFaq[]; // perguntas frequentes (o acordeão exibe quantas houver)
    cta_label: string; // texto do botão de ação exibido no conteúdo da página do serviço
    whatsapp_message: string; // mensagem pré-preenchida do WhatsApp para este serviço
+   local_page?: { text: string; label: string; href: string }; // opcional: chamada para uma página local (ex.: landing page de Erechim)
    seo_title: string;
    seo_description: string;
 }
@@ -570,7 +571,7 @@ const service_data: ServiceItem[] = [
          },
          {
             question: "Qual é o melhor regime tributário para minha empresa?",
-            answer: "Depende do faturamento, da atividade, da margem de lucro e da folha de pagamento. Simulamos os cenários no Simples Nacional, no Lucro Presumido e no Lucro Real para indicar a opção mais vantajosa. Em regra, a escolha é feita no início de cada ano e vale para o ano inteiro — a opção pelo Simples Nacional, por exemplo, é irretratável durante o ano-calendário.",
+            answer: "Depende do faturamento, da atividade, da margem de lucro e da folha de pagamento. Simulamos os cenários no Simples Nacional, no Lucro Presumido e no Lucro Real para indicar a opção mais vantajosa. Em regra, a escolha vale para o ano inteiro. A opção pelo Simples Nacional é irretratável durante o ano-calendário, e o prazo para as empresas em atividade é definido pelo Comitê Gestor do Simples Nacional: para 2027, foi de 1º de setembro a 15 de outubro de 2026 (Resolução CGSN nº 194/2026). No Lucro Presumido, a opção é feita com o pagamento da primeira quota do imposto do ano.",
          },
          {
             question: "Planejamento tributário é legal?",
@@ -671,17 +672,17 @@ const service_data: ServiceItem[] = [
       slug: "troca-de-contador",
       icon: "flaticon-settings",
       title: "Troca de Contador",
-      desc: "Transição de contabilidade sem dor de cabeça: auditoria do balanço de entrada e migração segura de todos os registros.",
+      desc: "Transição de contabilidade sem dor de cabeça: conferência do balanço de entrada e migração segura de todos os registros.",
       thumb: img_troca_contador,
       thumb_alt: "Contadora entrega documentos ao dono de uma loja de autopeças, no balcão da loja",
       thumb_position: "55% 30%",
       benefit_img: img_orientacao,
       benefit_position: "10% center",
       heading: "Trocar de contador é mais simples do que parece",
-      lead: "Conduzimos toda a transição com o seu contador atual, sem interromper a rotina da empresa: recebemos a documentação, auditamos o balanço de entrada e migramos os registros com segurança.",
+      lead: "Conduzimos toda a transição com o seu contador atual, sem interromper a rotina da empresa: recebemos a documentação, conferimos o balanço de entrada e migramos os registros com segurança.",
       paragraphs: [
          "Muitos empresários adiam a troca de contador por receio da burocracia ou de perder informações. Na prática, a mudança pode ser feita em qualquer época do ano, e quem conduz o processo somos nós: entramos em contato com o escritório anterior, solicitamos os documentos, livros e acessos necessários e organizamos tudo para que nenhuma obrigação fique para trás.",
-         "Antes de assumir a contabilidade, fazemos a auditoria do balanço de entrada: conferimos saldos, obrigações entregues, impostos pagos e eventuais pendências. Assim, você sabe exatamente em que situação a empresa está e começa a nova parceria com a casa em ordem. Os valores do serviço e da transição são apresentados com transparência antes de qualquer contratação.",
+         "Antes de assumir a contabilidade, fazemos a conferência do balanço de entrada: revisamos saldos, obrigações entregues, impostos pagos e eventuais pendências. Assim, você sabe exatamente em que situação a empresa está e começa a nova parceria com a casa em ordem. Os valores do serviço e da transição são apresentados com transparência antes de qualquer contratação.",
       ],
       steps: [
          {
@@ -707,7 +708,7 @@ const service_data: ServiceItem[] = [
       ],
       checklist: [
          "Contato com o contador anterior e recebimento da documentação",
-         "Auditoria do balanço de entrada e conferência das obrigações entregues",
+         "Conferência do balanço de entrada e das obrigações entregues",
          "Migração dos registros contábeis, fiscais e da folha de pagamento",
          "Rotina da empresa mantida durante toda a transição",
       ],
@@ -719,7 +720,7 @@ const service_data: ServiceItem[] = [
             desc: "Planejamos a transição para que guias, folha de pagamento e obrigações continuem em dia durante toda a mudança.",
          },
          {
-            title: "Balanço de entrada auditado",
+            title: "Balanço de entrada conferido",
             desc: "Conferimos os saldos e as pendências herdadas, para que eventuais problemas sejam identificados e tratados logo no início.",
          },
       ],
@@ -741,12 +742,12 @@ const service_data: ServiceItem[] = [
             answer: "Os valores dependem do porte da empresa e da situação em que a contabilidade se encontra. Apresentamos uma proposta clara antes da contratação, incluindo o que estiver previsto para a transição, sem cobranças inesperadas.",
          },
          {
-            question: "O que é a auditoria do balanço de entrada?",
-            answer: "É a conferência dos saldos contábeis, impostos, obrigações e registros recebidos do escritório anterior. Ela mostra a real situação da empresa no momento da troca e evita que erros do passado passem despercebidos.",
+            question: "O que é a conferência do balanço de entrada?",
+            answer: "É a revisão dos saldos contábeis, impostos, obrigações e registros recebidos do escritório anterior. Ela mostra a real situação da empresa no momento da troca e evita que erros do passado passem despercebidos.",
          },
          {
             question: "O que eu preciso separar ou autorizar para a troca?",
-            answer: "Em geral: o contrato social e as alterações, o certificado digital da empresa (ou uma procuração eletrônica para a Zambon no e-CAC da Receita Federal) e os acessos aos sistemas da prefeitura e do estado. Livros, declarações, guias e dados da folha nós solicitamos ao escritório anterior, com a sua autorização.",
+            answer: "Em geral: o contrato social e as alterações, o certificado digital da empresa (ou uma Autorização de Acesso para a Zambon no e-CAC da Receita Federal, feita com conta gov.br prata ou ouro) e os acessos aos sistemas da prefeitura e do estado. Livros, declarações, guias e dados da folha nós solicitamos ao escritório anterior, com a sua autorização.",
          },
          {
             question: "O que acontece com as guias, a folha e as notas durante a transição?",
@@ -754,7 +755,7 @@ const service_data: ServiceItem[] = [
          },
          {
             question: "E se houver erros ou pendências do contador anterior?",
-            answer: "A auditoria do balanço de entrada serve para isso: identificar débitos, declarações em atraso ou lançamentos inconsistentes antes de assumirmos. Perante o Fisco, a responsabilidade pelas obrigações é da empresa, por isso apresentamos o que foi encontrado e combinamos com você a melhor forma de regularizar.",
+            answer: "A conferência do balanço de entrada serve para isso: identificar débitos, declarações em atraso ou lançamentos inconsistentes antes de assumirmos. Perante o Fisco, a responsabilidade pelas obrigações é da empresa, por isso apresentamos o que foi encontrado e combinamos com você a melhor forma de regularizar.",
          },
          {
             question: "Quanto tempo leva a troca?",
@@ -763,8 +764,15 @@ const service_data: ServiceItem[] = [
       ],
       cta_label: "Quero trocar de contador",
       whatsapp_message: "Olá! Quero trocar de contador e gostaria de saber como a Zambon faz a transição.",
-      seo_title: "Troca de Contador em Erechim-RS | Zambon Contabilidade",
-      seo_description: "Troque de contador sem interromper a rotina: conduzimos a transição, auditamos o balanço de entrada e migramos seus registros com segurança.",
+      local_page: {
+         text: "Sua empresa é de Erechim ou região? Veja, passo a passo, como conduzimos a troca de contador, os documentos e acessos que vamos pedir e o que muda na folha com a nova jornada de trabalho.",
+         label: "Troca de contador em Erechim",
+         href: "/troca-de-contador-erechim",
+      },
+      // Foco geral ("como funciona"); a busca local "troca de contador em Erechim" fica com a landing page
+      // /troca-de-contador-erechim (link em local_page), para as duas páginas não competirem.
+      seo_title: "Troca de Contador: como funciona | Zambon Contabilidade",
+      seo_description: "Como trocar de contador sem interromper a rotina: conduzimos a transição, conferimos o balanço de entrada e migramos seus registros com segurança.",
    },
    {
       id: 8,
