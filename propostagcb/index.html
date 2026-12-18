@@ -432,6 +432,99 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   #mapa .tile ul{margin-top:4px}
   #mapa .tile li{font-size:11.5px;line-height:1.3;margin-top:2px}
 }
+
+/* assinaturas inclusas */
+.total .inc{margin-top:22px}
+.total .inc ul{margin-top:12px;display:grid;gap:10px}
+.total .inc li b{font-weight:700}
+.total .inc-obs{margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+@media print{
+  #investimento .total .inc{margin-top:14px;padding-top:10px;border-top:1px solid #E2DFD6}
+  #investimento .total .inc ul{margin-top:6px;gap:4px}
+  #investimento .total > p{display:none}
+  #investimento .total .inc-obs{margin-top:6px;font-size:11.5px;line-height:1.4;color:#3E4E50}
+  .invest .note::before{content:"Condições do investimento";display:block;font:700 9.5pt/1.3 'Inter',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#005A5D;margin-bottom:6px}
+  /* infraestrutura com cinco serviços: lista mais compacta para caber com os painéis na mesma página */
+  #arquitetura .stack{padding:14px 18px}
+  #arquitetura .stack-head p{font-size:12.5px;line-height:1.45}
+  #arquitetura .stack-list{margin-top:8px}
+  #arquitetura .stack-list li{grid-template-columns:30px 118px minmax(0,1fr);gap:2px 14px;padding-top:8px;margin-top:8px}
+  #arquitetura .stack-list .si{width:28px;height:28px}
+  #arquitetura .stack-list .si svg{width:15px;height:15px}
+  #arquitetura .stack-list b{font-size:14.5px}
+  #arquitetura .stack-list small{font-size:9.5px;margin-top:3px}
+  #arquitetura .stack-list p{font-size:12.5px;line-height:1.4;padding-top:0}
+}
+
+/* banner da Plataforma Delumo White Label (vídeo) */
+.wl{margin-top:40px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:center;
+  border-radius:var(--r-lg);padding:clamp(24px,3.6vw,44px);color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(520px 300px at 100% 0%,rgba(246,134,51,.22),transparent 70%),radial-gradient(480px 320px at 0% 100%,rgba(0,90,93,.55),transparent 70%),var(--ink);
+  --brand:var(--laranja);--muted:var(--muted-n);--text:#fff;--line:var(--ink-line);--strong:var(--ink-strong);color-scheme:dark}
+.wl :focus-visible{outline-color:var(--laranja)}
+.wl .tag{color:var(--laranja);margin-bottom:10px}
+.wl h3{font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;max-width:16ch}
+.wl h3 .g{color:var(--laranja)}
+.wl-txt > p{margin-top:16px;color:var(--muted-n);font-size:17px;line-height:1.6;max-width:52ch}
+.wl-pts{margin-top:20px;display:grid;gap:10px}
+.wl-pts li{position:relative;padding:12px 14px 12px 16px;border:1px solid var(--ink-line);border-left:3px solid var(--laranja);border-radius:var(--r-md);background:rgba(255,255,255,.04);font-size:15.5px;line-height:1.45;color:#E6EEEF}
+.wl-pts b{display:block;font:700 11.5px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--amarelo);margin-bottom:3px}
+.wl-pts a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.wl-pts a:hover{color:var(--laranja)}
+.wl .btns{margin-top:24px}
+.wl .btn-primary{background:var(--laranja);color:var(--ink)}
+.wl .btn-primary:hover{background:var(--laranja-2)}
+.wl .btn-ghost{border-color:#6F989B;color:#fff;background:transparent}
+.wl .btn-ghost:hover{border-color:var(--laranja);color:var(--laranja)}
+.wl-print{display:none}
+.wl-fig{margin:0}
+.wl-video{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:#000;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px -24px rgba(0,0,0,.7)}
+.wl-cover{position:absolute;inset:0;display:block;z-index:2;border-radius:var(--r-md)}
+.wl-cover svg{width:100%;height:100%;display:block}
+.wl-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,35,38,.45))}
+.wl-cover:focus-visible{outline:3px solid var(--laranja);outline-offset:-3px}
+.wl-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--laranja);z-index:1;
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transition:transform .2s ease,background .2s ease}
+.wl-play::before{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--ink)}
+.wl-cover:hover .wl-play,.wl-cover:focus-visible .wl-play{transform:scale(1.07);background:var(--laranja-2)}
+.wl-cover:focus-visible .wl-play{box-shadow:0 0 0 4px #fff,0 10px 30px -8px rgba(0,0,0,.6)}
+.wl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+.wl-video.on .wl-cover{visibility:hidden}
+.wl-fig figcaption{margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--muted-n)}
+@media (prefers-reduced-motion:reduce){.wl-play{transition:none}.wl-cover:hover .wl-play,.wl-cover:focus-visible .wl-play{transform:none}}
+@media (max-width:900px){
+  .wl{grid-template-columns:minmax(0,1fr)}
+  .wl h3{max-width:20ch}
+}
+@media (max-width:520px){
+  .wl .btn{width:100%}
+  .wl-play{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .wl-play::before{left:26px;top:20px;border-width:12px 0 12px 19px}
+}
+@media print{
+  #solucao.sec{padding-bottom:0}
+  .wl{background:#fff!important;color:#111;border:1.5px solid #005A5D;border-left-width:6px;border-radius:var(--r-lg);margin-top:14px;padding:14px 18px;
+    grid-template-columns:minmax(0,1fr) 36%;grid-template-areas:"tag fig" "h fig" "p fig" "pts pts" "pr pr";align-items:start;column-gap:18px;row-gap:0;
+    break-inside:avoid;--brand:#005A5D;--muted:#3E4E50}
+  .wl-txt{display:contents}
+  .wl .tag{grid-area:tag;color:#005A5D;margin-bottom:6px}
+  .wl h3{grid-area:h;font-size:20px;max-width:none}
+  .wl h3 .g{color:#005A5D}
+  .wl-txt > p:not(.wl-print){grid-area:p;color:#2B3A3C;font-size:12.5px;line-height:1.5;margin-top:6px;max-width:none}
+  .wl-pts{grid-area:pts;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;gap:8px}
+  .wl-pts li{background:#F4F8F8;border-color:#D5E3E3;border-left-color:#005A5D;color:#111;font-size:11.5px;padding:7px 10px}
+  .wl-pts b{color:#005A5D;font-size:9.5px}
+  .wl-pts a{color:#005A5D}
+  .wl .btns{display:none}
+  .wl .wl-txt > .wl-print{grid-area:pr;display:block;margin-top:8px;font-size:11.5px;line-height:1.5;color:#2B3A3C;max-width:none}
+  .wl .wl-print a{color:#005A5D;font-weight:600;text-decoration:underline}
+  .wl-fig{grid-area:fig;align-self:center}
+  .wl-video{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wl-video iframe{display:none!important}
+  .wl-video.on .wl-cover{visibility:visible}
+  .wl-fig figcaption{display:none}
+}
 </style>
 </head>
 <body>
@@ -547,10 +640,61 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
       </ul>
     </aside>
 
-    <div class="highlight">
-      <p><strong>Base pronta, módulos sob medida.</strong> O projeto parte da plataforma white label da Delumo (<a href="https://www.delumo.com.br/plataformadelumo" target="_blank" rel="noopener">delumo.com.br/plataformadelumo</a>), já em operação em hub.delumo.com.br, e recebe módulos desenvolvidos especialmente para o Grupo. Por isso, a plataforma completa fica pronta em 90 dias.</p>
-      <div class="btns"><a class="btn btn-primary" href="https://www.delumo.com.br/contato?solucao=treinamentos" target="_blank" rel="noopener">Pedir acesso de demonstração</a></div>
-    </div>
+    <article class="wl" id="plataforma-white-label" aria-labelledby="t-wl">
+      <div class="wl-txt">
+        <span class="tag">Plataforma Delumo White Label</span>
+        <h3 id="t-wl">O ponto de partida <span class="g">já está pronto.</span></h3>
+        <p>O Grupo não começa do zero: a plataforma white label da Delumo, já em operação em hub.delumo.com.br, é a base do projeto. Os módulos sob medida do Grupo são construídos sobre ela, e por isso a plataforma completa fica pronta em 90 dias.</p>
+        <ul class="wl-pts">
+          <li><b>Etapa&nbsp;1</b> Configurada assim que o Grupo libera o acesso ao servidor, após a assinatura (<a href="#investimento">ver investimento</a>)</li>
+          <li><b>Servidor</b> Na Railway ou no servidor próprio do Grupo</li>
+          <li><b>Acompanhamento</b> Ambiente restrito para o Grupo supervisionar a construção até a homologação</li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://www.delumo.com.br/plataformadelumo" target="_blank" rel="noopener">Conheça a plataforma <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://www.delumo.com.br/contato?solucao=treinamentos" target="_blank" rel="noopener">Pedir acesso de demonstração</a>
+        </div>
+        <p class="wl-print">Conheça a plataforma: <a href="https://www.delumo.com.br/plataformadelumo">delumo.com.br/plataformadelumo</a> · Vídeo: <a href="https://youtu.be/M3Hsys9vdmQ">youtu.be/M3Hsys9vdmQ</a></p>
+      </div>
+      <figure class="wl-fig">
+        <div class="wl-video" data-yt="M3Hsys9vdmQ">
+          <a class="wl-cover" href="https://youtu.be/M3Hsys9vdmQ" target="_blank" rel="noopener" aria-label="Assistir ao vídeo da Plataforma Delumo White Label (4 min 57 s)">
+            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="wl-g1" cx="1" cy="0" r=".85"><stop offset="0" stop-color="#F68633" stop-opacity=".42"/><stop offset="1" stop-color="#F68633" stop-opacity="0"/></radialGradient>
+                <radialGradient id="wl-g2" cx="0" cy="1" r=".85"><stop offset="0" stop-color="#005A5D" stop-opacity=".9"/><stop offset="1" stop-color="#005A5D" stop-opacity="0"/></radialGradient>
+                <linearGradient id="wl-g3" x1="0" x2="1"><stop offset="0" stop-color="#FEBB4D"/><stop offset=".55" stop-color="#F68633"/><stop offset="1" stop-color="#F06136"/></linearGradient>
+                <pattern id="wl-grade" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1E4A4D" opacity=".6"/></pattern>
+              </defs>
+              <rect width="1280" height="720" fill="#062326"/><rect width="1280" height="720" fill="url(#wl-grade)"/>
+              <rect width="1280" height="720" fill="url(#wl-g1)"/><rect width="1280" height="720" fill="url(#wl-g2)"/>
+              <g transform="translate(190 96)">
+                <rect width="900" height="528" rx="18" fill="#0B2E31" stroke="#2A5A5D" stroke-width="2"/>
+                <path d="M0 18a18 18 0 0 1 18-18h864a18 18 0 0 1 18 18v28H0z" fill="#10383B"/>
+                <circle cx="26" cy="23" r="6" fill="#F06136"/><circle cx="46" cy="23" r="6" fill="#FEBB4D"/><circle cx="66" cy="23" r="6" fill="#4E797C"/>
+                <rect x="300" y="14" width="300" height="18" rx="9" fill="#062326"/>
+                <rect x="20" y="66" width="150" height="442" rx="10" fill="#0E3336"/>
+                <rect x="36" y="84" width="72" height="14" rx="7" fill="#F68633"/>
+                <g fill="#2A5A5D"><rect x="36" y="122" width="110" height="10" rx="5"/><rect x="36" y="148" width="90" height="10" rx="5"/><rect x="36" y="174" width="104" height="10" rx="5"/><rect x="36" y="200" width="80" height="10" rx="5"/><rect x="36" y="226" width="96" height="10" rx="5"/><rect x="36" y="252" width="70" height="10" rx="5"/></g>
+                <rect x="190" y="66" width="690" height="190" rx="12" fill="url(#wl-g3)"/>
+                <rect x="216" y="96" width="250" height="22" rx="11" fill="#062326" opacity=".85"/>
+                <rect x="216" y="130" width="180" height="12" rx="6" fill="#062326" opacity=".5"/>
+                <rect x="216" y="152" width="150" height="12" rx="6" fill="#062326" opacity=".5"/>
+                <rect x="216" y="204" width="124" height="32" rx="16" fill="#062326"/>
+                <rect x="190" y="276" width="150" height="12" rx="6" fill="#4E797C"/>
+                <g transform="translate(190.00 300)"><rect width="160" height="112" rx="10" fill="#10383B" stroke="#2A5A5D"/><rect x="8" y="8" width="144" height="64" rx="6" fill="#005A5D"/><rect x="12" y="84" width="104" height="8" rx="4" fill="#2A5A5D"/><rect x="12" y="98" width="136" height="5" rx="2.5" fill="#1E4A4D"/><rect x="12" y="98" width="96" height="5" rx="2.5" fill="#F68633"/></g><g transform="translate(366.67 300)"><rect width="160" height="112" rx="10" fill="#10383B" stroke="#2A5A5D"/><rect x="8" y="8" width="144" height="64" rx="6" fill="#F68633"/><rect x="12" y="84" width="104" height="8" rx="4" fill="#2A5A5D"/><rect x="12" y="98" width="136" height="5" rx="2.5" fill="#1E4A4D"/><rect x="12" y="98" width="54" height="5" rx="2.5" fill="#F68633"/></g><g transform="translate(543.34 300)"><rect width="160" height="112" rx="10" fill="#10383B" stroke="#2A5A5D"/><rect x="8" y="8" width="144" height="64" rx="6" fill="#FEBB4D"/><rect x="12" y="84" width="104" height="8" rx="4" fill="#2A5A5D"/><rect x="12" y="98" width="136" height="5" rx="2.5" fill="#1E4A4D"/><rect x="12" y="98" width="136" height="5" rx="2.5" fill="#F68633"/></g><g transform="translate(720.01 300)"><rect width="160" height="112" rx="10" fill="#10383B" stroke="#2A5A5D"/><rect x="8" y="8" width="144" height="64" rx="6" fill="#4E797C"/><rect x="12" y="84" width="104" height="8" rx="4" fill="#2A5A5D"/><rect x="12" y="98" width="136" height="5" rx="2.5" fill="#1E4A4D"/><rect x="12" y="98" width="28" height="5" rx="2.5" fill="#F68633"/></g>
+                <rect x="190" y="430" width="340" height="78" rx="10" fill="#10383B" stroke="#2A5A5D"/><circle cx="214" cy="450" r="7" fill="#FEBB4D"/><rect x="230" y="446" width="230" height="8" rx="4" fill="#2A5A5D"/><circle cx="214" cy="470" r="7" fill="#B2C7C9"/><rect x="230" y="466" width="180" height="8" rx="4" fill="#2A5A5D"/><circle cx="214" cy="490" r="7" fill="#F06136"/><rect x="230" y="486" width="140" height="8" rx="4" fill="#2A5A5D"/>
+                <rect x="546" y="430" width="334" height="78" rx="10" fill="#10383B" stroke="#2A5A5D"/>
+                <path d="M572 486c40-34 80 18 120-10s80-24 120-6 40 0 48-12" fill="none" stroke="#4E797C" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+                <circle cx="572" cy="486" r="9" fill="#F68633"/><circle cx="692" cy="476" r="9" fill="#F68633"/><circle cx="812" cy="470" r="9" fill="#2A5A5D"/><circle cx="860" cy="452" r="11" fill="#FEBB4D"/>
+              </g>
+            </svg>
+            <span class="wl-play" aria-hidden="true"></span>
+          </a>
+        </div>
+        <figcaption>Vídeo da plataforma, 4 min 57 s; o som pode ser ativado no player.</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
@@ -562,8 +706,8 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     <p class="lead">A planta mostra como tudo se conecta; abaixo, cada aba e cada módulo, na ordem do escopo enviado pelo Grupo e com os pedidos da reunião.</p>
 
     <p class="planta-hint" aria-hidden="true">Deslize para o lado para ver a planta inteira.</p>
-    <figure class="planta" role="img" tabindex="0" aria-label="Planta da plataforma: ciclo de cada edição, reutilizável, com pré-evento (inscrições e agenda), durante o evento (transmissão e interação) e pós-evento (gravações e indicadores); entrada com login individual, aceite dos termos e perfis de participante, facilitador, gestor e administrador; plataforma com 12 abas do participante e 9 módulos administrativos, para 500 participantes simultâneos; integrações com Microsoft Teams, transmissão, ferramenta de game e sistemas do Grupo por API documentada; infraestrutura com Cloudflare na entrada, aplicação na Railway e dados em PostgreSQL e Redis, na Railway ou no servidor do Grupo.">
-      <svg viewBox="0 0 1140 690" focusable="false"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs><text class="th" x="20" y="46">CICLO DE CADA EDIÇÃO</text><text class="ts" x="20" y="62">antes, durante e depois</text><rect class="box" x="250" y="24" width="190" height="46" rx="23"/><text class="t" x="345" y="43" text-anchor="middle">Pré-evento</text><text class="ts" x="345" y="60" text-anchor="middle">inscrições e agenda</text><path class="ln" d="M442 47H463" marker-end="url(#ah)"/><rect class="box hot" x="465" y="24" width="190" height="46" rx="23"/><text class="t" x="560" y="43" text-anchor="middle">Durante o evento</text><text class="ts" x="560" y="60" text-anchor="middle">transmissão e interação</text><path class="ln" d="M657 47H678" marker-end="url(#ah)"/><rect class="box" x="680" y="24" width="190" height="46" rx="23"/><text class="t" x="775" y="43" text-anchor="middle">Pós-evento</text><text class="ts" x="775" y="60" text-anchor="middle">gravações e indicadores</text><text class="th" x="910" y="46">REUTILIZÁVEL</text><text class="ts" x="910" y="62">a cada nova edição</text><text class="th" x="20" y="92">ENTRADA</text><rect class="box" x="20" y="104" width="190" height="40" rx="8"/><use class="ic" href="#i-user" x="32" y="115" width="18" height="18"/><text class="t" x="60" y="129">Colaborador</text><path class="ln" d="M115 145V159" marker-end="url(#ah)"/><rect class="box" x="20" y="160" width="190" height="40" rx="8"/><use class="ic" href="#i-key" x="32" y="171" width="18" height="18"/><text class="t" x="60" y="185">Login individual</text><path class="ln" d="M115 201V215" marker-end="url(#ah)"/><rect class="box" x="20" y="216" width="190" height="40" rx="8"/><use class="ic" href="#i-doc" x="32" y="227" width="18" height="18"/><text class="t" x="60" y="241">Aceite dos termos</text><path class="ln" d="M115 257V271" marker-end="url(#ah)"/><rect class="box" x="20" y="272" width="190" height="118" rx="8"/><use class="ic" href="#i-users" x="32" y="283" width="18" height="18"/><text class="t" x="60" y="297">Perfis de acesso</text><text class="ts" x="60" y="322">· PARTICIPANTE</text><text class="ts" x="60" y="340">· FACILITADOR</text><text class="ts" x="60" y="358">· GESTOR</text><text class="ts" x="60" y="376">· ADMINISTRADOR</text><path class="ln" d="M211 352H248" marker-end="url(#ah)"/><text class="th" x="20" y="428">INFRAESTRUTURA</text><rect class="box" x="20" y="440" width="190" height="52" rx="8"/><use class="ic" href="#i-shield" x="32" y="449" width="18" height="18"/><text class="t" x="60" y="463">Cloudflare</text><text class="ts" x="60" y="480">proteção e entrega</text><path class="ln" d="M115 493V503" marker-end="url(#ah)"/><rect class="box" x="20" y="504" width="190" height="52" rx="8"/><use class="ic" href="#i-cloud" x="32" y="513" width="18" height="18"/><text class="t" x="60" y="527">Railway</text><text class="ts" x="60" y="544">aplicação na nuvem</text><path class="ln" d="M115 557V567" marker-end="url(#ah)"/><rect class="box" x="20" y="568" width="190" height="52" rx="8"/><use class="ic" href="#i-db" x="32" y="577" width="18" height="18"/><text class="t" x="60" y="591">PostgreSQL + Redis</text><text class="ts" x="60" y="608">dados e tempo real</text><text class="ts" x="20" y="642">NA RAILWAY OU NO SERVIDOR DO GRUPO</text><path class="ln" d="M211 530H248" marker-end="url(#ah)"/><text class="th" x="250" y="92">PLATAFORMA DE APRENDIZAGEM E ENGAJAMENTO</text><rect class="frame" x="250" y="100" width="620" height="520" rx="14"/><text class="ts" x="270" y="128">AMBIENTE DO PARTICIPANTE · 12 ABAS</text><rect class="chip hot" x="270" y="140" width="136" height="56" rx="8"/><text class="tc" x="282" y="160">P01</text><use class="ic" href="#i-home" x="378" y="148" width="18" height="18"/><text class="t" x="282" y="182">Home</text><rect class="chip" x="418" y="140" width="136" height="56" rx="8"/><text class="tc" x="430" y="160">P02</text><use class="ic" href="#i-live" x="526" y="148" width="18" height="18"/><text class="t" x="430" y="182">Transmissão</text><rect class="chip" x="566" y="140" width="136" height="56" rx="8"/><text class="tc" x="578" y="160">P03</text><use class="ic" href="#i-cal" x="674" y="148" width="18" height="18"/><text class="t" x="578" y="182">Programação</text><rect class="chip" x="714" y="140" width="136" height="56" rx="8"/><text class="tc" x="726" y="160">P04</text><use class="ic" href="#i-ticket" x="822" y="148" width="18" height="18"/><text class="t" x="726" y="182">Inscrições</text><rect class="chip" x="270" y="208" width="136" height="56" rx="8"/><text class="tc" x="282" y="228">P05</text><use class="ic" href="#i-meet" x="378" y="216" width="18" height="18"/><text class="t" x="282" y="250">One-to-One</text><rect class="chip" x="418" y="208" width="136" height="56" rx="8"/><text class="tc" x="430" y="228">P06</text><use class="ic" href="#i-route" x="526" y="216" width="18" height="18"/><text class="t" x="430" y="250">Jornada</text><rect class="chip" x="566" y="208" width="136" height="56" rx="8"/><text class="tc" x="578" y="228">P07</text><use class="ic" href="#i-game" x="674" y="216" width="18" height="18"/><text class="t" x="578" y="250">Game</text><rect class="chip" x="714" y="208" width="136" height="56" rx="8"/><text class="tc" x="726" y="228">P08</text><use class="ic" href="#i-chat" x="822" y="216" width="18" height="18"/><text class="t" x="726" y="250">Comunidade</text><rect class="chip" x="270" y="276" width="136" height="56" rx="8"/><text class="tc" x="282" y="296">P09</text><use class="ic" href="#i-grow" x="378" y="284" width="18" height="18"/><text class="t" x="282" y="318">Desenvolvimento</text><rect class="chip" x="418" y="276" width="136" height="56" rx="8"/><text class="tc" x="430" y="296">P10</text><use class="ic" href="#i-star" x="526" y="284" width="18" height="18"/><text class="t" x="430" y="318">Reconhecimentos</text><rect class="chip" x="566" y="276" width="136" height="56" rx="8"/><text class="tc" x="578" y="296">P11</text><use class="ic" href="#i-play" x="674" y="284" width="18" height="18"/><text class="t" x="578" y="318">SDS Prime</text><rect class="chip" x="714" y="276" width="136" height="56" rx="8"/><text class="tc" x="726" y="296">P12</text><use class="ic" href="#i-user" x="822" y="284" width="18" height="18"/><text class="t" x="726" y="318">Meu perfil</text><path class="ln dash" d="M270 352H850"/><text class="ts" x="270" y="378">AMBIENTE ADMINISTRATIVO · 9 MÓDULOS</text><rect class="chip" x="270.0" y="390" width="185" height="64" rx="8"/><text class="tc" x="282.0" y="410">A01</text><use class="ic" href="#i-chart" x="427.0" y="398" width="18" height="18"/><text class="t" x="282.0" y="436">Dashboard geral</text><rect class="chip" x="467.5" y="390" width="185" height="64" rx="8"/><text class="tc" x="479.5" y="410">A02</text><use class="ic" href="#i-users" x="624.5" y="398" width="18" height="18"/><text class="t" x="479.5" y="436">Gestão de usuários</text><rect class="chip" x="665.0" y="390" width="185" height="64" rx="8"/><text class="tc" x="677.0" y="410">A03</text><use class="ic" href="#i-list" x="822.0" y="398" width="18" height="18"/><text class="t" x="677.0" y="430">Gestão de atividades</text><text class="t" x="677.0" y="446">e inscrições</text><rect class="chip" x="270.0" y="464" width="185" height="64" rx="8"/><text class="tc" x="282.0" y="484">A04</text><use class="ic" href="#i-calcheck" x="427.0" y="472" width="18" height="18"/><text class="t" x="282.0" y="510">Gestão de One-to-One</text><rect class="chip" x="467.5" y="464" width="185" height="64" rx="8"/><text class="tc" x="479.5" y="484">A05</text><use class="ic" href="#i-folder" x="624.5" y="472" width="18" height="18"/><text class="t" x="479.5" y="510">Gestão de conteúdos</text><rect class="chip" x="665.0" y="464" width="185" height="64" rx="8"/><text class="tc" x="677.0" y="484">A06</text><use class="ic" href="#i-video" x="822.0" y="472" width="18" height="18"/><text class="t" x="677.0" y="504">Gestão de</text><text class="t" x="677.0" y="520">transmissões</text><rect class="chip" x="270.0" y="538" width="185" height="64" rx="8"/><text class="tc" x="282.0" y="558">A07</text><use class="ic" href="#i-shield" x="427.0" y="546" width="18" height="18"/><text class="t" x="282.0" y="578">Gestão de comunidade</text><text class="t" x="282.0" y="594">e reconhecimentos</text><rect class="chip" x="467.5" y="538" width="185" height="64" rx="8"/><text class="tc" x="479.5" y="558">A08</text><use class="ic" href="#i-sliders" x="624.5" y="546" width="18" height="18"/><text class="t" x="479.5" y="584">Configurações gerais</text><rect class="chip" x="665.0" y="538" width="185" height="64" rx="8"/><text class="tc" x="677.0" y="558">A09</text><use class="ic" href="#i-lock" x="822.0" y="546" width="18" height="18"/><text class="t" x="677.0" y="578">Espaço dos</text><text class="t" x="677.0" y="594">facilitadores</text><path class="ln" d="M250 642v16M250 650H870M870 642v16"/><text class="ts" x="560" y="676" text-anchor="middle">500 PARTICIPANTES SIMULTÂNEOS · WEB RESPONSIVA</text><text class="th" x="910" y="92">INTEGRAÇÕES</text><rect class="box" x="910" y="104" width="210" height="52" rx="8"/><use class="ic" href="#i-calvideo" x="922" y="113" width="18" height="18"/><text class="t" x="950" y="127">Microsoft Teams</text><text class="ts" x="950" y="144">agenda dos diretores</text><path class="ln dash" d="M890 130H908" marker-end="url(#ah)"/><rect class="box" x="910" y="168" width="210" height="52" rx="8"/><use class="ic" href="#i-cam360" x="922" y="177" width="18" height="18"/><text class="t" x="950" y="191">Transmissão</text><text class="ts" x="950" y="208">ao vivo, gravada e 360°</text><path class="ln dash" d="M890 194H908" marker-end="url(#ah)"/><rect class="box" x="910" y="232" width="210" height="52" rx="8"/><use class="ic" href="#i-game" x="922" y="241" width="18" height="18"/><text class="t" x="950" y="255">Ferramenta de game</text><text class="ts" x="950" y="272">redirecionamento</text><path class="ln dash" d="M890 258H908" marker-end="url(#ah)"/><rect class="box" x="910" y="296" width="210" height="52" rx="8"/><use class="ic" href="#i-plug" x="922" y="305" width="18" height="18"/><text class="t" x="950" y="319">Sistemas do Grupo</text><text class="ts" x="950" y="336">API documentada</text><path class="ln dash" d="M890 322H908" marker-end="url(#ah)"/><path class="ln dash" d="M890 118V322"/><path class="ln dash" d="M890 118H872" marker-end="url(#ah)"/><rect class="box" x="910" y="440" width="210" height="180" rx="8"/><text class="th" x="922" y="463">PLANTA DA PLATAFORMA</text><path class="ln" d="M910 476H1120"/><text class="ts" x="922" y="490">CLIENTE</text><text class="t" x="922" y="505">Grupo Cornélio Brennand</text><path class="ln" d="M910 512H1120"/><text class="ts" x="922" y="526">ESCOPO</text><text class="t" x="922" y="541">12 abas · 9 módulos</text><path class="ln" d="M910 548H1120"/><text class="ts" x="922" y="562">ENTREGA · SUPORTE</text><text class="t" x="922" y="577">90 dias · 3 meses</text><path class="ln" d="M910 584H1120"/><text class="ts" x="922" y="598">REVISÃO</text><text class="t" x="922" y="613">01 · dez. 2026</text></svg>
+    <figure class="planta" role="img" tabindex="0" aria-label="Planta da plataforma: ciclo de cada edição, reutilizável, com pré-evento (inscrições e agenda), durante o evento (transmissão e interação) e pós-evento (gravações e indicadores); entrada com login individual, aceite dos termos e perfis de participante, facilitador, gestor e administrador; plataforma com 12 abas do participante e 9 módulos administrativos, para 500 participantes simultâneos; integrações com Microsoft Teams, transmissão, ferramenta de game e sistemas do Grupo por API documentada; infraestrutura com Cloudflare na entrada, aplicação na Railway e dados em PostgreSQL e Redis, na Railway ou no servidor do Grupo, com o código-fonte e as versões no GitHub.">
+      <svg viewBox="0 0 1140 690" focusable="false"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs><text class="th" x="20" y="46">CICLO DE CADA EDIÇÃO</text><text class="ts" x="20" y="62">antes, durante e depois</text><rect class="box" x="250" y="24" width="190" height="46" rx="23"/><text class="t" x="345" y="43" text-anchor="middle">Pré-evento</text><text class="ts" x="345" y="60" text-anchor="middle">inscrições e agenda</text><path class="ln" d="M442 47H463" marker-end="url(#ah)"/><rect class="box hot" x="465" y="24" width="190" height="46" rx="23"/><text class="t" x="560" y="43" text-anchor="middle">Durante o evento</text><text class="ts" x="560" y="60" text-anchor="middle">transmissão e interação</text><path class="ln" d="M657 47H678" marker-end="url(#ah)"/><rect class="box" x="680" y="24" width="190" height="46" rx="23"/><text class="t" x="775" y="43" text-anchor="middle">Pós-evento</text><text class="ts" x="775" y="60" text-anchor="middle">gravações e indicadores</text><text class="th" x="910" y="46">REUTILIZÁVEL</text><text class="ts" x="910" y="62">a cada nova edição</text><text class="th" x="20" y="92">ENTRADA</text><rect class="box" x="20" y="104" width="190" height="40" rx="8"/><use class="ic" href="#i-user" x="32" y="115" width="18" height="18"/><text class="t" x="60" y="129">Colaborador</text><path class="ln" d="M115 145V159" marker-end="url(#ah)"/><rect class="box" x="20" y="160" width="190" height="40" rx="8"/><use class="ic" href="#i-key" x="32" y="171" width="18" height="18"/><text class="t" x="60" y="185">Login individual</text><path class="ln" d="M115 201V215" marker-end="url(#ah)"/><rect class="box" x="20" y="216" width="190" height="40" rx="8"/><use class="ic" href="#i-doc" x="32" y="227" width="18" height="18"/><text class="t" x="60" y="241">Aceite dos termos</text><path class="ln" d="M115 257V271" marker-end="url(#ah)"/><rect class="box" x="20" y="272" width="190" height="118" rx="8"/><use class="ic" href="#i-users" x="32" y="283" width="18" height="18"/><text class="t" x="60" y="297">Perfis de acesso</text><text class="ts" x="60" y="322">· PARTICIPANTE</text><text class="ts" x="60" y="340">· FACILITADOR</text><text class="ts" x="60" y="358">· GESTOR</text><text class="ts" x="60" y="376">· ADMINISTRADOR</text><path class="ln" d="M211 352H248" marker-end="url(#ah)"/><text class="th" x="20" y="428">INFRAESTRUTURA</text><rect class="box" x="20" y="440" width="190" height="52" rx="8"/><use class="ic" href="#i-shield" x="32" y="449" width="18" height="18"/><text class="t" x="60" y="463">Cloudflare</text><text class="ts" x="60" y="480">proteção e entrega</text><path class="ln" d="M115 493V503" marker-end="url(#ah)"/><rect class="box" x="20" y="504" width="190" height="52" rx="8"/><use class="ic" href="#i-cloud" x="32" y="513" width="18" height="18"/><text class="t" x="60" y="527">Railway</text><text class="ts" x="60" y="544">aplicação na nuvem</text><path class="ln" d="M115 557V567" marker-end="url(#ah)"/><rect class="box" x="20" y="568" width="190" height="52" rx="8"/><use class="ic" href="#i-db" x="32" y="577" width="18" height="18"/><text class="t" x="60" y="591">PostgreSQL + Redis</text><text class="ts" x="60" y="608">dados e tempo real</text><text class="ts" x="20" y="642">NA RAILWAY OU NO SERVIDOR DO GRUPO</text><text class="ts" x="20" y="660">CÓDIGO-FONTE E VERSÕES NO GITHUB</text><path class="ln" d="M211 530H248" marker-end="url(#ah)"/><text class="th" x="250" y="92">PLATAFORMA DE APRENDIZAGEM E ENGAJAMENTO</text><rect class="frame" x="250" y="100" width="620" height="520" rx="14"/><text class="ts" x="270" y="128">AMBIENTE DO PARTICIPANTE · 12 ABAS</text><rect class="chip hot" x="270" y="140" width="136" height="56" rx="8"/><text class="tc" x="282" y="160">P01</text><use class="ic" href="#i-home" x="378" y="148" width="18" height="18"/><text class="t" x="282" y="182">Home</text><rect class="chip" x="418" y="140" width="136" height="56" rx="8"/><text class="tc" x="430" y="160">P02</text><use class="ic" href="#i-live" x="526" y="148" width="18" height="18"/><text class="t" x="430" y="182">Transmissão</text><rect class="chip" x="566" y="140" width="136" height="56" rx="8"/><text class="tc" x="578" y="160">P03</text><use class="ic" href="#i-cal" x="674" y="148" width="18" height="18"/><text class="t" x="578" y="182">Programação</text><rect class="chip" x="714" y="140" width="136" height="56" rx="8"/><text class="tc" x="726" y="160">P04</text><use class="ic" href="#i-ticket" x="822" y="148" width="18" height="18"/><text class="t" x="726" y="182">Inscrições</text><rect class="chip" x="270" y="208" width="136" height="56" rx="8"/><text class="tc" x="282" y="228">P05</text><use class="ic" href="#i-meet" x="378" y="216" width="18" height="18"/><text class="t" x="282" y="250">One-to-One</text><rect class="chip" x="418" y="208" width="136" height="56" rx="8"/><text class="tc" x="430" y="228">P06</text><use class="ic" href="#i-route" x="526" y="216" width="18" height="18"/><text class="t" x="430" y="250">Jornada</text><rect class="chip" x="566" y="208" width="136" height="56" rx="8"/><text class="tc" x="578" y="228">P07</text><use class="ic" href="#i-game" x="674" y="216" width="18" height="18"/><text class="t" x="578" y="250">Game</text><rect class="chip" x="714" y="208" width="136" height="56" rx="8"/><text class="tc" x="726" y="228">P08</text><use class="ic" href="#i-chat" x="822" y="216" width="18" height="18"/><text class="t" x="726" y="250">Comunidade</text><rect class="chip" x="270" y="276" width="136" height="56" rx="8"/><text class="tc" x="282" y="296">P09</text><use class="ic" href="#i-grow" x="378" y="284" width="18" height="18"/><text class="t" x="282" y="318">Desenvolvimento</text><rect class="chip" x="418" y="276" width="136" height="56" rx="8"/><text class="tc" x="430" y="296">P10</text><use class="ic" href="#i-star" x="526" y="284" width="18" height="18"/><text class="t" x="430" y="318">Reconhecimentos</text><rect class="chip" x="566" y="276" width="136" height="56" rx="8"/><text class="tc" x="578" y="296">P11</text><use class="ic" href="#i-play" x="674" y="284" width="18" height="18"/><text class="t" x="578" y="318">SDS Prime</text><rect class="chip" x="714" y="276" width="136" height="56" rx="8"/><text class="tc" x="726" y="296">P12</text><use class="ic" href="#i-user" x="822" y="284" width="18" height="18"/><text class="t" x="726" y="318">Meu perfil</text><path class="ln dash" d="M270 352H850"/><text class="ts" x="270" y="378">AMBIENTE ADMINISTRATIVO · 9 MÓDULOS</text><rect class="chip" x="270.0" y="390" width="185" height="64" rx="8"/><text class="tc" x="282.0" y="410">A01</text><use class="ic" href="#i-chart" x="427.0" y="398" width="18" height="18"/><text class="t" x="282.0" y="436">Dashboard geral</text><rect class="chip" x="467.5" y="390" width="185" height="64" rx="8"/><text class="tc" x="479.5" y="410">A02</text><use class="ic" href="#i-users" x="624.5" y="398" width="18" height="18"/><text class="t" x="479.5" y="436">Gestão de usuários</text><rect class="chip" x="665.0" y="390" width="185" height="64" rx="8"/><text class="tc" x="677.0" y="410">A03</text><use class="ic" href="#i-list" x="822.0" y="398" width="18" height="18"/><text class="t" x="677.0" y="430">Gestão de atividades</text><text class="t" x="677.0" y="446">e inscrições</text><rect class="chip" x="270.0" y="464" width="185" height="64" rx="8"/><text class="tc" x="282.0" y="484">A04</text><use class="ic" href="#i-calcheck" x="427.0" y="472" width="18" height="18"/><text class="t" x="282.0" y="510">Gestão de One-to-One</text><rect class="chip" x="467.5" y="464" width="185" height="64" rx="8"/><text class="tc" x="479.5" y="484">A05</text><use class="ic" href="#i-folder" x="624.5" y="472" width="18" height="18"/><text class="t" x="479.5" y="510">Gestão de conteúdos</text><rect class="chip" x="665.0" y="464" width="185" height="64" rx="8"/><text class="tc" x="677.0" y="484">A06</text><use class="ic" href="#i-video" x="822.0" y="472" width="18" height="18"/><text class="t" x="677.0" y="504">Gestão de</text><text class="t" x="677.0" y="520">transmissões</text><rect class="chip" x="270.0" y="538" width="185" height="64" rx="8"/><text class="tc" x="282.0" y="558">A07</text><use class="ic" href="#i-shield" x="427.0" y="546" width="18" height="18"/><text class="t" x="282.0" y="578">Gestão de comunidade</text><text class="t" x="282.0" y="594">e reconhecimentos</text><rect class="chip" x="467.5" y="538" width="185" height="64" rx="8"/><text class="tc" x="479.5" y="558">A08</text><use class="ic" href="#i-sliders" x="624.5" y="546" width="18" height="18"/><text class="t" x="479.5" y="584">Configurações gerais</text><rect class="chip" x="665.0" y="538" width="185" height="64" rx="8"/><text class="tc" x="677.0" y="558">A09</text><use class="ic" href="#i-lock" x="822.0" y="546" width="18" height="18"/><text class="t" x="677.0" y="578">Espaço dos</text><text class="t" x="677.0" y="594">facilitadores</text><path class="ln" d="M250 642v16M250 650H870M870 642v16"/><text class="ts" x="560" y="676" text-anchor="middle">500 PARTICIPANTES SIMULTÂNEOS · WEB RESPONSIVA</text><text class="th" x="910" y="92">INTEGRAÇÕES</text><rect class="box" x="910" y="104" width="210" height="52" rx="8"/><use class="ic" href="#i-calvideo" x="922" y="113" width="18" height="18"/><text class="t" x="950" y="127">Microsoft Teams</text><text class="ts" x="950" y="144">agenda dos diretores</text><path class="ln dash" d="M890 130H908" marker-end="url(#ah)"/><rect class="box" x="910" y="168" width="210" height="52" rx="8"/><use class="ic" href="#i-cam360" x="922" y="177" width="18" height="18"/><text class="t" x="950" y="191">Transmissão</text><text class="ts" x="950" y="208">ao vivo, gravada e 360°</text><path class="ln dash" d="M890 194H908" marker-end="url(#ah)"/><rect class="box" x="910" y="232" width="210" height="52" rx="8"/><use class="ic" href="#i-game" x="922" y="241" width="18" height="18"/><text class="t" x="950" y="255">Ferramenta de game</text><text class="ts" x="950" y="272">redirecionamento</text><path class="ln dash" d="M890 258H908" marker-end="url(#ah)"/><rect class="box" x="910" y="296" width="210" height="52" rx="8"/><use class="ic" href="#i-plug" x="922" y="305" width="18" height="18"/><text class="t" x="950" y="319">Sistemas do Grupo</text><text class="ts" x="950" y="336">API documentada</text><path class="ln dash" d="M890 322H908" marker-end="url(#ah)"/><path class="ln dash" d="M890 118V322"/><path class="ln dash" d="M890 118H872" marker-end="url(#ah)"/><rect class="box" x="910" y="440" width="210" height="180" rx="8"/><text class="th" x="922" y="463">PLANTA DA PLATAFORMA</text><path class="ln" d="M910 476H1120"/><text class="ts" x="922" y="490">CLIENTE</text><text class="t" x="922" y="505">Grupo Cornélio Brennand</text><path class="ln" d="M910 512H1120"/><text class="ts" x="922" y="526">ESCOPO</text><text class="t" x="922" y="541">12 abas · 9 módulos</text><path class="ln" d="M910 548H1120"/><text class="ts" x="922" y="562">ENTREGA · SUPORTE</text><text class="t" x="922" y="577">90 dias · 3 meses</text><path class="ln" d="M910 584H1120"/><text class="ts" x="922" y="598">REVISÃO</text><text class="t" x="922" y="613">01 · dez. 2026</text></svg>
     </figure>
 
     <section class="zone" aria-labelledby="z-participante">
@@ -648,20 +792,21 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     </div>
 
     <div class="stack">
-      <div class="stack-head"><span class="tag">Infraestrutura configurada</span><p>Quatro serviços de mercado sustentam a plataforma, entregues configurados e com as contas em nome do Grupo.</p></div>
+      <div class="stack-head"><span class="tag">Infraestrutura configurada</span><p>Cinco serviços de mercado sustentam a plataforma, entregues configurados e em nome do Grupo (o repositório no GitHub, na entrega final), com as assinaturas da Railway e da Cloudflare do primeiro ano inclusas no investimento.</p></div>
       <ul class="stack-list">
         <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.5 11 4 4 0 0 1 17.5 19z"/></svg></span><div class="sn"><b>Railway</b><small>Nuvem da aplicação</small></div><p>Onde a plataforma roda. Publica cada nova versão sem tirar o sistema do ar, volta à versão anterior com um clique, ajusta a capacidade ao número de acessos, faz backups diários, semanais e mensais do banco de dados e acompanha tudo com métricas e alertas.</p></li>
         <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div class="sn"><b>PostgreSQL</b><small>Banco de dados</small></div><p>Banco de dados de código aberto e padrão de mercado. Guarda pessoas, programação, inscrições, progresso, notas e certificados com integridade e histórico, e faz a busca dos conteúdos em português.</p></li>
         <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div class="sn"><b>Redis</b><small>Tempo real e cache</small></div><p>Memória de alta velocidade para o que acontece ao vivo: chat, reações e contadores das transmissões, fila de avisos e cache das páginas mais acessadas. Segura os picos de acesso sem sobrecarregar o banco de dados.</p></li>
         <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div class="sn"><b>Cloudflare</b><small>Proteção e entrega</small></div><p>Porta de entrada da plataforma: certificado HTTPS, firewall de aplicação, proteção contra ataques de negação de serviço (DDoS) e entrega rápida de imagens e arquivos pela rede global.</p></li>
+        <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="9" r="3"/><path d="M6 9v6M18 12a6 6 0 0 1-6 6H9"/></svg></span><div class="sn"><b>GitHub</b><small>Código-fonte</small></div><p>Repositório do código-fonte, com o histórico de cada mudança. Permite revisar o que entra na plataforma e publica cada versão aprovada na Railway automaticamente. Passa para a conta do Grupo na entrega final (Etapa&nbsp;3).</p></li>
       </ul>
     </div>
 
     <div class="two">
       <article class="panel">
         <span class="tag">Onde a plataforma fica</span>
-        <div class="opt"><b>Na Railway · recomendado</b><p>A Delumo cria o projeto na conta do Grupo, configura os quatro serviços, separa o ambiente de produção do ambiente de testes, onde o Grupo acompanha a construção até a homologação, e entrega o acesso à equipe de TI. O custo mensal acompanha o uso.</p></div>
-        <div class="opt"><b>No ambiente do Grupo</b><p>A mesma estrutura, instalada na nuvem ou no servidor próprio do Grupo, com a Cloudflare ou com a proteção que o Grupo já usa.</p></div>
+        <div class="opt"><b>Na Railway · recomendado</b><p>A Delumo cria o projeto na conta do Grupo, configura os serviços, separa o ambiente de produção do ambiente de testes, onde o Grupo acompanha a construção até a homologação, e entrega o acesso à equipe de TI. A assinatura do plano Pro no primeiro ano já está inclusa no investimento; o consumo acima do crédito mensal do plano acompanha o uso.</p></div>
+        <div class="opt"><b>No ambiente do Grupo</b><p>A mesma estrutura, instalada na nuvem ou no servidor próprio do Grupo, com a Cloudflare ou com a proteção que o Grupo já usa; nesse caso, a hospedagem fica a cargo do Grupo.</p></div>
       </article>
       <article class="panel">
         <span class="tag">Segurança e LGPD · Lei&nbsp;13.709/2018</span>
@@ -727,7 +872,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
       <article class="panel">
         <span class="tag">A Delumo entrega</span>
         <ul class="list-check">
-          <li>Código-fonte completo da plataforma, entregue em repositório do Grupo</li>
+          <li>Código-fonte completo da plataforma, entregue em repositório do Grupo no GitHub</li>
           <li>Documentação técnica e manual do administrador</li>
           <li>Infraestrutura configurada e publicada</li>
           <li>Treinamento técnico para a equipe de TI</li>
@@ -750,7 +895,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
           <li>Identidade visual e conteúdos</li>
           <li>Valores do Grupo, diretores do One-to-One e regras de cada módulo</li>
           <li>Base de colaboradores</li>
-          <li>Conta na Railway e acesso ao DNS, ou acesso ao servidor do Grupo</li>
+          <li>Contas na Railway e na Cloudflare e acesso ao DNS, ou acesso ao servidor do Grupo; na entrega final, conta do Grupo no GitHub para receber o repositório</li>
           <li>Aprovação do aplicativo da plataforma no Microsoft 365 do Grupo, para a integração com o Teams</li>
           <li>Validação ao fim de cada fase do cronograma</li>
         </ul>
@@ -782,7 +927,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   <div class="wrap">
     <p class="kicker">07 / Investimento</p>
     <h2 id="t-invest">Investimento<span class="g">do projeto completo.</span></h2>
-    <p class="lead">Valor fechado para desenvolver, implantar e entregar a plataforma completa ao Grupo, pago em três etapas e com a Comunidade inclusa sem custo.</p>
+    <p class="lead">Valor fechado para desenvolver, implantar e entregar a plataforma completa ao Grupo, pago em três etapas, com a Comunidade sem custo e as assinaturas de infraestrutura do primeiro ano inclusas.</p>
     <div class="invest">
       <div>
         <ol class="etapas" aria-label="Etapas do projeto e do pagamento">
@@ -790,7 +935,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
           <li><div class="et-top"><span class="et-n">Etapa 2</span><span class="et-p">30%</span></div><h3>Homologação e aceite</h3><p>Entrega dos ajustes, de toda a personalização e das funcionalidades solicitadas, para homologação e aceite do Grupo.</p></li>
           <li><div class="et-top"><span class="et-n">Etapa 3</span><span class="et-p">40%</span></div><h3>Testes e validações</h3><p>A Delumo faz o teste de carga para 500 participantes simultâneos e o Grupo valida a plataforma completa. Com as validações concluídas, a Delumo publica a versão final, faz o treinamento técnico e repassa o código-fonte.</p></li>
         </ol>
-        <p class="note">A hospedagem (Railway ou servidor do Grupo), a Cloudflare e os serviços de terceiros (transmissão, envio de e-mails, WhatsApp e uso da IA) são contratados em nome do Grupo, que arca com os custos mensais. Estúdio, câmeras e produção das transmissões, assim como simuladores sob medida, inclusive em realidade virtual, não estão inclusos e podem ser orçados à parte. Proposta válida por 30 dias.</p>
+        <p class="note">A Delumo paga as 12 primeiras mensalidades do plano Pro da Railway e a anuidade da Cloudflare, nas contas do Grupo, a partir da contratação, na Etapa&nbsp;1; depois desse período, elas ficam a cargo do Grupo. O plano Pro da Railway inclui um crédito mensal de uso; o consumo acima dele (aplicação, PostgreSQL, Redis e os ambientes de produção e de testes) é cobrado conforme o uso, na conta do Grupo. Se o Grupo optar pelo próprio ambiente (nuvem ou servidor), a assinatura da Railway não se aplica e a hospedagem fica a cargo do Grupo; o mesmo vale para a Cloudflare, se o Grupo usar a proteção que já tem. As APIs das integrações do escopo (Microsoft Teams, player de transmissão, ferramenta de game e API documentada para os sistemas do Grupo) fazem parte do código-fonte entregue e são vitalícias, sem mensalidade nem licença da Delumo. Os serviços de terceiros cobrados por uso (transmissão, envio de e-mails, WhatsApp e uso da IA) são contratados em nome do Grupo, que arca com esses custos. Estúdio, câmeras e produção das transmissões, assim como simuladores sob medida, inclusive em realidade virtual, não estão inclusos e podem ser orçados à parte. Proposta válida por 30 dias.</p>
       </div>
 
       <aside class="total noite" aria-label="Resumo do investimento">
@@ -802,6 +947,15 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
           <li>Etapa 2 · Homologação e aceite&nbsp;·&nbsp;30% <b>R$ 16.800,00</b></li>
           <li>Etapa 3 · Testes e validações&nbsp;·&nbsp;40% <b>R$ 22.400,00</b></li>
         </ol>
+        <div class="inc">
+          <small>Já incluso no investimento</small>
+          <ul>
+            <li>Assinatura da Cloudflare · 1&nbsp;ano <b>US$&nbsp;240</b></li>
+            <li>Assinatura da Railway Pro · 1&nbsp;ano <b>US$&nbsp;240</b></li>
+            <li>APIs das integrações do escopo, sem mensalidade <b>Vitalícias</b></li>
+          </ul>
+          <p class="inc-obs">Renovação após 12 meses e consumo acima do plano: a cargo do Grupo.</p>
+        </div>
         <a class="btn btn-primary" href="https://www.delumo.com.br/contato?solucao=treinamentos" target="_blank" rel="noopener">Conversar sobre a proposta</a>
         <a class="btn btn-ghost" href="https://wa.me/5554981302517" target="_blank" rel="noopener">Chamar no WhatsApp</a>
       </aside>
@@ -835,6 +989,108 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 document.querySelectorAll('[data-print]').forEach(function (b) {
   b.addEventListener('click', function () { window.print(); });
 });
+
+/* vídeo do banner: toca sem som quando o banner aparece na tela, pausa quando ele sai
+   e respeita a pausa feita pela pessoa; a capa própria fica por cima até o vídeo tocar */
+(function () {
+  var box = document.querySelector('.wl-video[data-yt]');
+  if (!box) return;
+  var YT = 'https://www.youtube-nocookie.com';
+  var id = box.getAttribute('data-yt');
+  var capa = box.querySelector('.wl-cover');
+  var legenda = box.parentNode.querySelector('figcaption');
+  var frame = null, pronto = false, visivel = false, estado = -1, mudo = false;
+  var pausaNossa = false, pausaPessoa = false, chamada = null, tentativas = 0, observando = false, semLegenda = false;
+
+  function cmd(fn, args) {
+    if (frame && pronto) frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), YT);
+  }
+  function mostrar() {
+    var tinhaFoco = document.activeElement === capa;
+    box.classList.add('on');
+    if (tinhaFoco && frame) frame.focus();
+  }
+  function ouvir() {
+    if (!frame) return;
+    frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT);
+    if (++tentativas > 40) { clearInterval(chamada); if (!pronto) { pronto = true; mostrar(); } }
+  }
+  function load(semSom) {
+    mudo = semSom;
+    var q = 'playsinline=1&rel=0&enablejsapi=1' + (semSom ? '&mute=1' : '&autoplay=1');
+    if (/^https?:$/.test(location.protocol)) q += '&origin=' + encodeURIComponent(location.origin);
+    frame = document.createElement('iframe');
+    frame.src = YT + '/embed/' + id + '?' + q;
+    frame.title = 'Vídeo: Plataforma Delumo White Label';
+    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.addEventListener('load', function () { tentativas = 0; clearInterval(chamada); chamada = setInterval(ouvir, 250); ouvir(); });
+    box.appendChild(frame);
+  }
+
+  window.addEventListener('message', function (e) {
+    if (!frame || e.origin !== YT || e.source !== frame.contentWindow) return;
+    var d;
+    try { d = JSON.parse(e.data); } catch (x) { return; }
+    if (!d || !d.event) return;
+    clearInterval(chamada);
+    if (d.event === 'onReady' && !pronto) {
+      pronto = true;
+      if (mudo && visivel) cmd('playVideo');
+      return;
+    }
+    if (d.info && typeof d.info.muted === 'boolean') mudo = d.info.muted;
+    var st = d.event === 'onStateChange' ? d.info
+      : (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number' ? d.info.playerState : null);
+    if (typeof st !== 'number' || st === estado) return;
+    estado = st;
+    if (st === 1) {
+      pausaPessoa = false;
+      mostrar();
+      /* legendas automáticas do YouTube saem; a pessoa religa no botão CC */
+      if (mudo || !semLegenda) { semLegenda = true; cmd('unloadModule', ['captions']); }
+      if (observando && !visivel) { pausaNossa = true; cmd('pauseVideo'); }
+    } else if (st === 2) {
+      if (pausaNossa) pausaNossa = false; else pausaPessoa = true;
+    } else if (st === 0) {
+      box.classList.remove('on');
+    }
+  });
+
+  capa.addEventListener('click', function (e) {
+    e.preventDefault();
+    pausaPessoa = false;
+    if (!frame) {
+      load(false);
+      /* se o navegador não deixar tocar com som, toca sem som (a pessoa ativa o áudio no player) */
+      setTimeout(function () { if (estado !== 1) { mudo = true; cmd('mute'); cmd('playVideo'); mostrar(); } }, 4000);
+      return;
+    }
+    mostrar();
+    if (estado === 0) cmd('seekTo', [0, true]);
+    cmd('unMute');
+    cmd('playVideo');
+  });
+
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calmo || !('IntersectionObserver' in window)) return;
+  observando = true;
+  if (legenda) legenda.textContent = 'O vídeo começa sem som ao aparecer na tela; ative o áudio no player.';
+  new IntersectionObserver(function (itens) {
+    itens.forEach(function (it) {
+      var alto = it.intersectionRect.height >= window.innerHeight * 0.6;
+      visivel = it.isIntersecting && (it.intersectionRatio >= 0.6 || alto);
+      if (visivel) {
+        if (!frame) load(true);
+        else if (pronto && !pausaPessoa && estado !== 1 && estado !== 0) cmd('playVideo');
+      } else if (estado === 1 || estado === 3) {
+        pausaNossa = true;
+        cmd('pauseVideo');
+      }
+    });
+  }, { threshold: [0, 0.3, 0.6, 0.8, 1] }).observe(box);
+})();
 </script>
 </body>
 </html>
