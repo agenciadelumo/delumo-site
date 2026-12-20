@@ -28,7 +28,7 @@ delumo-site/
 ## ⚠️ Antes de publicar, 3 ajustes seus
 
 1. **WhatsApp**: configurado para `+5554981302517` e exibido como `(54) 98130-2517` em todas as páginas.
-2. **Formulário de contato**: usa o FormSubmit (grátis) com envio para `agenciadelumo@gmail.com`. No primeiro envio, o serviço manda um e-mail de ativação para liberar o formulário.
+2. **Formulário de contato**: usa o FormSubmit (grátis) com envio para `atendimento@delumo.com.br`. No primeiro envio, o serviço manda um e-mail de ativação para liberar o formulário.
 3. **Depoimentos (home)**: os 3 cards estão com texto entre [colchetes].
    Peça as frases aos clientes e substitua no index.html.
 
