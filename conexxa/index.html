@@ -60,6 +60,10 @@ h2{font-size:clamp(30px,4.4vw,54px);line-height:1.08;letter-spacing:-.5px;color:
 .btn-ghost:hover{background:#16213A}
 .btn-ink{background:var(--ink);color:#F4F6FA}
 .btn-ink:hover{background:#1B2740}
+.btn-app .sm{display:none}
+.btn-app+.btn-sm{margin-left:0}
+@media (max-width:979px){.top-in{gap:10px}}
+@media (max-width:520px){.btn-app .lg{display:none}.btn-app .sm{display:inline}.top-in .btn-sm{padding:8px 14px}}
 @media (min-width:980px){.top-nav{display:flex}.btn-sm{margin-left:0}}
 
 /* abertura */
@@ -321,6 +325,7 @@ dialog.zoombox button{position:fixed;top:12px;right:12px;width:44px;height:44px;
       <a href="#infraestrutura">Infraestrutura</a>
       <a href="#implantacao">Implantação</a>
     </nav>
+    <a class="btn btn-sm btn-ghost btn-app" href="https://frotafacil-production-c25650b6.up.railway.app" target="_blank" rel="noopener"><span class="lg">Acessar o app</span><span class="sm">App</span></a>
     <a class="btn btn-sm" href="#investimento">Proposta</a>
   </div>
 </header>
