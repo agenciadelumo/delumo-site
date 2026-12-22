@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111111">
+<title>Projetos em desenvolvimento · Delumo</title>
+<meta name="description" content="Projetos que a Delumo está desenvolvendo para seus clientes. Acesso restrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Projetos Delumo: mesmo padrão visual de /propostapioneiro, com o verde da Delumo.
+   Este arquivo é público. Os dados dos projetos vêm da API, depois da chave de acesso. */
+:root{
+  --ink:#111111; --ink-2:#1B1B19; --ink-line:#2E2E2A; --ink-strong:#5E5E57;
+  --paper:#F6F6F3; --branco:#FFFFFF; --paper-line:#E2E2DC; --paper-strong:#A3A39A;
+  --verde:#A8FF0A; --verde-2:#93E000; --verde-dia:#3F6B00;
+  --muted-n:#B8B8B0; --muted-d:#55554E; --erro:#A3260F;
+  --display:'Plus Jakarta Sans','Inter',ui-sans-serif,system-ui,sans-serif;
+  --body:'Inter',ui-sans-serif,system-ui,'Segoe UI',Arial,sans-serif;
+  --wrap:1120px; --gutter:clamp(20px,5vw,56px); --r-lg:14px; --r-md:10px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.6 var(--body);background:var(--ink);color:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body:has(dialog[open]){overflow:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:6px}
+.dia :focus-visible,dialog :focus-visible{outline-color:var(--verde-dia)}
+
+.noite{background:var(--ink);color:#fff;--brand:var(--verde);--muted:var(--muted-n);--line:var(--ink-line);--raised:var(--ink-2);--strong:var(--ink-strong);--text:#fff}
+.dia{background:var(--paper);color:var(--ink);--brand:var(--verde-dia);--muted:var(--muted-d);--line:var(--paper-line);--raised:var(--branco);--strong:var(--paper-strong);--text:var(--ink);color-scheme:light}
+.wrap{max-width:calc(var(--wrap) + 2 * var(--gutter));padding-inline:var(--gutter);margin-inline:auto}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--verde);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none}
+.skip:focus{top:12px}
+
+.top{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--ink-line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.top .logo img{width:124px}
+.top-actions{display:flex;gap:8px}
+
+.kicker{display:flex;align-items:center;gap:12px;font:700 13px/16px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor;flex:none}
+h1{font:800 clamp(40px,6.2vw,72px)/1 var(--display);letter-spacing:-.035em;text-wrap:balance;max-width:16ch;margin-top:22px}
+h2{font:700 clamp(30px,4vw,42px)/1.08 var(--display);letter-spacing:-.025em;text-wrap:balance}
+h3{font:700 21px/1.25 var(--display);letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}
+.g{display:block;color:var(--brand)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1.5px solid var(--strong);background:transparent;color:var(--text);white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn-primary{background:var(--verde);border-color:var(--verde);color:var(--ink)}
+.btn-primary:hover{background:var(--verde-2);border-color:var(--verde-2);color:var(--ink)}
+.btn-danger{color:var(--erro);border-color:transparent;padding-inline:8px}
+.btn-danger:hover{color:var(--erro);border-color:var(--erro)}
+.btn:disabled{opacity:.55;cursor:default}
+
+.hero{padding:clamp(56px,8vw,96px) 0 clamp(48px,6vw,72px);border-bottom:1px solid var(--ink-line);background:radial-gradient(900px 420px at 85% 0%,rgba(168,255,10,.09),transparent 70%),var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--ink-line);max-width:820px}
+.stats li{padding:22px 24px 0 0}
+.stats li + li{padding-left:24px;border-left:1px solid var(--ink-line)}
+.stats b{display:block;font:800 clamp(28px,3.4vw,40px)/1.05 var(--display);letter-spacing:-.02em;color:var(--verde);font-variant-numeric:tabular-nums}
+.stats span{display:block;font:500 15px/1.4 var(--body);color:var(--muted-n);margin-top:6px}
+@media (max-width:560px){.stats li{padding-right:10px}.stats li + li{padding-left:12px}.stats span{font-size:14px}}
+
+/* Acesso */
+.gate{max-width:440px;margin-top:36px}
+.gate p{color:var(--muted-n);margin-bottom:18px}
+.gate-row{display:flex;gap:10px}
+.gate input{flex:1;min-width:0;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink-strong);background:var(--ink-2)}
+.gate .btn{min-height:48px}
+.gate-msg{margin-top:12px;font-size:15px;color:#FFB4A3!important;min-height:1.6em}
+
+/* Barra de edição */
+.editbar{background:#E9F5D3;color:var(--ink);border-bottom:1px solid #C9DDA2;--strong:#7F9A4B;--text:var(--ink);--brand:var(--verde-dia);color-scheme:light}
+.editbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:12px}
+.editbar p{font:500 15px/1.4 var(--body);flex:1 1 260px}
+
+/* Filtros */
+.sec{padding:clamp(48px,7vw,80px) 0 clamp(64px,9vw,104px)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-right:auto}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--strong);background:transparent;font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip span{font-weight:500;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.search{min-height:44px;width:min(100%,250px);padding:0 16px;border-radius:999px;border:1.5px solid var(--strong);background:var(--branco)}
+@media (max-width:560px){.search{width:100%}}
+
+/* Grupos e cards */
+.group{margin-top:clamp(44px,6vw,64px)}
+.group-head{display:flex;align-items:baseline;gap:12px}
+.group-head span{color:var(--muted);font:500 16px/1 var(--body)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+@media (max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;scroll-margin-top:90px}
+.card.off{background:transparent;border-style:dashed;border-color:var(--strong)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.client{font:600 15px/1.4 var(--body);color:var(--brand);margin-bottom:4px;overflow-wrap:anywhere}
+.type{color:var(--muted);font:500 15px/1.4 var(--body);margin-top:4px}
+.card.can-edit{cursor:pointer}
+.card.can-edit:hover{border-color:var(--brand)}
+.card-actions{display:flex;gap:4px;margin-top:auto;padding-top:20px}
+.card-actions .btn-danger{padding-inline:14px}
+.summary{color:var(--muted);font-size:16px;line-height:1.55;margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+.deliver{margin-top:16px;display:grid;gap:8px;font-size:16px;line-height:1.45}
+.deliver li{position:relative;padding-left:26px;overflow-wrap:anywhere}
+.deliver li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.facts dt{font:500 14px/1.4 var(--body);color:var(--muted)}
+.facts dd{font:600 16px/1.4 var(--body);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.facts .money dd{font:800 24px/1.2 var(--display);letter-spacing:-.02em}
+.facts .wide{grid-column:1/-1}
+.facts .empty dd{font:400 16px/1.4 var(--body);letter-spacing:0;color:var(--muted)}
+.progress{margin-top:20px}
+.progress div{display:flex;justify-content:space-between;font:500 14px/1.4 var(--body);color:var(--muted)}
+.progress b{color:var(--text)}
+.progress progress{display:block;width:100%;height:6px;margin-top:6px;border:0;border-radius:6px;overflow:hidden;background:var(--line);appearance:none;-webkit-appearance:none}
+.progress ::-webkit-progress-bar{background:var(--line)}
+.progress ::-webkit-progress-value{background:var(--brand)}
+.progress ::-moz-progress-bar{background:var(--brand)}
+.card-link{margin-top:18px;align-self:flex-start;font:600 16px/1.4 var(--body);color:var(--brand);text-underline-offset:4px;padding-block:6px}
+.internal{margin-top:20px;padding:14px 16px;border-radius:var(--r-md);background:#F0F0EA;font-size:15px;line-height:1.5}
+.internal b{display:block}
+.internal p{white-space:pre-line;overflow-wrap:anywhere}
+.none{margin-top:48px;color:var(--muted)}
+
+/* Edição */
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--r-lg);background:var(--branco);color:var(--ink);--brand:var(--verde-dia);--strong:var(--paper-strong);--text:var(--ink);--line:var(--paper-line);--muted:var(--muted-d);color-scheme:light}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+.d-head,.d-foot{padding:18px 24px;flex:none}
+.d-head{border-bottom:1px solid var(--line)}
+.d-head h2{font-size:24px}
+.d-body{padding:22px 24px;overflow-y:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 16px}
+.d-foot{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.d-foot .btn-danger{margin-right:auto}
+.d-msg{flex-basis:100%;color:var(--erro);font:500 15px/1.4 var(--body)}
+.f{display:block;grid-column:span 3}
+.f.full{grid-column:1/-1}.f.third{grid-column:span 2}
+.f > span,.legend{display:block;font:600 15px/1.4 var(--body);margin-bottom:6px}
+.f small{font:400 14px/1.4 var(--body);color:var(--muted)}
+.f input,.f select,.f textarea,.extra input{width:100%;min-height:46px;padding:10px 12px;font-size:16px;line-height:1.45;border:1.5px solid var(--strong);border-radius:var(--r-md);background:var(--branco)}
+.f textarea{resize:vertical;display:block}
+.checks{grid-column:1/-1;display:grid;gap:4px;padding:10px 16px;border-radius:var(--r-md);background:#EFF6E2}
+.checks label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--verde-dia);flex:none}
+.extra{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:8px;margin-bottom:8px}
+@media (max-width:600px){.f,.f.third{grid-column:1/-1}.d-head,.d-body,.d-foot{padding-inline:18px}.extra{grid-template-columns:minmax(0,1fr) auto}.extra input:first-child{grid-column:1/-1}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--ink-2);color:#fff;border:1px solid var(--ink-strong);border-radius:var(--r-md);padding:14px 20px;font:500 16px/1.4 var(--body);max-width:calc(100vw - 32px);width:max-content}
+
+.foot{padding:56px 0 40px;border-top:1px solid var(--ink-line)}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.contacts{display:flex;flex-wrap:wrap;gap:10px 24px;font:500 15px/1.4 var(--body);color:var(--muted-n)}
+.contacts a{text-decoration:none;color:#fff}
+.contacts a:hover{color:var(--verde)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#111;font-size:11pt}
+  .top,.skip,.editbar,.filters,.btn,.card-actions,.toast,.internal,.card.off{display:none!important}
+  .noite,.dia,.hero{background:#fff!important;color:#111!important;--brand:#3F6B00;--muted:#45453F;--line:#E2E2DC;--raised:#fff;--strong:#A3A39A;--text:#111}
+  .hero,.sec{padding:20px 0}
+  .stats b{color:#3F6B00}.stats span,.contacts,.contacts a{color:#45453F}.stats,.stats li + li{border-color:#E2E2DC}
+  .card{break-inside:avoid}.group-head{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#projetos">Pular para os projetos</a>
+
+<header class="top noite">
+  <div class="wrap">
+    <a class="logo" href="https://www.delumo.com.br" aria-label="Delumo, página inicial"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM0IC03MjAgMzg1NS4xIDc1OC4xIiB3aWR0aD0iMzg1LjUiIGhlaWdodD0iNzUuOCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEZWx1bW8iPjx0aXRsZT5EZWx1bW88L3RpdGxlPjxwYXRoIGZpbGw9IiNBOEZGMEEiIGQ9Ik0yNTUgMTRRMTg5IDE0IDEzOS41IC0xOS41UTkwIC01MyA2MiAtMTE1LjVRMzQgLTE3OCAzNCAtMjY1UTM0IC0zNDUgNTggLTQwN1E4MiAtNDY5IDEyOS41IC01MDQuNVExNzcgLTU0MCAyNDcgLTU0MFEyOTcgLTU0MCAzMzEuNSAtNTIyUTM2NiAtNTA0IDM4OSAtNDY4UTQxMiAtNDMyIDQyNiAtMzc3SDQ1MVE0NDQgLTQxMSA0MzggLTQ0MS41UTQzMiAtNDcyIDQyOC41IC00OTguNVE0MjUgLTUyNSA0MjUgLTU0NVYtNzIwSDU4N1YwSDQ1NUw0NTMgLTE1Nkg0MzFRNDIwIC05NiAzOTYuNSAtNTguNVEzNzMgLTIxIDMzNy41IC0zLjVRMzAyIDE0IDI1NSAxNFpNMzEzIC0xMTZRMzQ0IC0xMTYgMzY1LjUgLTEyOS41UTM4NyAtMTQzIDQwMCAtMTY0UTQxMyAtMTg1IDQxOSAtMjA5UTQyNSAtMjMzIDQyNSAtMjU0Vi0yNzVRNDI1IC0yOTQgNDIwIC0zMTNRNDE1IC0zMzIgNDA1LjUgLTM1MFEzOTYgLTM2OCAzODIgLTM4MlEzNjggLTM5NiAzNDkuNSAtNDA0UTMzMSAtNDEyIDMwOSAtNDEyUTI3NiAtNDEyIDI1Mi41IC0zOTRRMjI5IC0zNzYgMjE2LjUgLTM0M1EyMDQgLTMxMCAyMDQgLTI2NVEyMDQgLTIyMCAyMTcgLTE4Ni41UTIzMCAtMTUzIDI1NSAtMTM0LjVRMjgwIC0xMTYgMzEzIC0xMTZaIE05NjIgMTRRODk2IDE0IDg0NCAtMy41UTc5MiAtMjEgNzU1LjUgLTU1UTcxOSAtODkgNzAwIC0xMzlRNjgxIC0xODkgNjgxIC0yNTRRNjgxIC0zMTcgNjk5LjUgLTM3MFE3MTggLTQyMyA3NTIuNSAtNDYxLjVRNzg3IC01MDAgODM3LjUgLTUyMVE4ODggLTU0MiA5NTEgLTU0MlExMDE1IC01NDIgMTA2My41IC01MjEuNVExMTEyIC01MDEgMTE0My41IC00NjFRMTE3NSAtNDIxIDExOTAgLTM2My41UTEyMDUgLTMwNiAxMjAwIC0yMzJMODM2IC0yMjlRODQxIC0xNjggODcxIC0xMzhROTA2IC0xMDEgOTYxIC0xMDFROTg4IC0xMDEgMTAwNiAtMTA4LjVRMTAyNCAtMTE2IDEwMzUuNSAtMTI3LjVRMTA0NyAtMTM5IDEwNTMuNSAtMTUzUTEwNjAgLTE2NyAxMDY0IC0xODBMMTIwNCAtMTUwUTExOTYgLTExMyAxMTc4LjUgLTgzUTExNjEgLTUzIDExMzEuNSAtMzFRMTEwMiAtOSAxMDYwLjUgMi41UTEwMTkgMTQgOTYyIDE0Wk04NDAgLTMxMyAxMDUzIC0zMTVRMTA1MyAtMzQwIDEwNDUgLTM1OVExMDMyIC0zOTAgMTAwNyAtNDA0LjVROTgyIC00MTkgOTUzIC00MTlROTE4IC00MTkgODkxLjUgLTQwMFE4NjUgLTM4MSA4NTAgLTM0NVE4NDQgLTMzMSA4NDAgLTMxM1ogTTEyOTggMFYtNzIwSDE0NTZWMFogTTE3NjIgMTRRMTY2OCAxNCAxNjIwLjUgLTQ5LjVRMTU3MyAtMTEzIDE1NzMgLTI0M1YtNTI4SDE3MzVWLTI2NFExNzM1IC0xOTAgMTc1NyAtMTUzLjVRMTc3OSAtMTE3IDE4MjQgLTExN1ExODUxIC0xMTcgMTg3MC41IC0xMzAuNVExODkwIC0xNDQgMTkwMy41IC0xNjguNVExOTE3IC0xOTMgMTkyMy41IC0yMjVRMTkzMCAtMjU3IDE5MzAgLTI5NVYtNTI4SDIwOTFWMEgxOTYzTDE5NjAgLTE2M0gxOTQwUTE5MjUgLTEwMSAxOTAyLjUgLTYxLjVRMTg4MCAtMjIgMTg0NiAtNFExODEyIDE0IDE3NjIgMTRaIE0yMjE1IDBWLTUyOEgyMzQyTDIzNDQgLTM3M0gyMzY0UTIzNzggLTQzMCAyNDAxIC00NjcuNVEyNDI0IC01MDUgMjQ1NyAtNTIzLjVRMjQ5MCAtNTQyIDI1MzQgLTU0MlEyNTgwIC01NDIgMjYxMC41IC01MjIuNVEyNjQxIC01MDMgMjY1OSAtNDY1LjVRMjY3NyAtNDI4IDI2ODMgLTM3M0gyNzAwUTI3MTYgLTQzMiAyNzQyIC00NjkuNVEyNzY4IC01MDcgMjgwNCAtNTI0LjVRMjg0MCAtNTQyIDI4ODIgLTU0MlEyOTI3IC01NDIgMjk2MC41IC01MjQuNVEyOTk0IC01MDcgMzAxNi41IC00NzIuNVEzMDM5IC00MzggMzA1MCAtMzg2LjVRMzA2MSAtMzM1IDMwNjEgLTI2N1YwSDI4OTlWLTI0N1EyODk5IC0zMDAgMjg5MC41IC0zMzVRMjg4MiAtMzcwIDI4NjQgLTM4Ny41UTI4NDYgLTQwNSAyODE4IC00MDVRMjc4NiAtNDA1IDI3NjMuNSAtMzg0UTI3NDEgLTM2MyAyNzI5IC0zMjUuNVEyNzE3IC0yODggMjcxNyAtMjQxVjBIMjU1OVYtMjQ0UTI1NTkgLTI5OSAyNTQ5LjUgLTMzNFEyNTQwIC0zNjkgMjUyMS41IC0zODdRMjUwMyAtNDA1IDI0NzUgLTQwNVEyNDQzIC00MDUgMjQyMSAtMzg0UTIzOTkgLTM2MyAyMzg3LjUgLTMyNS41UTIzNzYgLTI4OCAyMzc2IC0yNDFWMFoiPjwvcGF0aD48cGF0aCBmaWxsPSIjQThGRjBBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0zODIyLjYgLTExOC45QTM2OC4xIDM2OC4xIDAgMCAxIDMxODYuNyAtNDg0LjJBNDcuNSA0Ny41IDAgMCAxIDMyNzMgLTQ0NC40QTI3My4xIDI3My4xIDAgMCAwIDM3NDQuNyAtMTczLjNBNDcuNSA0Ny41IDAgMCAxIDM4MjIuNiAtMTE4LjlaTTMzMDcuMSAtNjI5LjZBMzY4LjEgMzY4LjEgMCAwIDEgMzg4OC45IC0zMTguNEE0Ny41IDQ3LjUgMCAwIDEgMzc5NCAtMzIxLjRBMjczLjEgMjczLjEgMCAwIDAgMzM2Mi4zIC01NTIuM0E0Ny41IDQ3LjUgMCAwIDEgMzMwNy4xIC02MjkuNlpNMzI5OC44IC0zNjkuMkEyMjUuNiAyMjUuNiAwIDAgMSAzNzQ2LjIgLTM0NC40QTQxLjYgNDEuNiAwIDAgMSAzNjYzLjIgLTMzOS4xQTE0Mi41IDE0Mi41IDAgMCAwIDMzODAuNyAtMzU0LjdBNDEuNiA0MS42IDAgMCAxIDMyOTguOCAtMzY5LjJaTTM2OTIuMSAtMTgyLjlBMjI1LjYgMjI1LjYgMCAwIDEgMzMzOCAtMTk4QTQxLjYgNDEuNiAwIDAgMSAzNDA1LjQgLTI0Ni42QTE0Mi41IDE0Mi41IDAgMCAwIDM2MjkgLTIzNy4xQTQxLjYgNDEuNiAwIDAgMSAzNjkyLjEgLTE4Mi45Wk0zNTM3LjUgLTIzNi40QTk1IDk1IDAgMSAxIDM2MDUgLTM3NC41QTM1LjYgMzUuNiAwIDAgMSAzNTQyIC0zNDEuMUEyMy44IDIzLjggMCAxIDAgMzUyNS4xIC0zMDYuNkEzNS42IDM1LjYgMCAwIDEgMzUzNy41IC0yMzYuNFoiPjwvcGF0aD48L3N2Zz4=" alt="Delumo" width="124" height="24"></a>
+    <div class="top-actions" id="acoes" hidden>
+      <button class="btn" type="button" id="imprimir">Imprimir</button>
+      <button class="btn" type="button" id="sair">Sair</button>
+    </div>
+  </div>
+</header>
+
+<div class="editbar" id="barra" hidden>
+  <div class="wrap">
+    <p id="barra-texto"></p>
+    <button class="btn" type="button" id="importar">Importar arquivo</button>
+    <button class="btn" type="button" id="exportar">Baixar cópia</button>
+    <button class="btn btn-primary" type="button" id="novo">Adicionar projeto</button>
+    <input type="file" id="arquivo" accept="application/json,.json" hidden>
+  </div>
+</div>
+
+<main>
+  <section class="hero noite" aria-labelledby="titulo">
+    <div class="wrap">
+      <p class="kicker">Delumo</p>
+      <h1 id="titulo">Projetos em<span class="g">desenvolvimento</span></h1>
+      <form class="gate" id="acesso" hidden>
+        <p>Esta apresentação é restrita. Digite a chave de acesso que você recebeu da Delumo.</p>
+        <div class="gate-row">
+          <input id="chave" type="password" autocomplete="off" required aria-label="Chave de acesso" placeholder="Chave de acesso">
+          <button class="btn btn-primary">Entrar</button>
+        </div>
+        <p class="gate-msg" id="acesso-msg" role="alert"></p>
+      </form>
+      <ul class="stats" id="numeros" hidden></ul>
+    </div>
+  </section>
+
+  <section class="sec dia" id="projetos" aria-label="Projetos" hidden>
+    <div class="wrap">
+      <div class="filters">
+        <div class="chips" id="etapas" role="group" aria-label="Filtrar por etapa"></div>
+        <input class="search" id="busca" type="search" placeholder="Buscar projeto ou cliente" aria-label="Buscar projeto ou cliente">
+      </div>
+      <div id="lista"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot noite">
+  <div class="wrap">
+    <div class="contacts">
+      <a href="https://wa.me/5554981302517" target="_blank" rel="noopener">WhatsApp (54) 98130-2517</a>
+      <a href="mailto:atendimento@delumo.com.br">atendimento@delumo.com.br</a>
+      <a href="https://www.delumo.com.br" target="_blank" rel="noopener">delumo.com.br</a>
+      <span>Rua Anita Garibaldi, 1473 · Erechim (RS)</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="editor" aria-labelledby="editor-titulo">
+  <form id="formulario" novalidate>
+    <div class="d-head"><h2 id="editor-titulo">Editar projeto</h2></div>
+    <div class="d-body">
+      <label class="f full"><span>Nome do projeto</span><input name="nome" maxlength="140" required></label>
+      <label class="f"><span>Cliente</span><input name="cliente" maxlength="140"></label>
+      <label class="f"><span>Tipo de projeto</span><input name="tipo" maxlength="60" placeholder="Ex.: Plataforma de treinamentos"></label>
+      <label class="f third"><span>Etapa</span><select name="etapa"></select></label>
+      <label class="f third"><span>Responsável</span><input name="responsavel" maxlength="120"></label>
+      <label class="f third"><span>Andamento (%)</span><input name="andamento" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
+      <label class="f full"><span>Resumo</span><textarea name="resumo" rows="3" maxlength="1200"></textarea></label>
+      <label class="f full"><span>Entregas <small>(uma por linha)</small></span><textarea name="entregas" rows="3"></textarea></label>
+      <label class="f third"><span>Início</span><input name="inicio" type="date"></label>
+      <label class="f third"><span>Entrega</span><input name="entrega" type="date"></label>
+      <label class="f third"><span>Prazo</span><input name="prazo" maxlength="120" placeholder="Ex.: 12 semanas"></label>
+      <label class="f"><span>Valor (R$)</span><input name="valor" inputmode="decimal" placeholder="Ex.: 25.000,00"></label>
+      <label class="f"><span>Forma de pagamento</span><input name="pagamento" maxlength="300"></label>
+      <label class="f full"><span>Link do projeto</span><input name="link" type="url" maxlength="500" placeholder="https://"></label>
+      <div class="f full">
+        <span class="legend">Outras informações</span>
+        <div id="extras"></div>
+        <button class="btn" type="button" id="mais-campo">Adicionar campo</button>
+      </div>
+      <label class="f full"><span>Anotações internas <small>(só aparecem para quem edita)</small></span><textarea name="notas" rows="2" maxlength="3000"></textarea></label>
+      <div class="checks">
+        <label><input type="checkbox" name="visivel"> Mostrar este projeto na apresentação</label>
+        <label><input type="checkbox" name="mostrarValor"> Mostrar valor e forma de pagamento na apresentação</label>
+      </div>
+    </div>
+    <div class="d-foot">
+      <p class="d-msg" id="editor-msg" role="alert" hidden></p>
+      <button class="btn btn-danger" type="button" id="excluir">Apagar projeto</button>
+      <button class="btn" type="button" id="cancelar">Cancelar</button>
+      <button class="btn btn-primary" id="salvar">Salvar projeto</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="aviso" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = '/api/projetos-delumo';
+  var ETAPAS = [
+    ['producao', 'Em produção'], ['revisao', 'Em revisão'], ['aprovado', 'Aprovados'], ['proposta', 'Em proposta'],
+    ['prospeccao', 'Em prospecção'], ['pausado', 'Pausados'], ['entregue', 'Entregues']
+  ];
+  var CAMPOS = ['nome', 'cliente', 'tipo', 'etapa', 'responsavel', 'resumo', 'inicio', 'entrega', 'prazo', 'pagamento', 'link', 'notas'];
+  var $ = function (id) { return document.getElementById(id); };
+  var estado = { chave: '', papel: '', revision: 0, projetos: [], etapa: '', busca: '' };
+  var form = $('formulario'), editor = $('editor'), editando = null, inicial = '';
+  var moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  // Todo texto entra por textContent: nada digitado vira HTML.
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (key) {
+      if (key === 'onclick') node.addEventListener('click', attrs[key]);
+      else node.setAttribute(key, attrs[key]);
+    });
+    [].concat(children === undefined ? [] : children).forEach(function (child) { if (child) node.append(child); });
+    return node;
+  }
+  function editavel() { return estado.papel === 'edicao'; }
+  function data(iso) { return iso.split('-').reverse().join('/'); }
+  function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
+  function semAcento(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function avisar(texto) {
+    $('aviso').textContent = texto; $('aviso').hidden = false;
+    clearTimeout(avisar.t); avisar.t = setTimeout(function () { $('aviso').hidden = true; }, 5000);
+  }
+
+  async function chamar(method, body) {
+    var res;
+    try {
+      res = await fetch(API, {
+        method: method, cache: 'no-store',
+        headers: Object.assign({ 'x-chave': estado.chave }, body ? { 'Content-Type': 'application/json' } : {}),
+        body: body ? JSON.stringify(body) : undefined
+      });
+    } catch (e) { throw Error('Sem conexão. Verifique a internet e tente novamente.'); }
+    var json = await res.json().catch(function () { return {}; });
+    if (!res.ok) { var erro = Error(json.error || 'Não foi possível concluir. Tente novamente.'); erro.status = res.status; throw erro; }
+    return json;
+  }
+
+  // ---------- Acesso ----------
+  function pedirChave(mensagem) {
+    try { sessionStorage.removeItem('delumo-projetos'); } catch (e) {}
+    estado.chave = ''; estado.papel = ''; estado.projetos = [];
+    $('lista').replaceChildren();
+    ['acoes', 'barra', 'numeros', 'projetos'].forEach(function (id) { $(id).hidden = true; });
+    $('acesso').hidden = false; $('acesso-msg').textContent = mensagem || ''; $('chave').value = ''; $('chave').focus();
+  }
+  async function entrar(chave) {
+    // Cabeçalhos HTTP só aceitam caracteres simples; o resto já é chave errada.
+    if (!/^[\x21-\x7e]+$/.test(chave)) return pedirChave('Chave de acesso inválida.');
+    estado.chave = chave;
+    try {
+      var r = await chamar('GET');
+      estado.papel = r.papel; estado.revision = r.revision; estado.projetos = r.projetos;
+      try { sessionStorage.setItem('delumo-projetos', chave); } catch (e) {}
+      $('acesso').hidden = true; $('acoes').hidden = false; $('numeros').hidden = false; $('projetos').hidden = false;
+      $('barra').hidden = !editavel();
+      desenhar();
+    } catch (e) { pedirChave(e.message); }
+  }
+  $('acesso').addEventListener('submit', function (ev) { ev.preventDefault(); entrar($('chave').value.trim()); });
+  $('sair').addEventListener('click', function () { pedirChave(); });
+  $('imprimir').addEventListener('click', function () { window.print(); });
+
+  // ---------- Página ----------
+  function fato(rotulo, valor, classe) {
+    if (!valor && !editavel()) return null;
+    return el('div', { class: (classe || '') + (valor ? '' : ' empty') }, [el('dt', {}, rotulo), el('dd', {}, valor || 'A preencher')]);
+  }
+  function cartao(p) {
+    var fatos = [
+      fato('Valor', p.valor == null ? '' : moeda.format(p.valor), 'money'),
+      fato('Pagamento', p.pagamento),
+      fato('Início', p.inicio && data(p.inicio)),
+      fato('Entrega', p.entrega && data(p.entrega)),
+      fato('Prazo', p.prazo),
+      fato('Responsável', p.responsavel)
+    ].concat(p.extras.map(function (x) { return fato(x.rotulo, x.valor, x.valor.length > 40 ? 'wide' : ''); })).filter(Boolean);
+    var situacao = !editavel() ? '' : !p.visivel ? 'Oculto na apresentação' : (p.valor != null && !p.mostrarValor) ? 'Valor oculto na apresentação' : '';
+    var card = el('article', { class: 'card' + (editavel() ? ' can-edit' : '') + (editavel() && !p.visivel ? ' off' : ''), id: 'p-' + p.id }, [
+      el('div', { class: 'card-top' }, [
+        el('div', {}, [
+          p.cliente ? el('p', { class: 'client' }, p.cliente) : null,
+          el('h3', {}, p.nome),
+          p.tipo ? el('p', { class: 'type' }, p.tipo) : null,
+          situacao ? el('p', { class: 'type' }, situacao) : null
+        ])
+      ]),
+      p.resumo ? el('p', { class: 'summary' }, p.resumo) : null,
+      p.entregas.length ? el('ul', { class: 'deliver' }, p.entregas.map(function (x) { return el('li', {}, x); })) : null,
+      p.andamento != null ? el('div', { class: 'progress' }, [
+        el('div', {}, [el('span', {}, 'Andamento'), el('b', {}, p.andamento + '%')]),
+        el('progress', { max: 100, value: p.andamento, 'aria-label': 'Andamento' })
+      ]) : null,
+      fatos.length ? el('dl', { class: 'facts' }, fatos) : null,
+      p.link ? el('a', { class: 'card-link', href: p.link, target: '_blank', rel: 'noopener noreferrer' }, 'Abrir projeto') : null,
+      editavel() && p.notas ? el('div', { class: 'internal' }, [el('b', {}, 'Anotações internas'), el('p', {}, p.notas)]) : null,
+      editavel() ? el('div', { class: 'card-actions' }, [
+        el('button', { class: 'btn btn-edit', type: 'button', 'aria-label': 'Editar ' + p.nome, onclick: function () { abrir(p); } }, 'Editar'),
+        el('button', { class: 'btn btn-danger', type: 'button', 'aria-label': 'Apagar ' + p.nome, onclick: function () { apagar(p, this); } }, 'Apagar')
+      ]) : null
+    ]);
+    // O card inteiro abre a edição; links, botões e seleção de texto continuam funcionando.
+    if (editavel()) card.addEventListener('click', function (ev) {
+      if (!ev.target.closest('a,button') && !String(getSelection())) abrir(p);
+    });
+    return card;
+  }
+  function desenhar() {
+    var todos = estado.projetos;
+    var clientes = new Set(todos.map(function (p) { return p.cliente; }).filter(Boolean)).size;
+    var conta = function (e) { return todos.filter(function (p) { return p.etapa === e; }).length; };
+    $('numeros').replaceChildren.apply($('numeros'), [
+      [todos.length, todos.length === 1 ? 'projeto' : 'projetos'],
+      [clientes, clientes === 1 ? 'cliente' : 'clientes'],
+      [conta('producao'), 'em produção']
+    ].map(function (x) { return el('li', {}, [el('b', {}, String(x[0])), el('span', {}, x[1])]); }));
+
+    if (editavel()) {
+      var ocultos = todos.filter(function (p) { return !p.visivel; }).length;
+      var semValor = todos.filter(function (p) { return p.valor == null; }).length;
+      var semData = todos.filter(function (p) { return !p.entrega && !p.prazo; }).length;
+      $('barra-texto').textContent = todos.length
+        ? 'Modo de edição: ' + [plural(ocultos, 'oculto', 'ocultos'), semValor + ' sem valor', semData + ' sem entrega ou prazo'].join(', ') + '.'
+        : 'Modo de edição: importe o arquivo de projetos ou adicione o primeiro.';
+    }
+
+    var etapas = ETAPAS.filter(function (e) { return conta(e[0]); });
+    if (estado.etapa && !conta(estado.etapa)) estado.etapa = '';
+    $('etapas').replaceChildren.apply($('etapas'), [['', 'Todos']].concat(etapas).map(function (e) {
+      return el('button', {
+        class: 'chip', type: 'button', 'aria-pressed': String(estado.etapa === e[0]), 'data-etapa': e[0],
+        onclick: function () { estado.etapa = e[0]; desenhar(); document.querySelector('[data-etapa="' + e[0] + '"]').focus(); }
+      }, [e[1], el('span', {}, String(e[0] ? conta(e[0]) : todos.length))]);
+    }));
+    listar();
+  }
+  function listar() {
+    var busca = semAcento(estado.busca);
+    var achados = estado.projetos.filter(function (p) {
+      return (!estado.etapa || p.etapa === estado.etapa) && semAcento([p.nome, p.cliente, p.tipo].join(' ')).includes(busca);
+    });
+    var grupos = ETAPAS.map(function (e) {
+      var itens = achados.filter(function (p) { return p.etapa === e[0]; });
+      return itens.length ? el('section', { class: 'group', 'aria-label': e[1] }, [
+        el('div', { class: 'group-head' }, [el('h2', {}, e[1]), el('span', {}, plural(itens.length, 'projeto', 'projetos'))]),
+        el('div', { class: 'cards' }, itens.map(cartao))
+      ]) : null;
+    }).filter(Boolean);
+    $('lista').replaceChildren.apply($('lista'), grupos.length ? grupos : [el('p', { class: 'none' },
+      estado.projetos.length ? 'Nenhum projeto encontrado com esse filtro.' : 'Ainda não há projetos nesta apresentação.')]);
+  }
+  $('busca').addEventListener('input', function () { estado.busca = this.value; listar(); });
+
+  // ---------- Edição ----------
+  ETAPAS.forEach(function (e) { form.elements.etapa.append(el('option', { value: e[0] }, e[1])); });
+
+  function linhaExtra(x) {
+    var linha = el('div', { class: 'extra' }, [
+      el('input', { 'aria-label': 'Nome do campo', placeholder: 'Ex.: Contato', maxlength: 60, 'data-rotulo': '' }),
+      el('input', { 'aria-label': 'Conteúdo do campo', placeholder: 'Conteúdo', maxlength: 400, 'data-valor': '' }),
+      el('button', { class: 'btn', type: 'button', onclick: function () { linha.remove(); } }, 'Remover')
+    ]);
+    linha.children[0].value = x.rotulo; linha.children[1].value = x.valor;
+    return linha;
+  }
+  $('mais-campo').addEventListener('click', function () {
+    if ($('extras').children.length >= 12) return erroNoEditor('Use até 12 campos adicionais.');
+    var linha = linhaExtra({ rotulo: '', valor: '' });
+    $('extras').append(linha); linha.children[0].focus();
+  });
+  function erroNoEditor(texto) { $('editor-msg').textContent = texto; $('editor-msg').hidden = !texto; }
+
+  // Aceita 25000 · 25.000 · 25.000,50 · 25000.50 · R$ 25.000,00
+  function lerValor(bruto) {
+    var s = bruto.replace(/R\$|\s/g, '');
+    if (!s) return null;
+    if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s) || /^\d+,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+    if (!/^\d+(\.\d{1,2})?$/.test(s)) throw Error('Valor inválido. Escreva como 25.000,00.');
+    return Number(s);
+  }
+  function lerFormulario() {
+    var f = form.elements, p = { id: editando.id };
+    CAMPOS.forEach(function (c) { p[c] = f[c].value.trim(); });
+    if (!p.nome) { f.nome.focus(); throw Error('Informe o nome do projeto.'); }
+    if (f.inicio.validity.badInput || f.entrega.validity.badInput) throw Error('Complete a data ou deixe o campo vazio.');
+    if (p.inicio && p.entrega && p.entrega < p.inicio) { f.entrega.focus(); throw Error('A entrega está antes do início.'); }
+    p.entregas = f.entregas.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    p.valor = lerValor(f.valor.value);
+    if (!f.andamento.validity.valid) { f.andamento.focus(); throw Error('O andamento vai de 0 a 100, sem casas decimais.'); }
+    p.andamento = f.andamento.value === '' ? null : Number(f.andamento.value);
+    p.extras = Array.from($('extras').children).map(function (l) {
+      return { rotulo: l.children[0].value.trim(), valor: l.children[1].value.trim() };
+    }).filter(function (x) { return x.rotulo || x.valor; });
+    if (p.extras.some(function (x) { return !x.rotulo || !x.valor; })) throw Error('Preencha o nome e o conteúdo dos campos adicionais.');
+    p.visivel = f.visivel.checked; p.mostrarValor = f.mostrarValor.checked;
+    return p;
+  }
+  function retrato() {
+    return JSON.stringify(Array.from(form.querySelectorAll('input,select,textarea')).map(function (i) { return i.type === 'checkbox' ? i.checked : i.value; }));
+  }
+  function abrir(p) {
+    var novo = !p;
+    editando = p || {
+      id: crypto.randomUUID(), etapa: 'producao', entregas: [], extras: [], valor: null, andamento: null, visivel: true, mostrarValor: false
+    };
+    CAMPOS.forEach(function (c) { form.elements[c].value = editando[c] || ''; });
+    form.elements.entregas.value = editando.entregas.join('\n');
+    form.elements.valor.value = editando.valor == null ? '' : editando.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+    form.elements.andamento.value = editando.andamento == null ? '' : editando.andamento;
+    form.elements.visivel.checked = editando.visivel; form.elements.mostrarValor.checked = editando.mostrarValor;
+    $('extras').replaceChildren.apply($('extras'), editando.extras.map(linhaExtra));
+    $('editor-titulo').textContent = novo ? 'Adicionar projeto' : 'Editar projeto';
+    $('excluir').hidden = novo; erroNoEditor('');
+    editor.showModal(); editor.querySelector('.d-body').scrollTop = 0;
+    inicial = retrato();
+  }
+  function fechar() {
+    if (retrato() !== inicial && !confirm('Descartar as alterações deste projeto?')) return;
+    editor.close();
+  }
+  $('novo').addEventListener('click', function () { abrir(null); });
+  $('cancelar').addEventListener('click', fechar);
+  editor.addEventListener('cancel', function (ev) { ev.preventDefault(); fechar(); });
+
+  async function gravar(projetos) {
+    var r = await chamar('PUT', { revision: estado.revision, projetos: projetos });
+    estado.revision = r.revision; estado.projetos = r.projetos;
+    desenhar();
+  }
+  async function gravarDoEditor(projetos, mensagem) {
+    $('salvar').disabled = $('excluir').disabled = true; erroNoEditor('');
+    try { await gravar(projetos); editor.close(); avisar(mensagem); return true; }
+    catch (e) { erroNoEditor(e.message); }
+    finally { $('salvar').disabled = $('excluir').disabled = false; }
+  }
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    if ($('salvar').disabled) return;
+    var p;
+    try { p = lerFormulario(); } catch (e) { return erroNoEditor(e.message); }
+    var existe = estado.projetos.some(function (x) { return x.id === p.id; });
+    var ok = await gravarDoEditor(existe
+      ? estado.projetos.map(function (x) { return x.id === p.id ? p : x; })
+      : estado.projetos.concat(p), 'Projeto salvo.');
+    var card = ok && $('p-' + p.id);
+    if (card) { card.scrollIntoView({ block: 'nearest' }); card.querySelector('.btn-edit').focus({ preventScroll: true }); }
+  });
+  function confirmarApagar(p) { return confirm('Apagar "' + p.nome + '" desta página? O cadastro no Gestor não muda.'); }
+  function semProjeto(p) { return estado.projetos.filter(function (x) { return x.id !== p.id; }); }
+  $('excluir').addEventListener('click', function () {
+    if (confirmarApagar(editando)) gravarDoEditor(semProjeto(editando), 'Projeto apagado da página.');
+  });
+  async function apagar(p, botao) {
+    if (!confirmarApagar(p)) return;
+    botao.disabled = true;
+    try { await gravar(semProjeto(p)); avisar('Projeto apagado da página.'); }
+    catch (e) { botao.disabled = false; avisar(e.message); }
+  }
+
+  // ---------- Importar e baixar cópia ----------
+  $('exportar').addEventListener('click', function () {
+    var url = URL.createObjectURL(new Blob([JSON.stringify({ projetos: estado.projetos }, null, 2)], { type: 'application/json' }));
+    el('a', { href: url, download: 'projetos-delumo-' + new Date().toLocaleDateString('sv-SE') + '.json' }).click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  $('importar').addEventListener('click', function () { $('arquivo').click(); });
+  $('arquivo').addEventListener('change', async function () {
+    var arquivo = this.files[0]; this.value = '';
+    if (!arquivo) return;
+    try {
+      var lista;
+      try { lista = JSON.parse(await arquivo.text()).projetos; } catch (e) {}
+      if (!Array.isArray(lista)) throw Error('Este arquivo não é uma lista de projetos da Delumo.');
+      // O que já está na página nunca é sobrescrito: entram só os projetos novos.
+      var ids = new Set(estado.projetos.map(function (p) { return p.id; }));
+      var novos = lista.filter(function (p) { return p && !ids.has(p.id); });
+      if (!novos.length) return avisar('Todos os projetos deste arquivo já estão na página.');
+      await gravar(estado.projetos.concat(novos));
+      avisar(plural(novos.length, 'projeto importado.', 'projetos importados.'));
+    } catch (e) { avisar(e.message); }
+  });
+
+  // Link pronto: /projetosdelumo#chave=... (o trecho depois do # não vai para o servidor)
+  var doLink = new URLSearchParams(location.hash.slice(1)).get('chave'), guardada = '';
+  if (doLink) history.replaceState(null, '', location.pathname);
+  try { guardada = sessionStorage.getItem('delumo-projetos') || ''; } catch (e) {}
+  if (doLink || guardada) entrar(doLink || guardada); else pedirChave();
+})();
+</script>
+</body>
+</html>

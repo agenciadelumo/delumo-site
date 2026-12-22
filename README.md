@@ -55,3 +55,13 @@ e `noindex` nas páginas).
   (`ZAMBON_DATABASE_URL`, ou `DATABASE_URL`, ou `CASTELINHO_DATABASE_URL`).
 - Exportar mensagens: `GET /api/zambon-contato?format=csv` com o cabeçalho `x-admin-key` igual a `ZAMBON_ADMIN_KEY`.
 - Para rodar só o site da Zambon: `cd contabilidade && npm install && npm run dev`.
+
+## Projetos em desenvolvimento (`/projetosdelumo`)
+
+Apresentação dos projetos da Delumo, com um card editável por projeto. **Este repositório é público: nunca coloque dados de
+clientes no código.** A página é publicada vazia e os dados ficam só no Neon (`delumo_projetos`, com histórico por revisão).
+
+- Banco: `PROJETOS_DATABASE_URL` ou, na falta dela, `CASTELINHO_DATABASE_URL`. As tabelas são criadas no primeiro acesso.
+- `PROJETOS_CHAVE_EDICAO`: abre o modo de edição. `PROJETOS_CHAVE_LEITURA`: só visualiza os cards liberados.
+  As duas precisam ter 16 caracteres ou mais e ser diferentes entre si.
+- Link pronto para enviar: `https://www.delumo.com.br/projetosdelumo#chave=CHAVE_DE_LEITURA`.
