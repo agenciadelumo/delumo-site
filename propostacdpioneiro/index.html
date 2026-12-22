@@ -123,6 +123,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 .list-check li{position:relative;padding-left:30px;margin-top:12px;color:var(--text)}
 .list-check li:first-child{margin-top:0}
 .list-check li::before{content:"";position:absolute;left:2px;top:8px;width:14px;height:8px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
+.list-check.out li::before{content:"";width:12px;height:2px;top:.75em;left:2px;border:0;transform:none;background:var(--muted);-webkit-mask:none;mask:none}
 .list-check.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px}
 .list-check.cols li{margin-top:0}
 @media (max-width:760px){.list-check.cols{grid-template-columns:minmax(0,1fr)}}
@@ -150,8 +151,6 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 @media (prefers-reduced-motion:reduce){.acc .pm::before,.acc .pm::after,.acc details,.acc .t{transition:none}}
 
 /* Chips de formato */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{font:600 15px/1 var(--body);padding:12px 16px;border-radius:999px;border:1.5px solid var(--strong);color:var(--text)}
 
 /* Níveis */
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
@@ -201,7 +200,6 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 .step{background:var(--raised);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;gap:8px}
 .step small{font:700 12px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
 .step strong{font:700 17px/1.3 var(--display);letter-spacing:-.01em}
-.step em{margin-top:auto;align-self:flex-start;font:600 13px/1 var(--body);font-style:normal;color:var(--ink);background:var(--brand);padding:7px 10px;border-radius:999px}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
 @media (max-width:760px){.grid-2{grid-template-columns:minmax(0,1fr)}}
 .grid-2 .panel h3{font-size:20px}
@@ -230,7 +228,6 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   .total{position:static;background:#fff;color:#111;border:1px solid #E2E2DC;border-top:3px solid #8A6800}
   .total small{color:#8A6800}.total p,.total li{color:#45453F}.total li b{color:#111}.total li{border-color:#E2E2DC}
   .acc details,.card,.panel,.level,.banner,.offer,.step{break-inside:avoid}
-  .step em{background:#fff;color:#8A6800;border:1px solid #8A6800}
   .hero .pre{border:1px solid #8A6800;background:#fff;color:#8A6800}.hero h1 .g{color:#8A6800}
   .banner{min-height:260px}
   .acc .pm{display:none}
@@ -266,8 +263,8 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     <h1 id="titulo">Curso Assistente Técnico <span class="g">de Qualidade</span></h1>
     <ul class="stats">
       <li><b>10 módulos</b><span>Da recepção da bateria ao laudo e à logística reversa</span></li>
-      <li><b>12 meses</b><span>Plataforma e suporte técnico sem custo, a partir da assinatura</span></li>
-      <li><b>Exclusividade</b><span>Delumo exclusiva da Pioneiro no segmento de baterias durante a parceria</span></li>
+      <li><b>12 meses</b><span>Plataforma e suporte técnico sem mensalidade, a partir da assinatura</span></li>
+      <li><b>Exclusividade</b><span>No segmento de baterias, durante a parceria</span></li>
     </ul>
   </div>
 </section>
@@ -277,7 +274,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   <div class="wrap">
     <p class="kicker">01 / Ponto de partida</p>
     <h2 id="t-pioneiro">Menos garantias indevidas,<span class="g">mais qualidade em cada laudo.</span></h2>
-    <p class="lead">O Assistente Técnico de Qualidade recebe, testa e analisa as baterias que voltam do mercado. Seguindo o mesmo protocolo e as normas de assistência técnica da Pioneiro, ele emite o laudo certo, registra as evidências e só envia à fábrica o que precisa ir.</p>
+    <p class="lead">O Assistente Técnico de Qualidade recebe, testa e analisa as baterias que voltam do mercado. O curso forma esse profissional no protocolo e nas normas de assistência técnica da Pioneiro.</p>
     <div class="grid-3">
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
@@ -287,7 +284,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
         <h3>Menos custo logístico</h3>
-        <p>Menos trocas indevidas e menos baterias enviadas à fábrica sem necessidade.</p>
+        <p>Só vai para a fábrica a bateria que precisa ir.</p>
       </article>
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
@@ -303,13 +300,13 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   <div class="wrap">
     <p class="kicker">02 / O curso</p>
     <h2 id="t-etapa1">Curso Assistente<span class="g">Técnico de Qualidade.</span></h2>
-    <p class="lead">Projeto piloto em Erechim-RS. Formação teórica para quem recebe, testa e analisa as baterias em garantia e emite o laudo.</p>
+    <p class="lead">Formação teórica, com projeto piloto em Erechim-RS.</p>
 
     <div class="block">
       <div class="block-head">
         <div>
           <h3>Roteiro sugerido do curso</h3>
-          <p class="sub">Dez módulos que seguem a rotina da função: receber, testar, decidir, registrar e orientar. Clique em um módulo para ver o conteúdo.</p>
+          <p class="sub">Dez módulos na ordem da rotina de trabalho. Clique em um deles para ver o conteúdo.</p>
         </div>
         <button class="btn-toggle" type="button" data-toggle-all aria-controls="modulos">Abrir todos</button>
       </div>
@@ -417,21 +414,8 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     </div>
 
     <div class="block">
-      <h3>Formatos possíveis</h3>
-      <p class="sub">A combinação final é definida com a Pioneiro no plano do curso, dentro das quantidades previstas nos entregáveis.</p>
-      <ul class="chips">
-        <li class="chip">Videoaulas com avatar</li>
-        <li class="chip">Demonstrações gravadas na operação</li>
-        <li class="chip">Animações 3D</li>
-        <li class="chip">Casos práticos</li>
-        <li class="chip">Guia rápido de bancada</li>
-        <li class="chip">Quiz e prova final</li>
-      </ul>
-    </div>
-
-    <div class="block">
       <h3>Certificação em níveis</h3>
-      <p class="sub">Caminho de certificação do Assistente Técnico de Qualidade. Esta proposta cobre o Nível 1.</p>
+      <p class="sub">Esta proposta cobre somente o Nível 1.</p>
       <ol class="levels">
         <li class="level on"><small>Nível 1</small><strong>Qualificação técnica teórica</strong><em>Nesta proposta</em></li>
         <li class="level"><small>Nível 2</small><strong>Validação prática com simulador</strong><em>Etapa futura</em></li>
@@ -442,14 +426,14 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     <div class="block panel">
       <h3>Entregáveis do Nível 1</h3>
       <ul class="list-check cols" style="margin-top:20px">
-        <li>Plano do curso validado com a Pioneiro, com carga horária e roteiro dos 10 módulos</li>
+        <li>Plano do curso, com carga horária e roteiro dos 10 módulos</li>
         <li>Até 60 minutos de videoaulas com avatar e até 10 animações 3D de até 30 segundos</li>
-        <li>Até 2 diárias de gravação na operação em Erechim-RS e 10 casos práticos de análise de garantia</li>
+        <li>Até 2 diárias de gravação na operação e 10 casos práticos de análise de garantia</li>
         <li>Guia de bancada com checklist do laudo, quizzes, prova final e certificado</li>
-        <li>Plataforma de acompanhamento do desempenho dos alunos, com hospedagem e suporte técnico</li>
-        <li>Aula de aplicação e relatório final do piloto em Erechim-RS</li>
+        <li>Plataforma de acompanhamento, com hospedagem</li>
+        <li>Aula de aplicação e relatório final do piloto</li>
       </ul>
-      <p class="note">Cada entregável passa por até 2 rodadas de revisão da Pioneiro.</p>
+      <p class="note">Até 2 rodadas de revisão por entregável.</p>
     </div>
   </div>
 </section>
@@ -459,14 +443,12 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   <div class="wrap">
     <p class="kicker">03 / Acompanhamento</p>
     <h2 id="t-plataforma">Uma plataforma simples<span class="g">de acompanhamento.</span></h2>
-    <p class="lead">Plataforma de acompanhamento: reúne as aulas, as avaliações e as notas de cada aluno, com acesso pelo navegador.</p>
   </div>
   <figure class="banner">
     <img src="plataforma-1600.webp" srcset="plataforma-900.webp 900w, plataforma-1600.webp 1600w, plataforma-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Assistente técnico de qualidade de braços cruzados diante de prateleiras de baterias">
     <figcaption class="wrap">
-      <p class="kicker">Plataforma de treinamentos</p>
-      <h3>Curso Assistente Técnico de Qualidade</h3>
-      <p>Aulas, avaliações e notas de cada aluno em um só lugar.</p>
+      <h3>Aulas, avaliações e notas em um só lugar</h3>
+      <p>Acesso pelo navegador.</p>
     </figcaption>
   </figure>
   <div class="wrap">
@@ -474,12 +456,12 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
         <h3>Aluno</h3>
-        <p>Assiste às aulas, faz as avaliações e acompanha as próprias notas.</p>
+        <p>Assiste às aulas, faz as avaliações e vê as próprias notas.</p>
       </article>
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
         <h3>Supervisor</h3>
-        <p>Acompanha as notas e o andamento da equipe no treinamento.</p>
+        <p>Acompanha o andamento e as notas da equipe.</p>
       </article>
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
@@ -495,22 +477,21 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   <div class="wrap">
     <p class="kicker">04 / Parceria</p>
     <h2 id="t-parceria">Suporte, proteção de dados<span class="g">e exclusividade.</span></h2>
-    <p class="lead">Os compromissos da Delumo com a Pioneiro a partir da assinatura do contrato de parceria.</p>
     <div class="grid-3">
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
         <h3>Suporte técnico</h3>
-        <p>Nos 12 meses seguintes à assinatura, sem custo: até 4 horas de suporte por mês, com retorno em até 2 dias úteis. Inclui correções e ajustes de configuração da plataforma; novas funcionalidades são orçadas à parte.</p>
+        <p>Sem mensalidade nos 12 meses seguintes à assinatura: até 4 horas por mês, com retorno em até 2 dias úteis. Inclui correções e ajustes de configuração da plataforma; novas funcionalidades são orçadas à parte.</p>
       </article>
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <h3>Proteção de dados (LGPD)</h3>
-        <p>Os dados dos alunos são tratados conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), com alto nível de segurança, e usados apenas para a realização e o acompanhamento do curso. A Pioneiro é a controladora dos dados e a Delumo, a operadora, conforme termo anexo ao contrato.</p>
+        <p>Os dados dos alunos são tratados conforme a LGPD (Lei nº 13.709/2018), com alto nível de segurança, e usados apenas no curso. A Pioneiro é a controladora e a Delumo, a operadora, conforme termo anexo ao contrato.</p>
       </article>
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.2 13.9 7 23l5-3 5 3-1.2-9.1"/></svg></div>
         <h3>Exclusividade no segmento</h3>
-        <p>Durante a vigência do contrato de parceria, com prazo mínimo de 24 meses, a Delumo se compromete a não atender outras fabricantes ou distribuidoras de baterias. A exclusividade termina com o fim da parceria ou em caso de inadimplência.</p>
+        <p>Durante o contrato de parceria, com prazo mínimo de 24 meses, a Delumo não atende outras fabricantes ou distribuidoras de baterias. Termina também em caso de inadimplência.</p>
       </article>
     </div>
   </div>
@@ -523,7 +504,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     <h2 id="t-invest">Investimento<span class="g">do projeto piloto.</span></h2>
     <div class="invest">
       <div>
-        <h3>Etapa 1 · Curso Assistente Técnico de Qualidade</h3>
+        <h3>Etapa 1</h3>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th scope="col">Item</th><th scope="col">Investimento</th></tr></thead>
           <tbody>
@@ -536,14 +517,12 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
         </table></div>
       </div>
 
-      <aside class="total noite" aria-label="Resumo do investimento da Etapa 1">
-        <small>Etapa 1 · Piloto</small>
-        <span class="val">R$ 25.000,00</span>
-        <p>Curso Assistente Técnico de Qualidade em Erechim-RS, da reunião de abertura ao relatório final do piloto.</p>
+      <aside class="total noite" aria-label="Forma de pagamento da Etapa 1">
+        <small>Forma de pagamento</small>
         <ol>
-          <li>Assinatura do contrato <b>30%</b></li>
-          <li>Aprovação do plano e dos roteiros <b>30%</b></li>
-          <li>Entrega do relatório final <b>40%</b></li>
+          <li>Assinatura do contrato (30%) <b>R$ 7.500,00</b></li>
+          <li>Aprovação do plano e dos roteiros (30%) <b>R$ 7.500,00</b></li>
+          <li>Entrega do relatório final (40%) <b>R$ 10.000,00</b></li>
         </ol>
         <a class="btn btn-primary" href="https://www.delumo.com.br/contato?solucao=treinamentos" target="_blank" rel="noopener">Conversar sobre a proposta</a>
         <a class="btn btn-ghost" href="https://wa.me/5554981302517" target="_blank" rel="noopener">Chamar no WhatsApp</a>
@@ -552,17 +531,16 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 
     <div class="block">
       <h3>Continuidade da parceria</h3>
-      <p class="sub">Valores de referência para manter a plataforma e desenvolver novos treinamentos.</p>
       <div class="offers">
         <article class="offer">
           <small>Mensalidade da plataforma</small>
           <span class="val">R$ 890,00 por mês</span>
-          <p>Cobrada a partir do 13º mês após a assinatura do contrato de parceria, para até 100 usuários ativos, com reajuste anual pelo IPCA. Inclui suporte técnico (até 4 horas por mês), hospedagem no servidor, alto nível de segurança e proteção dos dados e as APIs e aplicativos necessários ao funcionamento de toda a plataforma.</p>
+          <p>A partir do 13º mês após a assinatura, para até 100 usuários ativos, com reajuste anual pelo IPCA. Inclui hospedagem, segurança dos dados, as APIs e os aplicativos necessários à plataforma e o mesmo suporte técnico do primeiro ano.</p>
         </article>
         <article class="offer">
           <small>Novos treinamentos</small>
           <span class="val">R$ 15.000,00 por treinamento</span>
-          <p>Valor médio para um curso no formato do Nível 1. Varia conforme a complexidade do conteúdo, a quantidade de animações 3D e os custos de deslocamento para gravações e produção de materiais. Não há cobrança adicional de hospedagem.</p>
+          <p>Valor médio para um curso no formato do Nível 1, sem cobrança adicional de hospedagem. Varia com a complexidade do conteúdo, as animações 3D, os deslocamentos e a produção de materiais.</p>
         </article>
       </div>
     </div>
@@ -574,13 +552,13 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   <div class="wrap">
     <p class="kicker">06 / Prazo e condições</p>
     <h2 id="t-condicoes">12 semanas, da abertura<span class="g">ao relatório final.</span></h2>
-    <p class="lead">Prazo estimado a partir da reunião de abertura, considerando a aprovação de cada entregável pela Pioneiro em até 5 dias úteis.</p>
+    <p class="lead">Prazo estimado, contado da reunião de abertura.</p>
     <ol class="steps">
-      <li class="step"><small>Semana 1</small><strong>Abertura e imersão na operação</strong><em>30% na assinatura</em></li>
-      <li class="step"><small>Semanas 2 a 5</small><strong>Plano do curso e roteiros dos módulos</strong><em>30% na aprovação</em></li>
+      <li class="step"><small>Semana 1</small><strong>Abertura e imersão na operação</strong></li>
+      <li class="step"><small>Semanas 2 a 5</small><strong>Plano do curso e roteiros dos módulos</strong></li>
       <li class="step"><small>Semanas 5 a 9</small><strong>Videoaulas, gravações, animações 3D e casos práticos</strong></li>
       <li class="step"><small>Semanas 9 a 11</small><strong>Guia de bancada, avaliações, plataforma e aula de aplicação</strong></li>
-      <li class="step"><small>Semana 12</small><strong>Relatório final do piloto e entrega</strong><em>40% na entrega</em></li>
+      <li class="step"><small>Semana 12</small><strong>Relatório final do piloto e entrega</strong></li>
     </ol>
 
     <div class="grid-2">
@@ -589,21 +567,20 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
         <ul class="list-check">
           <li>Indicar um responsável técnico para acompanhar o projeto</li>
           <li>Dar acesso à operação, às normas e aos procedimentos de assistência técnica</li>
-          <li>Aprovar cada entregável em até 5 dias úteis; sem retorno nesse prazo, o entregável é considerado aprovado</li>
+          <li>Responder cada entregável em até 5 dias úteis, para manter o prazo; sem retorno, ele é considerado aprovado</li>
           <li>Autorizar o uso de imagem de quem aparecer nas gravações</li>
         </ul>
       </article>
       <article class="panel">
         <h3>Fora desta etapa</h3>
-        <ul class="list-check">
-          <li>Níveis 2 e 3 da certificação, incluindo o simulador</li>
+        <ul class="list-check out">
           <li>Integração da plataforma com os sistemas da Pioneiro</li>
           <li>Gravações fora de Erechim-RS</li>
           <li>Novos módulos ou mudanças de conteúdo depois da aprovação dos roteiros</li>
         </ul>
       </article>
     </div>
-    <p class="note">Os materiais do curso passam a ser da Pioneiro após a quitação da Etapa 1. A plataforma e as ferramentas de produção continuam sendo da Delumo. Proposta válida por 15 dias.</p>
+    <p class="note">Após a quitação da Etapa 1, os materiais do curso são da Pioneiro. A plataforma e as ferramentas de produção são da Delumo. Proposta válida por 15 dias.</p>
   </div>
 </section>
 
