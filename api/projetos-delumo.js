@@ -1,6 +1,6 @@
 // Apresentação dos projetos da Delumo (delumo.com.br/projetosdelumo).
 // Este repositório é público: nenhum dado de cliente fica aqui, só no Neon.
-// GET com "x-chave" de leitura devolve os cards liberados; com a de edição, tudo.
+// GET é aberto e devolve só os cards liberados; com a chave de edição em "x-chave", devolve tudo.
 // PUT com a chave de edição grava uma nova revisão (com histórico).
 const { createHash, timingSafeEqual } = require("node:crypto");
 const { Pool } = require("pg");
@@ -21,10 +21,10 @@ function sameKey(given, expected) {
   return timingSafeEqual(hash(given), hash(expected));
 }
 
+// Sem chave é visitante; chave errada é recusada, para quem edita perceber o engano.
 function roleOf(key) {
-  if (sameKey(key, process.env.PROJETOS_CHAVE_EDICAO)) return "edicao";
-  if (sameKey(key, process.env.PROJETOS_CHAVE_LEITURA)) return "leitura";
-  return null;
+  if (!key) return "leitura";
+  return sameKey(key, process.env.PROJETOS_CHAVE_EDICAO) ? "edicao" : null;
 }
 
 function text(value, max, label) {
@@ -166,12 +166,12 @@ module.exports = async function handler(req, res) {
     return reply(405, { error: "Método não permitido." });
   }
   const role = roleOf(req.headers["x-chave"]);
-  if (!role) return reply(401, { error: "Chave de acesso inválida." });
+  if (!role) return reply(401, { error: "Chave de edição inválida." });
 
   let projetos;
   if (req.method === "PUT") {
     if (!allowedOrigin(req.headers.origin)) return reply(403, { error: "Origem não permitida." });
-    if (role !== "edicao") return reply(403, { error: "Esta chave só permite visualizar." });
+    if (role !== "edicao") return reply(403, { error: "Entre com a chave de edição para alterar os projetos." });
     if (JSON.stringify(req.body || {}).length > MAX_BYTES) return reply(413, { error: "Há informação demais para salvar." });
     if (!Number.isSafeInteger(req.body?.revision) || req.body.revision < 0) return reply(400, { error: "Revisão inválida." });
     try {

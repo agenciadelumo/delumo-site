@@ -62,6 +62,6 @@ Apresentação dos projetos da Delumo, com um card editável por projeto. **Este
 clientes no código.** A página é publicada vazia e os dados ficam só no Neon (`delumo_projetos`, com histórico por revisão).
 
 - Banco: `PROJETOS_DATABASE_URL` ou, na falta dela, `CASTELINHO_DATABASE_URL`. As tabelas são criadas no primeiro acesso.
-- `PROJETOS_CHAVE_EDICAO`: abre o modo de edição. `PROJETOS_CHAVE_LEITURA`: só visualiza os cards liberados.
-  As duas precisam ter 16 caracteres ou mais e ser diferentes entre si.
-- Link pronto para enviar: `https://www.delumo.com.br/projetosdelumo#chave=CHAVE_DE_LEITURA`.
+- A página é aberta: qualquer visitante vê os cards marcados para aparecer. Cards ocultos, anotações internas e valores não
+  liberados nunca saem da API sem a chave de edição.
+- `PROJETOS_CHAVE_EDICAO` (16 caracteres ou mais): libera adicionar, editar, apagar e importar, pelo botão **Editar**.

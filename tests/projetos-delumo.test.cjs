@@ -2,9 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const handler = require("../api/projetos-delumo.js");
 
-const LEITURA = "chave-de-leitura-teste";
 const EDICAO = "chave-de-edicao-teste-1";
-process.env.PROJETOS_CHAVE_LEITURA = LEITURA;
 process.env.PROJETOS_CHAVE_EDICAO = EDICAO;
 
 const projeto = (extra = {}) => ({
@@ -50,19 +48,24 @@ function memoryPool() {
 const put = (body, chave = EDICAO, origin = "https://www.delumo.com.br") =>
   call({ method: "PUT", headers: { "x-chave": chave, origin }, body });
 
-test("exige chave e não aceita chave curta configurada", async () => {
+test("leitura é aberta; chave errada ou curta não abre a edição", async () => {
   handler.usePool(memoryPool());
-  assert.equal((await call({ method: "GET" })).code, 401);
+  const visitante = await call({ method: "GET" });
+  assert.equal(visitante.code, 200);
+  assert.equal(visitante.body.papel, "leitura");
   assert.equal((await call({ method: "GET", headers: { "x-chave": "errada" } })).code, 401);
-  process.env.PROJETOS_CHAVE_LEITURA = "curta";
+  process.env.PROJETOS_CHAVE_EDICAO = "curta";
   assert.equal((await call({ method: "GET", headers: { "x-chave": "curta" } })).code, 401);
-  process.env.PROJETOS_CHAVE_LEITURA = LEITURA;
+  delete process.env.PROJETOS_CHAVE_EDICAO;
+  assert.equal((await put({ revision: 0, projetos: [] }, "")).code, 403);
+  assert.equal((await put({ revision: 0, projetos: [] }, "undefined")).code, 401);
+  process.env.PROJETOS_CHAVE_EDICAO = EDICAO;
 });
 
 test("só a chave de edição grava, e só a partir do site", async () => {
   handler.usePool(memoryPool());
   const body = { revision: 0, projetos: [projeto()] };
-  assert.equal((await put(body, LEITURA)).code, 403);
+  assert.equal((await put(body, "")).code, 403);
   assert.equal((await put(body, EDICAO, "https://evil.example")).code, 403);
   assert.equal((await put(body)).code, 200);
 });
@@ -77,7 +80,7 @@ test("visitante não recebe ocultos, anotações nem valor não liberado", async
       projeto({ id: "projeto-0003", nome: "Oculto", visivel: false }),
     ],
   });
-  const { body } = await call({ method: "GET", headers: { "x-chave": LEITURA } });
+  const { body } = await call({ method: "GET" });
   assert.equal(body.papel, "leitura");
   assert.deepEqual(body.projetos.map((item) => item.id), ["projeto-0001", "projeto-0002"]);
   assert.equal("valor" in body.projetos[0], false);

@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Projetos Delumo: mesmo padrão visual de /propostapioneiro, com o verde da Delumo.
-   Este arquivo é público. Os dados dos projetos vêm da API, depois da chave de acesso. */
+   Este arquivo é público. Os dados dos projetos vêm da API: visitantes recebem só os cards liberados. */
 :root{
   --ink:#111111; --ink-2:#1B1B19; --ink-line:#2E2E2A; --ink-strong:#5E5E57;
   --paper:#F6F6F3; --branco:#FFFFFF; --paper-line:#E2E2DC; --paper-strong:#A3A39A;
@@ -73,8 +73,8 @@ h3{font:700 21px/1.25 var(--display);letter-spacing:-.015em;text-wrap:balance;ov
 /* Acesso */
 .gate{max-width:440px;margin-top:36px}
 .gate p{color:var(--muted-n);margin-bottom:18px}
-.gate-row{display:flex;gap:10px}
-.gate input{flex:1;min-width:0;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink-strong);background:var(--ink-2)}
+.gate-row{display:flex;flex-wrap:wrap;gap:10px}
+.gate input{flex:1 1 200px;min-width:0;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink-strong);background:var(--ink-2)}
 .gate .btn{min-height:48px}
 .gate-msg{margin-top:12px;font-size:15px;color:#FFB4A3!important;min-height:1.6em}
 
@@ -183,7 +183,8 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
     <a class="logo" href="https://www.delumo.com.br" aria-label="Delumo, página inicial"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM0IC03MjAgMzg1NS4xIDc1OC4xIiB3aWR0aD0iMzg1LjUiIGhlaWdodD0iNzUuOCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEZWx1bW8iPjx0aXRsZT5EZWx1bW88L3RpdGxlPjxwYXRoIGZpbGw9IiNBOEZGMEEiIGQ9Ik0yNTUgMTRRMTg5IDE0IDEzOS41IC0xOS41UTkwIC01MyA2MiAtMTE1LjVRMzQgLTE3OCAzNCAtMjY1UTM0IC0zNDUgNTggLTQwN1E4MiAtNDY5IDEyOS41IC01MDQuNVExNzcgLTU0MCAyNDcgLTU0MFEyOTcgLTU0MCAzMzEuNSAtNTIyUTM2NiAtNTA0IDM4OSAtNDY4UTQxMiAtNDMyIDQyNiAtMzc3SDQ1MVE0NDQgLTQxMSA0MzggLTQ0MS41UTQzMiAtNDcyIDQyOC41IC00OTguNVE0MjUgLTUyNSA0MjUgLTU0NVYtNzIwSDU4N1YwSDQ1NUw0NTMgLTE1Nkg0MzFRNDIwIC05NiAzOTYuNSAtNTguNVEzNzMgLTIxIDMzNy41IC0zLjVRMzAyIDE0IDI1NSAxNFpNMzEzIC0xMTZRMzQ0IC0xMTYgMzY1LjUgLTEyOS41UTM4NyAtMTQzIDQwMCAtMTY0UTQxMyAtMTg1IDQxOSAtMjA5UTQyNSAtMjMzIDQyNSAtMjU0Vi0yNzVRNDI1IC0yOTQgNDIwIC0zMTNRNDE1IC0zMzIgNDA1LjUgLTM1MFEzOTYgLTM2OCAzODIgLTM4MlEzNjggLTM5NiAzNDkuNSAtNDA0UTMzMSAtNDEyIDMwOSAtNDEyUTI3NiAtNDEyIDI1Mi41IC0zOTRRMjI5IC0zNzYgMjE2LjUgLTM0M1EyMDQgLTMxMCAyMDQgLTI2NVEyMDQgLTIyMCAyMTcgLTE4Ni41UTIzMCAtMTUzIDI1NSAtMTM0LjVRMjgwIC0xMTYgMzEzIC0xMTZaIE05NjIgMTRRODk2IDE0IDg0NCAtMy41UTc5MiAtMjEgNzU1LjUgLTU1UTcxOSAtODkgNzAwIC0xMzlRNjgxIC0xODkgNjgxIC0yNTRRNjgxIC0zMTcgNjk5LjUgLTM3MFE3MTggLTQyMyA3NTIuNSAtNDYxLjVRNzg3IC01MDAgODM3LjUgLTUyMVE4ODggLTU0MiA5NTEgLTU0MlExMDE1IC01NDIgMTA2My41IC01MjEuNVExMTEyIC01MDEgMTE0My41IC00NjFRMTE3NSAtNDIxIDExOTAgLTM2My41UTEyMDUgLTMwNiAxMjAwIC0yMzJMODM2IC0yMjlRODQxIC0xNjggODcxIC0xMzhROTA2IC0xMDEgOTYxIC0xMDFROTg4IC0xMDEgMTAwNiAtMTA4LjVRMTAyNCAtMTE2IDEwMzUuNSAtMTI3LjVRMTA0NyAtMTM5IDEwNTMuNSAtMTUzUTEwNjAgLTE2NyAxMDY0IC0xODBMMTIwNCAtMTUwUTExOTYgLTExMyAxMTc4LjUgLTgzUTExNjEgLTUzIDExMzEuNSAtMzFRMTEwMiAtOSAxMDYwLjUgMi41UTEwMTkgMTQgOTYyIDE0Wk04NDAgLTMxMyAxMDUzIC0zMTVRMTA1MyAtMzQwIDEwNDUgLTM1OVExMDMyIC0zOTAgMTAwNyAtNDA0LjVROTgyIC00MTkgOTUzIC00MTlROTE4IC00MTkgODkxLjUgLTQwMFE4NjUgLTM4MSA4NTAgLTM0NVE4NDQgLTMzMSA4NDAgLTMxM1ogTTEyOTggMFYtNzIwSDE0NTZWMFogTTE3NjIgMTRRMTY2OCAxNCAxNjIwLjUgLTQ5LjVRMTU3MyAtMTEzIDE1NzMgLTI0M1YtNTI4SDE3MzVWLTI2NFExNzM1IC0xOTAgMTc1NyAtMTUzLjVRMTc3OSAtMTE3IDE4MjQgLTExN1ExODUxIC0xMTcgMTg3MC41IC0xMzAuNVExODkwIC0xNDQgMTkwMy41IC0xNjguNVExOTE3IC0xOTMgMTkyMy41IC0yMjVRMTkzMCAtMjU3IDE5MzAgLTI5NVYtNTI4SDIwOTFWMEgxOTYzTDE5NjAgLTE2M0gxOTQwUTE5MjUgLTEwMSAxOTAyLjUgLTYxLjVRMTg4MCAtMjIgMTg0NiAtNFExODEyIDE0IDE3NjIgMTRaIE0yMjE1IDBWLTUyOEgyMzQyTDIzNDQgLTM3M0gyMzY0UTIzNzggLTQzMCAyNDAxIC00NjcuNVEyNDI0IC01MDUgMjQ1NyAtNTIzLjVRMjQ5MCAtNTQyIDI1MzQgLTU0MlEyNTgwIC01NDIgMjYxMC41IC01MjIuNVEyNjQxIC01MDMgMjY1OSAtNDY1LjVRMjY3NyAtNDI4IDI2ODMgLTM3M0gyNzAwUTI3MTYgLTQzMiAyNzQyIC00NjkuNVEyNzY4IC01MDcgMjgwNCAtNTI0LjVRMjg0MCAtNTQyIDI4ODIgLTU0MlEyOTI3IC01NDIgMjk2MC41IC01MjQuNVEyOTk0IC01MDcgMzAxNi41IC00NzIuNVEzMDM5IC00MzggMzA1MCAtMzg2LjVRMzA2MSAtMzM1IDMwNjEgLTI2N1YwSDI4OTlWLTI0N1EyODk5IC0zMDAgMjg5MC41IC0zMzVRMjg4MiAtMzcwIDI4NjQgLTM4Ny41UTI4NDYgLTQwNSAyODE4IC00MDVRMjc4NiAtNDA1IDI3NjMuNSAtMzg0UTI3NDEgLTM2MyAyNzI5IC0zMjUuNVEyNzE3IC0yODggMjcxNyAtMjQxVjBIMjU1OVYtMjQ0UTI1NTkgLTI5OSAyNTQ5LjUgLTMzNFEyNTQwIC0zNjkgMjUyMS41IC0zODdRMjUwMyAtNDA1IDI0NzUgLTQwNVEyNDQzIC00MDUgMjQyMSAtMzg0UTIzOTkgLTM2MyAyMzg3LjUgLTMyNS41UTIzNzYgLTI4OCAyMzc2IC0yNDFWMFoiPjwvcGF0aD48cGF0aCBmaWxsPSIjQThGRjBBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0zODIyLjYgLTExOC45QTM2OC4xIDM2OC4xIDAgMCAxIDMxODYuNyAtNDg0LjJBNDcuNSA0Ny41IDAgMCAxIDMyNzMgLTQ0NC40QTI3My4xIDI3My4xIDAgMCAwIDM3NDQuNyAtMTczLjNBNDcuNSA0Ny41IDAgMCAxIDM4MjIuNiAtMTE4LjlaTTMzMDcuMSAtNjI5LjZBMzY4LjEgMzY4LjEgMCAwIDEgMzg4OC45IC0zMTguNEE0Ny41IDQ3LjUgMCAwIDEgMzc5NCAtMzIxLjRBMjczLjEgMjczLjEgMCAwIDAgMzM2Mi4zIC01NTIuM0E0Ny41IDQ3LjUgMCAwIDEgMzMwNy4xIC02MjkuNlpNMzI5OC44IC0zNjkuMkEyMjUuNiAyMjUuNiAwIDAgMSAzNzQ2LjIgLTM0NC40QTQxLjYgNDEuNiAwIDAgMSAzNjYzLjIgLTMzOS4xQTE0Mi41IDE0Mi41IDAgMCAwIDMzODAuNyAtMzU0LjdBNDEuNiA0MS42IDAgMCAxIDMyOTguOCAtMzY5LjJaTTM2OTIuMSAtMTgyLjlBMjI1LjYgMjI1LjYgMCAwIDEgMzMzOCAtMTk4QTQxLjYgNDEuNiAwIDAgMSAzNDA1LjQgLTI0Ni42QTE0Mi41IDE0Mi41IDAgMCAwIDM2MjkgLTIzNy4xQTQxLjYgNDEuNiAwIDAgMSAzNjkyLjEgLTE4Mi45Wk0zNTM3LjUgLTIzNi40QTk1IDk1IDAgMSAxIDM2MDUgLTM3NC41QTM1LjYgMzUuNiAwIDAgMSAzNTQyIC0zNDEuMUEyMy44IDIzLjggMCAxIDAgMzUyNS4xIC0zMDYuNkEzNS42IDM1LjYgMCAwIDEgMzUzNy41IC0yMzYuNFoiPjwvcGF0aD48L3N2Zz4=" alt="Delumo" width="124" height="24"></a>
     <div class="top-actions" id="acoes" hidden>
       <button class="btn" type="button" id="imprimir">Imprimir</button>
-      <button class="btn" type="button" id="sair">Sair</button>
+      <button class="btn" type="button" id="editar">Editar</button>
+      <button class="btn" type="button" id="sair" hidden>Sair da edição</button>
     </div>
   </div>
 </header>
@@ -204,10 +205,11 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
       <p class="kicker">Delumo</p>
       <h1 id="titulo">Projetos em<span class="g">desenvolvimento</span></h1>
       <form class="gate" id="acesso" hidden>
-        <p>Esta apresentação é restrita. Digite a chave de acesso que você recebeu da Delumo.</p>
+        <p>Digite a chave de edição para alterar os projetos.</p>
         <div class="gate-row">
-          <input id="chave" type="password" autocomplete="off" required aria-label="Chave de acesso" placeholder="Chave de acesso">
+          <input id="chave" type="password" autocomplete="off" required aria-label="Chave de edição" placeholder="Chave de edição">
           <button class="btn btn-primary">Entrar</button>
+          <button class="btn" type="button" id="desistir">Cancelar</button>
         </div>
         <p class="gate-msg" id="acesso-msg" role="alert"></p>
       </form>
@@ -217,7 +219,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
 
   <section class="sec dia" id="projetos" aria-label="Projetos" hidden>
     <div class="wrap">
-      <div class="filters">
+      <div class="filters" id="filtros">
         <div class="chips" id="etapas" role="group" aria-label="Filtrar por etapa"></div>
         <input class="search" id="busca" type="search" placeholder="Buscar projeto ou cliente" aria-label="Buscar projeto ou cliente">
       </div>
@@ -314,7 +316,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
     try {
       res = await fetch(API, {
         method: method, cache: 'no-store',
-        headers: Object.assign({ 'x-chave': estado.chave }, body ? { 'Content-Type': 'application/json' } : {}),
+        headers: Object.assign(estado.chave ? { 'x-chave': estado.chave } : {}, body ? { 'Content-Type': 'application/json' } : {}),
         body: body ? JSON.stringify(body) : undefined
       });
     } catch (e) { throw Error('Sem conexão. Verifique a internet e tente novamente.'); }
@@ -324,28 +326,50 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
   }
 
   // ---------- Acesso ----------
+  // A página abre para qualquer visitante; a chave só libera a edição.
   function pedirChave(mensagem) {
-    try { sessionStorage.removeItem('delumo-projetos'); } catch (e) {}
-    estado.chave = ''; estado.papel = ''; estado.projetos = [];
-    $('lista').replaceChildren();
-    ['acoes', 'barra', 'numeros', 'projetos'].forEach(function (id) { $(id).hidden = true; });
     $('acesso').hidden = false; $('acesso-msg').textContent = mensagem || ''; $('chave').value = ''; $('chave').focus();
   }
-  async function entrar(chave) {
-    // Cabeçalhos HTTP só aceitam caracteres simples; o resto já é chave errada.
-    if (!/^[\x21-\x7e]+$/.test(chave)) return pedirChave('Chave de acesso inválida.');
+  function esquecerChave() {
+    try { sessionStorage.removeItem('delumo-projetos'); } catch (e) {}
+    estado.chave = '';
+  }
+  async function carregar(chave) {
     estado.chave = chave;
+    var r = await chamar('GET');
+    if (estado.chave !== chave) return; // outra carga começou depois desta
+    estado.papel = r.papel; estado.revision = r.revision; estado.projetos = r.projetos;
+    $('acesso').hidden = true; $('acoes').hidden = $('numeros').hidden = $('projetos').hidden = false;
+    $('barra').hidden = $('sair').hidden = !editavel(); $('editar').hidden = editavel();
+    desenhar();
+  }
+  async function visitar() {
+    try { await carregar(''); }
+    catch (e) {
+      $('acoes').hidden = $('projetos').hidden = false; $('numeros').hidden = $('filtros').hidden = true;
+      $('lista').replaceChildren(el('p', { class: 'none', role: 'alert' }, e.message));
+    }
+  }
+  async function entrar(chave) {
     try {
-      var r = await chamar('GET');
-      estado.papel = r.papel; estado.revision = r.revision; estado.projetos = r.projetos;
+      // Cabeçalhos HTTP só aceitam caracteres simples; o resto já é chave errada.
+      if (!/^[\x21-\x7e]+$/.test(chave)) throw Error('Chave de edição inválida.');
+      await carregar(chave);
       try { sessionStorage.setItem('delumo-projetos', chave); } catch (e) {}
-      $('acesso').hidden = true; $('acoes').hidden = false; $('numeros').hidden = false; $('projetos').hidden = false;
-      $('barra').hidden = !editavel();
-      desenhar();
-    } catch (e) { pedirChave(e.message); }
+    } catch (e) {
+      esquecerChave();
+      if (!estado.papel) await visitar();
+      pedirChave(e.message);
+    }
   }
   $('acesso').addEventListener('submit', function (ev) { ev.preventDefault(); entrar($('chave').value.trim()); });
-  $('sair').addEventListener('click', function () { pedirChave(); });
+  $('editar').addEventListener('click', function () { pedirChave(); });
+  $('desistir').addEventListener('click', function () { $('acesso').hidden = true; $('editar').focus(); });
+  $('sair').addEventListener('click', function () {
+    esquecerChave(); estado.papel = ''; estado.projetos = [];
+    $('lista').replaceChildren(); $('barra').hidden = $('sair').hidden = true; $('editar').hidden = false;
+    visitar();
+  });
   $('imprimir').addEventListener('click', function () { window.print(); });
 
   // ---------- Página ----------
@@ -394,6 +418,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
   }
   function desenhar() {
     var todos = estado.projetos;
+    $('filtros').hidden = !todos.length;
     var clientes = new Set(todos.map(function (p) { return p.cliente; }).filter(Boolean)).size;
     var conta = function (e) { return todos.filter(function (p) { return p.etapa === e; }).length; };
     $('numeros').replaceChildren.apply($('numeros'), [
@@ -567,11 +592,11 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
     } catch (e) { avisar(e.message); }
   });
 
-  // Link pronto: /projetosdelumo#chave=... (o trecho depois do # não vai para o servidor)
+  // Atalho de quem edita: /projetosdelumo#chave=... (o trecho depois do # não vai para o servidor)
   var doLink = new URLSearchParams(location.hash.slice(1)).get('chave'), guardada = '';
   if (doLink) history.replaceState(null, '', location.pathname);
   try { guardada = sessionStorage.getItem('delumo-projetos') || ''; } catch (e) {}
-  if (doLink || guardada) entrar(doLink || guardada); else pedirChave();
+  if (doLink || guardada) entrar(doLink || guardada); else visitar();
 })();
 </script>
 </body>
