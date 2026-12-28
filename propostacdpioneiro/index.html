@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#111111">
 <title>Curso Assistente Técnico de Qualidade · Delumo + Pioneiro Distribuidora</title>
-<meta name="description" content="Proposta Delumo para a Pioneiro Distribuidora: Curso Assistente Técnico de Qualidade, com plataforma, proteção de dados conforme a LGPD e exclusividade no segmento de baterias. Piloto em Erechim-RS.">
+<meta name="description" content="Proposta Delumo para a Pioneiro Distribuidora: Curso Assistente Técnico de Qualidade, com imersão na distribuidora e na fábrica, portal de treinamentos e Contrato de Sigilo e Exclusividade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@ ul,ol{padding:0;list-style:none}
 .top nav a:hover{color:var(--amarelo)}
 .btn-print{font:600 15px/1 var(--body);background:transparent;color:#fff;border:1.5px solid var(--ink-strong);border-radius:999px;padding:11px 16px;cursor:pointer;min-height:44px;margin-left:6px}
 .btn-print:hover{border-color:var(--amarelo);color:var(--amarelo)}
-@media (max-width:760px){.top nav a{display:none}}
+@media (max-width:960px){.top nav a{display:none}}
 
 /* Rótulo com traço */
 .kicker{display:flex;align-items:center;gap:12px;font:700 13px/16px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
@@ -150,18 +150,6 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 @media (max-width:560px){.acc summary{grid-template-columns:30px minmax(0,1fr) 28px;gap:10px;padding:16px}.acc .in{padding:0 16px 20px 56px}.acc .t{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.acc .pm::before,.acc .pm::after,.acc details,.acc .t{transition:none}}
 
-/* Chips de formato */
-
-/* Níveis */
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-@media (max-width:760px){.levels{grid-template-columns:minmax(0,1fr)}}
-.level{border:1.5px solid var(--line);border-radius:var(--r-md);padding:22px;background:var(--raised);display:flex;flex-direction:column;gap:10px}
-.level.on{border-color:var(--brand)}
-.level small{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
-.level strong{font:700 19px/1.25 var(--display)}
-.level em{margin-top:auto;align-self:flex-start;font:600 13px/1 var(--body);font-style:normal;color:var(--muted);padding:7px 10px;border-radius:999px;border:1px solid var(--line)}
-.level.on em{color:var(--ink);background:var(--brand);border-color:var(--brand)}
-
 /* Tabela */
 .tbl-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--raised)}
 .tbl{width:100%;border-collapse:collapse;font:400 16px/1.45 var(--body);min-width:460px}
@@ -206,6 +194,33 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 .grid-2 .list-check{margin-top:18px}
 .grid-2 .list-check li{font-size:16px;line-height:1.5}
 
+.acc .goal{font:500 16px/1.5 var(--body);color:var(--text);margin-bottom:12px}
+/* Dias em campo e entregas */
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps.four{grid-template-columns:minmax(0,1fr)}}
+.step p{color:var(--muted);font-size:15.5px;line-height:1.5}
+.dev{margin-top:20px;border-top:1px solid var(--line)}
+.dev > div{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:6px 40px;padding:20px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.dev dt{font:700 18px/1.3 var(--display);letter-spacing:-.01em}
+.dev dt span{display:block;font:600 14px/1.4 var(--body);letter-spacing:0;color:var(--brand);margin-top:4px}
+.dev dd{color:var(--muted);max-width:64ch}
+@media (max-width:760px){.dev > div{grid-template-columns:minmax(0,1fr)}}
+.grid-3.tight{margin-top:24px}
+.card .list-check{margin-top:16px}
+.card .list-check li{font-size:16px;line-height:1.5;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.shots figure{margin:0;break-inside:avoid}
+.shots img{width:100%;border-radius:var(--r-md);border:1px solid var(--line)}
+.shots figcaption{font:500 15px/1.5 var(--body);color:var(--muted);margin-top:10px}
+@media (max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
+.pledge{font:700 clamp(22px,2.6vw,32px)/1.3 var(--display);letter-spacing:-.015em;max-width:30ch;margin-top:28px;padding-left:22px;border-left:4px solid var(--brand);text-wrap:balance}
+.tbl.infra{min-width:0}.tbl.infra th:first-child{width:24%}.tbl.infra th:last-child{white-space:nowrap}
+
+.tbl .grp th,.tbl .grp td{background:var(--tint);font-weight:700;color:var(--text)}
+h3.mt{margin-top:40px}
+@media (max-width:560px){.tbl{min-width:0;font-size:15px}.tbl th,.tbl td{padding:12px 12px}.tbl.infra,.tbl.infra tbody,.tbl.infra tfoot{display:block}.tbl.infra tfoot tr{display:flex;justify-content:space-between}.tbl.infra thead{display:none}.tbl.infra tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:6px 0}.tbl.infra tbody td{border:0;width:auto!important;padding:8px 12px}.tbl.infra tbody td:nth-child(2){grid-column:1/-1;grid-row:2}}
+
 /* Rodapé */
 .foot{padding:64px 0 40px;border-top:1px solid var(--ink-line)}
 .foot .wrap{display:grid;gap:28px}
@@ -218,9 +233,28 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
 
 /* Impressão */
 @media print{
-  @page{margin:14mm}
+  @page{size:A4;margin:12mm}
+  :root{color-scheme:light}
+  html{background:#fff}
   html{scroll-behavior:auto}
-  body{background:#fff;color:#111;font-size:11pt}
+  body{background:#fff;color:#111;font-size:10pt;line-height:1.45}
+  .wrap{padding-inline:0}.block{margin-top:26px}.lead{font-size:11.5pt;margin-top:10px}
+  h1{font-size:38pt!important}h2{font-size:22pt;margin-top:10px;break-inside:avoid}h3{font-size:14pt}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+  .grid-2,.offers,.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card,.panel,.offer,.step{padding:12px}.card h3,.grid-2 .panel h3{font-size:12pt}.step strong{font-size:10.5pt}
+  .card p,.step p,.offer p,.note,.card .list-check li,.grid-2 .list-check li,.acc .in li,.acc .goal{font-size:9.5pt;line-height:1.4}
+  .ico{width:28px;height:28px;margin-bottom:8px}.ico svg{width:15px;height:15px}
+  .list-check li,.grid-2 .list-check li{margin-top:6px}.grid-2 .list-check,.card .list-check{margin-top:8px}
+  .acc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px;align-items:start}
+  .acc summary{min-height:0;padding:10px 12px;grid-template-columns:22px minmax(0,1fr);gap:8px}.acc .t{font-size:11.5pt}
+  .acc .in{padding:0 12px 10px 42px}.acc .goal{margin-bottom:6px}.acc .in li{margin-top:3px}
+  .dev > div{grid-template-columns:170px minmax(0,1fr);padding:9px 0;gap:2px 20px}.dev dt{font-size:11pt}.dev dt span{font-size:9pt}.dev dd{max-width:none}
+  .invest{display:block;margin-top:18px}.total{margin-top:18px;padding:16px;break-inside:avoid}
+  .tbl{font-size:9.5pt}.tbl th,.tbl td{padding:6px 12px}.tbl tfoot{display:table-row-group}.tbl tr{break-inside:avoid}.tbl-wrap{break-inside:avoid;overflow:visible}
+  .hero h1{margin-top:12px}.stats{margin-top:24px}.pledge{font-size:15pt;margin-top:14px}.foot{padding:16px 0 0}.foot .wrap{gap:12px}
+  .foot-top img{filter:brightness(.55)}.kicker,.sub,.lead,.block-head,.pledge{break-after:avoid}.pledge,.dev > div{break-inside:avoid}.banner figcaption{padding:20px}
   .top,.skip,.btn,.btn-print,.btn-toggle{display:none!important}
   .noite,.dia,.hero{background:#fff!important;color:#111!important;--brand:#8A6800;--muted:#45453F;--line:#E2E2DC;--raised:#fff;--strong:#A3A39A;--text:#111;--tint:rgba(138,104,0,.09)}
   .sec,.hero{padding:24px 0}
@@ -229,7 +263,7 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
   .total small{color:#8A6800}.total p,.total li{color:#45453F}.total li b{color:#111}.total li{border-color:#E2E2DC}
   .acc details,.card,.panel,.level,.banner,.offer,.step{break-inside:avoid}
   .hero .pre{border:1px solid #8A6800;background:#fff;color:#8A6800}.hero h1 .g{color:#8A6800}
-  .banner{min-height:260px}
+  .banner{min-height:230px;margin-top:18px}.banner h3{font-size:20pt}
   .acc .pm{display:none}
   h2,h3{break-after:avoid}
   .contacts,.contacts a,.legal{color:#111}
@@ -244,10 +278,11 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     <a class="logo" href="https://www.delumo.com.br" aria-label="Delumo, página inicial"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM0IC03MjAgMzg1NS4xIDc1OC4xIiB3aWR0aD0iMzg1LjUiIGhlaWdodD0iNzUuOCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEZWx1bW8iPjx0aXRsZT5EZWx1bW88L3RpdGxlPjxwYXRoIGZpbGw9IiNBOEZGMEEiIGQ9Ik0yNTUgMTRRMTg5IDE0IDEzOS41IC0xOS41UTkwIC01MyA2MiAtMTE1LjVRMzQgLTE3OCAzNCAtMjY1UTM0IC0zNDUgNTggLTQwN1E4MiAtNDY5IDEyOS41IC01MDQuNVExNzcgLTU0MCAyNDcgLTU0MFEyOTcgLTU0MCAzMzEuNSAtNTIyUTM2NiAtNTA0IDM4OSAtNDY4UTQxMiAtNDMyIDQyNiAtMzc3SDQ1MVE0NDQgLTQxMSA0MzggLTQ0MS41UTQzMiAtNDcyIDQyOC41IC00OTguNVE0MjUgLTUyNSA0MjUgLTU0NVYtNzIwSDU4N1YwSDQ1NUw0NTMgLTE1Nkg0MzFRNDIwIC05NiAzOTYuNSAtNTguNVEzNzMgLTIxIDMzNy41IC0zLjVRMzAyIDE0IDI1NSAxNFpNMzEzIC0xMTZRMzQ0IC0xMTYgMzY1LjUgLTEyOS41UTM4NyAtMTQzIDQwMCAtMTY0UTQxMyAtMTg1IDQxOSAtMjA5UTQyNSAtMjMzIDQyNSAtMjU0Vi0yNzVRNDI1IC0yOTQgNDIwIC0zMTNRNDE1IC0zMzIgNDA1LjUgLTM1MFEzOTYgLTM2OCAzODIgLTM4MlEzNjggLTM5NiAzNDkuNSAtNDA0UTMzMSAtNDEyIDMwOSAtNDEyUTI3NiAtNDEyIDI1Mi41IC0zOTRRMjI5IC0zNzYgMjE2LjUgLTM0M1EyMDQgLTMxMCAyMDQgLTI2NVEyMDQgLTIyMCAyMTcgLTE4Ni41UTIzMCAtMTUzIDI1NSAtMTM0LjVRMjgwIC0xMTYgMzEzIC0xMTZaIE05NjIgMTRRODk2IDE0IDg0NCAtMy41UTc5MiAtMjEgNzU1LjUgLTU1UTcxOSAtODkgNzAwIC0xMzlRNjgxIC0xODkgNjgxIC0yNTRRNjgxIC0zMTcgNjk5LjUgLTM3MFE3MTggLTQyMyA3NTIuNSAtNDYxLjVRNzg3IC01MDAgODM3LjUgLTUyMVE4ODggLTU0MiA5NTEgLTU0MlExMDE1IC01NDIgMTA2My41IC01MjEuNVExMTEyIC01MDEgMTE0My41IC00NjFRMTE3NSAtNDIxIDExOTAgLTM2My41UTEyMDUgLTMwNiAxMjAwIC0yMzJMODM2IC0yMjlRODQxIC0xNjggODcxIC0xMzhROTA2IC0xMDEgOTYxIC0xMDFROTg4IC0xMDEgMTAwNiAtMTA4LjVRMTAyNCAtMTE2IDEwMzUuNSAtMTI3LjVRMTA0NyAtMTM5IDEwNTMuNSAtMTUzUTEwNjAgLTE2NyAxMDY0IC0xODBMMTIwNCAtMTUwUTExOTYgLTExMyAxMTc4LjUgLTgzUTExNjEgLTUzIDExMzEuNSAtMzFRMTEwMiAtOSAxMDYwLjUgMi41UTEwMTkgMTQgOTYyIDE0Wk04NDAgLTMxMyAxMDUzIC0zMTVRMTA1MyAtMzQwIDEwNDUgLTM1OVExMDMyIC0zOTAgMTAwNyAtNDA0LjVROTgyIC00MTkgOTUzIC00MTlROTE4IC00MTkgODkxLjUgLTQwMFE4NjUgLTM4MSA4NTAgLTM0NVE4NDQgLTMzMSA4NDAgLTMxM1ogTTEyOTggMFYtNzIwSDE0NTZWMFogTTE3NjIgMTRRMTY2OCAxNCAxNjIwLjUgLTQ5LjVRMTU3MyAtMTEzIDE1NzMgLTI0M1YtNTI4SDE3MzVWLTI2NFExNzM1IC0xOTAgMTc1NyAtMTUzLjVRMTc3OSAtMTE3IDE4MjQgLTExN1ExODUxIC0xMTcgMTg3MC41IC0xMzAuNVExODkwIC0xNDQgMTkwMy41IC0xNjguNVExOTE3IC0xOTMgMTkyMy41IC0yMjVRMTkzMCAtMjU3IDE5MzAgLTI5NVYtNTI4SDIwOTFWMEgxOTYzTDE5NjAgLTE2M0gxOTQwUTE5MjUgLTEwMSAxOTAyLjUgLTYxLjVRMTg4MCAtMjIgMTg0NiAtNFExODEyIDE0IDE3NjIgMTRaIE0yMjE1IDBWLTUyOEgyMzQyTDIzNDQgLTM3M0gyMzY0UTIzNzggLTQzMCAyNDAxIC00NjcuNVEyNDI0IC01MDUgMjQ1NyAtNTIzLjVRMjQ5MCAtNTQyIDI1MzQgLTU0MlEyNTgwIC01NDIgMjYxMC41IC01MjIuNVEyNjQxIC01MDMgMjY1OSAtNDY1LjVRMjY3NyAtNDI4IDI2ODMgLTM3M0gyNzAwUTI3MTYgLTQzMiAyNzQyIC00NjkuNVEyNzY4IC01MDcgMjgwNCAtNTI0LjVRMjg0MCAtNTQyIDI4ODIgLTU0MlEyOTI3IC01NDIgMjk2MC41IC01MjQuNVEyOTk0IC01MDcgMzAxNi41IC00NzIuNVEzMDM5IC00MzggMzA1MCAtMzg2LjVRMzA2MSAtMzM1IDMwNjEgLTI2N1YwSDI4OTlWLTI0N1EyODk5IC0zMDAgMjg5MC41IC0zMzVRMjg4MiAtMzcwIDI4NjQgLTM4Ny41UTI4NDYgLTQwNSAyODE4IC00MDVRMjc4NiAtNDA1IDI3NjMuNSAtMzg0UTI3NDEgLTM2MyAyNzI5IC0zMjUuNVEyNzE3IC0yODggMjcxNyAtMjQxVjBIMjU1OVYtMjQ0UTI1NTkgLTI5OSAyNTQ5LjUgLTMzNFEyNTQwIC0zNjkgMjUyMS41IC0zODdRMjUwMyAtNDA1IDI0NzUgLTQwNVEyNDQzIC00MDUgMjQyMSAtMzg0UTIzOTkgLTM2MyAyMzg3LjUgLTMyNS41UTIzNzYgLTI4OCAyMzc2IC0yNDFWMFoiPjwvcGF0aD48cGF0aCBmaWxsPSIjQThGRjBBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0zODIyLjYgLTExOC45QTM2OC4xIDM2OC4xIDAgMCAxIDMxODYuNyAtNDg0LjJBNDcuNSA0Ny41IDAgMCAxIDMyNzMgLTQ0NC40QTI3My4xIDI3My4xIDAgMCAwIDM3NDQuNyAtMTczLjNBNDcuNSA0Ny41IDAgMCAxIDM4MjIuNiAtMTE4LjlaTTMzMDcuMSAtNjI5LjZBMzY4LjEgMzY4LjEgMCAwIDEgMzg4OC45IC0zMTguNEE0Ny41IDQ3LjUgMCAwIDEgMzc5NCAtMzIxLjRBMjczLjEgMjczLjEgMCAwIDAgMzM2Mi4zIC01NTIuM0E0Ny41IDQ3LjUgMCAwIDEgMzMwNy4xIC02MjkuNlpNMzI5OC44IC0zNjkuMkEyMjUuNiAyMjUuNiAwIDAgMSAzNzQ2LjIgLTM0NC40QTQxLjYgNDEuNiAwIDAgMSAzNjYzLjIgLTMzOS4xQTE0Mi41IDE0Mi41IDAgMCAwIDMzODAuNyAtMzU0LjdBNDEuNiA0MS42IDAgMCAxIDMyOTguOCAtMzY5LjJaTTM2OTIuMSAtMTgyLjlBMjI1LjYgMjI1LjYgMCAwIDEgMzMzOCAtMTk4QTQxLjYgNDEuNiAwIDAgMSAzNDA1LjQgLTI0Ni42QTE0Mi41IDE0Mi41IDAgMCAwIDM2MjkgLTIzNy4xQTQxLjYgNDEuNiAwIDAgMSAzNjkyLjEgLTE4Mi45Wk0zNTM3LjUgLTIzNi40QTk1IDk1IDAgMSAxIDM2MDUgLTM3NC41QTM1LjYgMzUuNiAwIDAgMSAzNTQyIC0zNDEuMUEyMy44IDIzLjggMCAxIDAgMzUyNS4xIC0zMDYuNkEzNS42IDM1LjYgMCAwIDEgMzUzNy41IC0yMzYuNFoiPjwvcGF0aD48L3N2Zz4=" alt="Delumo" width="124" height="24"></a>
     <nav aria-label="Seções da proposta">
       <a href="#etapa-1">Curso</a>
-      <a href="#plataforma">Plataforma</a>
-      <a href="#parceria">Parceria</a>
+      <a href="#implementacao">Implementação</a>
+      <a href="#plataforma">Portal</a>
+      <a href="#infraestrutura">Infraestrutura</a>
+      <a href="#parceria">Exclusividade</a>
       <a href="#investimento">Investimento</a>
-      <a href="#condicoes">Condições</a>
       <button class="btn-print" type="button" data-print>Imprimir</button>
     </nav>
   </div>
@@ -263,18 +298,18 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     <h1 id="titulo">Curso Assistente Técnico <span class="g">de Qualidade</span></h1>
     <ul class="stats">
       <li><b>10 módulos</b><span>Da recepção da bateria ao laudo e à logística reversa</span></li>
-      <li><b>12 meses</b><span>Plataforma e suporte técnico sem mensalidade, a partir da assinatura</span></li>
-      <li><b>Exclusividade</b><span>No segmento de baterias, durante a parceria</span></li>
+      <li><b>4 dias</b><span>Em campo: 3 em uma distribuidora e 1 na fábrica, em Treze Tílias-SC</span></li>
+      <li><b>Exclusividade</b><span>Contrato de Sigilo e Exclusividade no segmento de baterias</span></li>
     </ul>
   </div>
 </section>
 
-<!-- 01 · Ponto de partida -->
+<!-- 01 · Objetivo -->
 <section class="sec dia" id="pioneiro" aria-labelledby="t-pioneiro">
   <div class="wrap">
-    <p class="kicker">01 / Ponto de partida</p>
+    <p class="kicker">01 / Objetivo</p>
     <h2 id="t-pioneiro">Menos garantias indevidas,<span class="g">mais qualidade em cada laudo.</span></h2>
-    <p class="lead">O Assistente Técnico de Qualidade recebe, testa e analisa as baterias que voltam do mercado. O curso forma esse profissional no protocolo e nas normas de assistência técnica da Pioneiro.</p>
+    <p class="lead">O Assistente Técnico de Qualidade recebe, testa e analisa as baterias que voltam do mercado. O curso forma esse profissional nas normas de assistência técnica da Pioneiro, com material próprio.</p>
     <div class="grid-3">
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
@@ -289,19 +324,18 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <h3>Bancada segura e rastreável</h3>
-        <p>Testes na ordem certa, com segurança, e cada bateria registrada até o destino final.</p>
+        <p>Testes na ordem certa, com EPI, e cada bateria registrada até o destino final.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 02 · Etapa 1 -->
+<!-- 02 · O curso -->
 <section class="sec noite" id="etapa-1" aria-labelledby="t-etapa1">
   <div class="wrap">
     <p class="kicker">02 / O curso</p>
     <h2 id="t-etapa1">Curso Assistente<span class="g">Técnico de Qualidade.</span></h2>
-    <p class="lead">Formação teórica, com projeto piloto em Erechim-RS.</p>
-
+    <p class="lead">Formação teórica a distância, com turma piloto em Erechim-RS.</p>
     <div class="block">
       <div class="block-head">
         <div>
@@ -313,216 +347,332 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
       <div class="acc" id="modulos">
         <details>
           <summary><span class="n">01</span><span class="t">Fundamentos da bateria chumbo-ácido</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Entender como a bateria funciona, para interpretar qualquer medição.</p><ul>
             <li>Reação química na carga e na descarga</li>
             <li>Componentes: placas, separadores, eletrólito, caixa e polos</li>
-            <li>Grandezas: tensão (V), capacidade (Ah, C20 e C100) e corrente de partida a frio (CCA)</li>
+            <li>Grandezas: tensão (V), capacidade (Ah, em C10, C20 e C100) e corrente de partida a frio (CCA)</li>
             <li>Tecnologias: convencional, EFB e VRLA (AGM e gel)</li>
             <li>Leitura da etiqueta e do código de fabricação</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
           <summary><span class="n">02</span><span class="t">Linhas Pioneiro e aplicação correta</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Reconhecer cada linha e conferir se a bateria era a indicada para aquele uso.</p><ul>
             <li>Automóveis, incluindo sistemas <em>start-stop</em> (EFB e AGM)</li>
             <li>Motos (Pioneiro MBR) e linha pesada: caminhões, ônibus, máquinas e tratores</li>
             <li>Estacionárias (Pioneiro Tech): nobreaks, telecomunicações e energia solar</li>
             <li>Conferência da aplicação: tecnologia, capacidade, CCA, polaridade e dimensões</li>
             <li>Falhas causadas por bateria aplicada no veículo ou equipamento errado</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
           <summary><span class="n">03</span><span class="t">Sistema elétrico do veículo</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Separar o defeito da bateria do problema elétrico do veículo.</p><ul>
             <li>Alternador, regulador de tensão e motor de partida</li>
             <li>Fuga de corrente e acessórios não originais</li>
             <li>Sinais de sobrecarga e de subcarga na bateria devolvida</li>
-            <li>Checagens da revenda antes do envio: tensão de carga e queda na partida</li>
+            <li>Checagens no veículo: tensão de carga e queda na partida</li>
             <li>Quando o problema está no veículo, e não na bateria</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
           <summary><span class="n">04</span><span class="t">Segurança no manuseio e na bancada</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Trabalhar com ácido, gases e peso sem se expor a acidentes.</p><ul>
             <li>EPIs: óculos de ampla visão, luvas, avental e botina</li>
             <li>Gases da bateria: área ventilada, sinalizada e sem chamas ou faíscas</li>
             <li>Cabos: negativo primeiro ao desconectar e por último ao reconectar</li>
-            <li>Derrame de eletrólito: contenção e neutralização</li>
+            <li>Derrame de eletrólito: contenção, neutralização e primeiros socorros</li>
             <li>Movimentação e armazenamento seguro, inclusive de baterias danificadas</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
           <summary><span class="n">05</span><span class="t">Instrumentos, teste e diagnóstico</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Usar cada instrumento e chegar ao mesmo resultado que qualquer colega.</p><ul>
             <li>Testador digital: tensão, CCA e resistência interna</li>
             <li>Multímetro (tensão em repouso) e, quando aplicável, densímetro ou refratômetro</li>
             <li>Cuidado e conferência dos instrumentos antes do uso</li>
             <li>Sequência de teste padrão, igual para todos os assistentes</li>
             <li>Critérios: bateria boa, recarregar e retestar, ou condenada</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
           <summary><span class="n">06</span><span class="t">Recarga controlada e reteste</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Recarregar sem danificar a bateria e testar de novo antes de decidir.</p><ul>
             <li>Avaliação antes de recarregar: caixa estufada, vazamento ou dano</li>
             <li>Carregador e curva de carga para cada tecnologia</li>
             <li>Corrente, tensão e tempo de recarga, com controle da temperatura</li>
             <li>Estabilização antes do reteste</li>
             <li>Registro das medições antes e depois da recarga</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
           <summary><span class="n">07</span><span class="t">Recepção e procedimento de garantia</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Conferir documentos e prazo e registrar cada bateria que chega.</p><ul>
             <li>Documentos: nota fiscal, certificado impresso e Garantia Digital</li>
-            <li>Prazo de cobertura, código de fabricação e uso comercial (táxi e aplicativo)</li>
+            <li>Prazo de cobertura, código de fabricação e uso severo (táxi e aplicativo)</li>
             <li>Inspeção visual com fotos: carcaça, polos, selos e nível do eletrólito</li>
             <li>Identificação e registro de entrada de cada bateria no sistema</li>
             <li>Fluxo de decisão: inspeção, teste, recarga e reteste antes do parecer</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
           <summary><span class="n">08</span><span class="t">Causas de falha e laudo técnico</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Identificar a causa pela evidência e escrever um laudo que se sustenta.</p><ul>
             <li>Defeito de fabricação ou falha externa e mau uso</li>
-            <li>Procedentes: curto interno de vaso e circuito interrompido</li>
-            <li>Improcedentes: sulfatação por descarga profunda, sobrecarga, impacto e aplicação incorreta</li>
+            <li>Procedentes nas normas da Pioneiro: vazamento pela selagem e curto-circuito interno</li>
+            <li>Improcedentes: bateria descarregada, sobrecarga, dano físico e recarga com polaridade invertida</li>
             <li>Evidências visuais e elétricas de cada causa</li>
             <li>Laudo padronizado: medições, fotos, causa e parecer procedente ou improcedente</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
-          <summary><span class="n">09</span><span class="t">Atendimento ao cliente e à revenda</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <summary><span class="n">09</span><span class="t">Atendimento técnico e explicação do laudo</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="in"><p class="goal">Explicar o resultado com clareza e base técnica.</p><ul>
             <li>Recepção da garantia: comunicação clara e coleta de informações de uso</li>
             <li>Como explicar um laudo improcedente com base técnica</li>
-            <li>Orientação preventiva à revenda: estoque, recarga periódica e instalação</li>
+            <li>Orientação preventiva ao cliente: instalação, uso e recarga</li>
             <li>Registro de reclamações e contestações</li>
-          </ul>
+          </ul></div>
         </details>
         <details>
           <summary><span class="n">10</span><span class="t">Logística reversa e indicadores de qualidade</span><span class="pm" aria-hidden="true"></span></summary>
-          <ul class="in">
+          <div class="in"><p class="goal">Dar destino correto às baterias e levar informação útil à fábrica.</p><ul>
             <li>Segregação, identificação e acondicionamento seguro, inclusive de baterias com vazamento</li>
             <li>Documentação e rastreabilidade no retorno à fábrica</li>
             <li>Destinação e reciclagem (Pioneiro Ecometais), conforme a Resolução CONAMA 401/2008</li>
             <li>Indicadores simples: índice de procedência, principais causas e reincidência</li>
             <li>Retorno periódico de informações de falha à fábrica</li>
-          </ul>
+          </ul></div>
         </details>
       </div>
-    </div>
-
-    <div class="block">
-      <h3>Certificação em níveis</h3>
-      <p class="sub">Esta proposta cobre somente o Nível 1.</p>
-      <ol class="levels">
-        <li class="level on"><small>Nível 1</small><strong>Qualificação técnica teórica</strong><em>Nesta proposta</em></li>
-        <li class="level"><small>Nível 2</small><strong>Validação prática com simulador</strong><em>Etapa futura</em></li>
-        <li class="level"><small>Nível 3</small><strong>Certificação de conhecimento e procedimentos</strong><em>Etapa futura</em></li>
-      </ol>
-    </div>
-
-    <div class="block panel">
-      <h3>Entregáveis do Nível 1</h3>
-      <ul class="list-check cols" style="margin-top:20px">
-        <li>Plano do curso, com carga horária e roteiro dos 10 módulos</li>
-        <li>Até 60 minutos de videoaulas com avatar e até 10 animações 3D de até 30 segundos</li>
-        <li>Até 2 diárias de gravação na operação e 10 casos práticos de análise de garantia</li>
-        <li>Guia de bancada com checklist do laudo, quizzes, prova final e certificado</li>
-        <li>Plataforma de acompanhamento, com hospedagem</li>
-        <li>Aula de aplicação e relatório final do piloto</li>
-      </ul>
-      <p class="note">Até 2 rodadas de revisão por entregável.</p>
     </div>
   </div>
 </section>
 
-<!-- 03 · Plataforma -->
-<section class="sec dia" id="plataforma" aria-labelledby="t-plataforma">
+<!-- 03 · Implementação -->
+<section class="sec dia" id="implementacao" aria-labelledby="t-impl">
   <div class="wrap">
-    <p class="kicker">03 / Acompanhamento</p>
-    <h2 id="t-plataforma">Uma plataforma simples<span class="g">de acompanhamento.</span></h2>
+    <p class="kicker">03 / Implementação</p>
+    <h2 id="t-impl">Primeiro a rotina real,<span class="g">depois a aula.</span></h2>
+    <p class="lead">Dois profissionais da Delumo, de conteúdo e de audiovisual, passam quatro dias em campo. O que for observado ali define os roteiros.</p>
+
+    <div class="block">
+      <h3>Os quatro dias em campo</h3>
+      <ol class="steps four">
+        <li class="step"><small>Dia 1 · Distribuidora</small><strong>Recepção e garantia</strong><p>Chegada da bateria, conferência do certificado, prazo e registro de entrada.</p></li>
+        <li class="step"><small>Dia 2 · Distribuidora</small><strong>Bancada</strong><p>Equipamentos, EPIs, sequência de testes, recarga e reteste.</p></li>
+        <li class="step"><small>Dia 3 · Distribuidora</small><strong>Laudo e destino</strong><p>Critérios de decisão, explicação ao cliente, armazenagem e retorno. Seleção dos casos práticos.</p></li>
+        <li class="step"><small>Dia 4 · Fábrica</small><strong>Produto e qualidade</strong><p>Em Treze Tílias-SC: fabricação, controle de qualidade e análise das baterias devolvidas.</p></li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <h3>Como cada entrega é desenvolvida</h3>
+      <dl class="dev">
+        <div><dt>Plano do curso e roteiros<span>10 módulos</span></dt><dd>Definimos objetivo e carga horária de cada módulo e escrevemos os roteiros. A produção só começa depois da aprovação da Pioneiro.</dd></div>
+        <div><dt>Videoaulas<span>Até 60 minutos no total</span></dt><dd>Um apresentador virtual (avatar) conduz a aula, com imagens reais da bancada gravadas em Erechim-RS. São até 2 diárias de gravação, separadas dos quatro dias em campo e já incluídas no valor das videoaulas.</dd></div>
+        <div><dt>Animações 3D<span>Até 10, de até 30 segundos</span></dt><dd>Mostram o que a câmera não alcança: o interior da bateria, a reação química, o curto interno e os efeitos da sobrecarga.</dd></div>
+        <div><dt>Casos práticos<span>10 análises de garantia</span></dt><dd>Baterias acompanhadas em campo e laudos anteriores da Pioneiro viram exercícios com fotos e medições. O aluno decide o parecer e confere a resposta explicada.</dd></div>
+        <div><dt>Guia de bancada<span>Para imprimir e consultar no portal</span></dt><dd>Reúne a sequência de testes, os valores de referência fornecidos pela Pioneiro e o checklist do laudo.</dd></div>
+        <div><dt>Avaliações e certificado<span>Quizzes e prova final</span></dt><dd>Os quizzes fixam o conteúdo durante o curso. A prova final libera o certificado, com nota mínima definida com a Pioneiro.</dd></div>
+        <div><dt>Aula de aplicação<span>Com a turma piloto</span></dt><dd>Depois de fazer o curso no portal, o grupo indicado pela Pioneiro se reúne em Erechim-RS para resolver casos e tirar dúvidas. As dificuldades entram nas recomendações do relatório final.</dd></div>
+        <div><dt>Relatório final<span>Resultado do piloto</span></dt><dd>Apresenta participação, notas, perguntas com mais erros e recomendações para a distribuidora.</dd></div>
+      </dl>
+      <p class="note">Cada entrega tem até 2 rodadas de revisão.</p>
+    </div>
+
+    <div class="block">
+      <h3>Cronograma: 12 semanas</h3>
+      <p class="sub">Prazo estimado, contado da reunião de abertura. Depende do envio dos materiais, dos acessos e das aprovações da Pioneiro nas datas combinadas.</p>
+      <ol class="steps">
+        <li class="step"><small>Semanas 1 e 2</small><strong>Abertura, distribuidora e fábrica</strong></li>
+        <li class="step"><small>Semanas 3 a 5</small><strong>Plano do curso e roteiros</strong></li>
+        <li class="step"><small>Semanas 5 a 9</small><strong>Videoaulas, animações 3D e casos práticos</strong></li>
+        <li class="step"><small>Semanas 9 a 11</small><strong>Guia, avaliações, portal, turma piloto e aula de aplicação</strong></li>
+        <li class="step"><small>Semana 12</small><strong>Relatório final</strong></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · Portal -->
+<section class="sec noite" id="plataforma" aria-labelledby="t-plataforma">
+  <div class="wrap">
+    <p class="kicker">04 / Portal de treinamentos</p>
+    <h2 id="t-plataforma">Gestão do treinamento,<span class="g">do cadastro ao certificado.</span></h2>
   </div>
   <figure class="banner">
     <img src="plataforma-1600.webp" srcset="plataforma-900.webp 900w, plataforma-1600.webp 1600w, plataforma-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Assistente técnico de qualidade de braços cruzados diante de prateleiras de baterias">
     <figcaption class="wrap">
       <h3>Aulas, avaliações e notas em um só lugar</h3>
-      <p>Acesso pelo navegador.</p>
+      <p>Com a marca da Pioneiro, no navegador do computador ou do celular.</p>
     </figcaption>
   </figure>
   <div class="wrap">
-    <div class="grid-3">
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-        <h3>Aluno</h3>
-        <p>Assiste às aulas, faz as avaliações e vê as próprias notas.</p>
+    <div class="block">
+      <h3>O que cada perfil faz</h3>
+      <div class="grid-3 tight">
+        <article class="card">
+          <h3>Aluno</h3>
+          <ul class="list-check">
+            <li>Segue os 10 módulos em uma trilha, na ordem</li>
+            <li>Assiste às aulas e acompanha o próprio progresso</li>
+            <li>Faz quizzes e prova e vê as notas</li>
+            <li>Consulta o guia e os manuais na biblioteca</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Supervisor</h3>
+          <ul class="list-check">
+            <li>Vê somente as pessoas do próprio setor</li>
+            <li>Acompanha progresso e notas de cada uma</li>
+            <li>Identifica quem está há mais de 14 dias sem estudar</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Administrador</h3>
+          <ul class="list-check">
+            <li>Cadastra pessoas, uma a uma ou por planilha</li>
+            <li>Organiza setores, unidades, cursos e avaliações</li>
+            <li>Publica comunicados e a agenda de treinamentos</li>
+            <li>Emite e exporta relatórios</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Como a gestão funciona</h3>
+      <dl class="dev">
+        <div><dt>1. Cadastrar</dt><dd>O administrador importa a planilha da equipe. O portal confere os dados e aponta erros antes de gravar.</dd></div>
+        <div><dt>2. Direcionar</dt><dd>O curso é definido como obrigatório para os setores escolhidos e aparece para quem precisa fazê-lo.</dd></div>
+        <div><dt>3. Acompanhar</dt><dd>Os relatórios mostram, por setor, a conclusão de cada módulo e, nos últimos 7, 30 ou 90 dias, as pessoas ativas, o tempo estimado de estudo e a nota média.</dd></div>
+        <div><dt>4. Reforçar</dt><dd>O resultado de cada pergunta mostra o percentual de acerto e revela o tema técnico que precisa ser retomado.</dd></div>
+        <div><dt>5. Comprovar</dt><dd>O certificado sai após a conclusão das aulas e a aprovação na prova, com um código que qualquer pessoa pode conferir. Os dados podem ser exportados para Excel ou CSV.</dd></div>
+      </dl>
+    </div>
+
+    <div class="shots">
+      <figure><img src="portal-painel.webp" width="1178" height="600" loading="lazy" decoding="async" alt="Painel do administrador do portal, com alunos ativos, cursos publicados, certificados emitidos e engajamento por curso"><figcaption>Visão geral: alunos, certificados e conclusão por módulo.</figcaption></figure>
+      <figure><img src="portal-relatorios.webp" width="1178" height="600" loading="lazy" decoding="async" alt="Tela de relatórios do portal, com filtro por período e por setor e botão para exportar"><figcaption>Relatórios: filtro por período e setor, com exportação.</figcaption></figure>
+    </div>
+    <p class="note">Telas do ambiente de demonstração, já com a estrutura dos 10 módulos. Aulas, avaliações e usuários entram durante a implementação.</p>
+  </div>
+</section>
+
+<!-- 05 · Parte técnica -->
+<section class="sec dia" id="infraestrutura" aria-labelledby="t-infra">
+  <div class="wrap">
+    <p class="kicker">05 / Parte técnica</p>
+    <h2 id="t-infra">Infraestrutura<span class="g">e segurança do portal.</span></h2>
+    <p class="lead">Cada serviço tem uma função definida. A Delumo contrata, configura e administra todos eles.</p>
+    <div class="tbl-wrap" style="margin-top:32px"><table class="tbl infra">
+      <thead><tr><th scope="col">Serviço</th><th scope="col">Função no portal</th><th scope="col">Custo mensal</th></tr></thead>
+      <tbody>
+        <tr><td><b>Vercel</b><br>Plano Pro</td><td>Hospeda o portal e entrega as páginas. Inclui conexão segura (HTTPS) e permite voltar rapidamente a uma versão anterior.</td><td class="n">US$&nbsp;20</td></tr>
+        <tr><td><b>Railway</b><br>Plano Pro</td><td>Guarda o banco de dados: usuários, progresso, notas e certificados. Dados criptografados e backups automáticos diários, semanais e mensais.</td><td class="n">US$&nbsp;20</td></tr>
+        <tr><td><b>Cloudflare</b><br>Plano básico de segurança</td><td>Fica na entrada do portal: gerencia o endereço (DNS) e filtra ataques de sobrecarga (DDoS), ameaças conhecidas e robôs simples.</td><td class="n">US$&nbsp;0</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">Total dos planos</td><td class="n">US$&nbsp;40</td></tr></tfoot>
+    </table></div>
+    <p class="note">Preços dos planos em dezembro de 2026. A Pioneiro não paga esses valores à parte: eles estão incluídos na implementação e, a partir do 13º mês, na mensalidade, assim como a hospedagem dos vídeos.</p>
+
+    <div class="grid-2">
+      <article class="panel">
+        <h3>Como o portal é implantado</h3>
+        <ul class="list-check">
+          <li>Configuração do endereço e da proteção na Cloudflare</li>
+          <li>Publicação na Vercel e criação do banco de dados na Railway</li>
+          <li>Ativação dos backups e teste de recuperação</li>
+          <li>Carga do curso, dos usuários e dos perfis de acesso</li>
+          <li>Teste completo antes da liberação para a turma</li>
+        </ul>
       </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
-        <h3>Supervisor</h3>
-        <p>Acompanha o andamento e as notas da equipe.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
-        <h3>Administrador</h3>
-        <p>Cadastra os usuários e gerencia os acessos.</p>
+      <article class="panel">
+        <h3>Como o acesso é protegido</h3>
+        <ul class="list-check">
+          <li>Senhas gravadas de forma irreversível, sem cópia legível no sistema</li>
+          <li>Bloqueio temporário após 10 tentativas de senha erradas</li>
+          <li>Cada perfil acessa apenas o que lhe cabe</li>
+          <li>Dados da Pioneiro separados por regras de acesso no sistema</li>
+          <li>Documentos da biblioteca em armazenamento privado</li>
+          <li>Videoaulas em serviço especializado de vídeo, sem botão de baixar</li>
+        </ul>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 04 · Parceria -->
+<!-- 06 · Sigilo e exclusividade -->
 <section class="sec noite" id="parceria" aria-labelledby="t-parceria">
   <div class="wrap">
-    <p class="kicker">04 / Parceria</p>
-    <h2 id="t-parceria">Suporte, proteção de dados<span class="g">e exclusividade.</span></h2>
+    <p class="kicker">06 / Compromisso</p>
+    <h2 id="t-parceria">Contrato de Sigilo<span class="g">e Exclusividade.</span></h2>
+    <p class="pledge">A partir da assinatura, a Delumo passa a atender exclusivamente a Pioneiro no segmento de baterias.</p>
     <div class="grid-3">
       <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
-        <h3>Suporte técnico</h3>
-        <p>Sem mensalidade nos 12 meses seguintes à assinatura: até 4 horas por mês, com retorno em até 2 dias úteis. Inclui correções e ajustes de configuração da plataforma; novas funcionalidades são orçadas à parte.</p>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.2 13.9 7 23l5-3 5 3-1.2-9.1"/></svg></div>
+        <h3>Exclusividade</h3>
+        <p>Abrange todas as outras fabricantes e distribuidoras de baterias, durante o contrato, com prazo mínimo de 24 meses. A exclusividade termina em caso de inadimplência.</p>
       </article>
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <h3>Proteção de dados (LGPD)</h3>
-        <p>Os dados dos alunos são tratados conforme a LGPD (Lei nº 13.709/2018), com alto nível de segurança, e usados apenas no curso. A Pioneiro é a controladora e a Delumo, a operadora, conforme termo anexo ao contrato.</p>
+        <h3>Sigilo</h3>
+        <p>Processos, critérios de garantia, dados de falhas e imagens da distribuidora e da fábrica são usados somente neste projeto. O dever de sigilo continua após o fim do contrato, pelo prazo definido nele.</p>
       </article>
       <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.2 13.9 7 23l5-3 5 3-1.2-9.1"/></svg></div>
-        <h3>Exclusividade no segmento</h3>
-        <p>Durante o contrato de parceria, com prazo mínimo de 24 meses, a Delumo não atende outras fabricantes ou distribuidoras de baterias. Termina também em caso de inadimplência.</p>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Proteção de dados (LGPD)</h3>
+        <p>A Pioneiro é a controladora e a Delumo, a operadora, conforme a Lei nº 13.709/2018. Os dados dos alunos são usados apenas no curso. Um termo anexo ao contrato trata também do armazenamento em servidores fora do Brasil.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 05 · Investimento -->
+<!-- 07 · Investimento -->
 <section class="sec dia" id="investimento" aria-labelledby="t-invest">
   <div class="wrap">
-    <p class="kicker">05 / Investimento</p>
-    <h2 id="t-invest">Investimento<span class="g">do projeto piloto.</span></h2>
+    <p class="kicker">07 / Investimento</p>
+    <h2 id="t-invest">Investimento<span class="g">item por item.</span></h2>
     <div class="invest">
       <div>
-        <h3>Etapa 1</h3>
+        <h3>Implementação</h3>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th scope="col">Item</th><th scope="col">Investimento</th></tr></thead>
           <tbody>
-            <tr><td>1. Estudo da função, mapeamento dos processos e roteiro</td><td class="n">R$ 5.000,00</td></tr>
-            <tr><td>2. Videoaulas, animações 3D e casos práticos</td><td class="n">R$ 10.000,00</td></tr>
-            <tr><td>3. Guia de bancada, avaliações e certificado</td><td class="n">R$ 5.000,00</td></tr>
-            <tr><td>4. Implantação: plataforma do piloto, aula de aplicação e relatório</td><td class="n">R$ 5.000,00</td></tr>
+            <tr><td>1. Plano do curso e roteiros</td><td class="n">R$&nbsp;5.000,00</td></tr>
+            <tr><td>2. Videoaulas, animações 3D e casos práticos</td><td class="n">R$&nbsp;10.000,00</td></tr>
+            <tr><td>3. Guia de bancada, avaliações e certificado</td><td class="n">R$&nbsp;5.000,00</td></tr>
+            <tr><td>4. Implantação do portal, aula de aplicação e relatório</td><td class="n">R$&nbsp;5.000,00</td></tr>
+            <tr><td>5. Custos operacionais dos 4 dias em campo</td><td class="n">Incluídos</td></tr>
           </tbody>
-          <tfoot><tr><td>Total</td><td class="n">R$ 25.000,00</td></tr></tfoot>
+          <tfoot><tr><td>Total</td><td class="n">R$&nbsp;25.000,00</td></tr></tfoot>
         </table></div>
+
+        <h3 class="mt">Detalhe do item 5</h3>
+        <p class="sub">Custo de R$&nbsp;5.876,00 assumido pela Delumo, sem acréscimo ao total.</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th scope="col">Custo operacional</th><th scope="col">Valor</th></tr></thead>
+          <tbody>
+            <tr class="grp"><th scope="rowgroup">Distribuidora em Erechim-RS · 3 dias</th><td class="n">R$&nbsp;4.008,00</td></tr>
+            <tr><td>Diária da equipe de 2 profissionais: 3 dias a R$&nbsp;1.200,00</td><td>R$&nbsp;3.600,00</td></tr>
+            <tr><td>Deslocamento local: 60 km a R$&nbsp;1,20</td><td>R$&nbsp;72,00</td></tr>
+            <tr><td>Alimentação: 6 refeições de R$&nbsp;56,00</td><td>R$&nbsp;336,00</td></tr>
+            <tr class="grp"><th scope="rowgroup">Fábrica em Treze Tílias-SC · 1 dia</th><td class="n">R$&nbsp;1.868,00</td></tr>
+            <tr><td>Diária da equipe de 2 profissionais: 1 dia a R$&nbsp;1.200,00</td><td>R$&nbsp;1.200,00</td></tr>
+            <tr><td>Deslocamento de ida e volta: 350 km a R$&nbsp;1,20</td><td>R$&nbsp;420,00</td></tr>
+            <tr><td>Alimentação: 4 refeições de R$&nbsp;62,00</td><td>R$&nbsp;248,00</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Ida e volta à fábrica no mesmo dia, sem hospedagem. Se a distribuidora escolhida for em outra cidade, a diferença de deslocamento, alimentação e hospedagem é orçada antes da assinatura.</p>
       </div>
 
-      <aside class="total noite" aria-label="Forma de pagamento da Etapa 1">
+      <aside class="total noite" aria-label="Forma de pagamento">
         <small>Forma de pagamento</small>
         <ol>
-          <li>Assinatura do contrato (30%) <b>R$ 7.500,00</b></li>
-          <li>Aprovação do plano e dos roteiros (30%) <b>R$ 7.500,00</b></li>
-          <li>Entrega do relatório final (40%) <b>R$ 10.000,00</b></li>
+          <li>Assinatura do contrato (30%) <b>R$&nbsp;7.500,00</b></li>
+          <li>Aprovação do plano e dos roteiros (30%) <b>R$&nbsp;7.500,00</b></li>
+          <li>Entrega do relatório final (40%) <b>R$&nbsp;10.000,00</b></li>
         </ol>
         <a class="btn btn-primary" href="https://www.delumo.com.br/contato?solucao=treinamentos" target="_blank" rel="noopener">Conversar sobre a proposta</a>
         <a class="btn btn-ghost" href="https://wa.me/5554981302517" target="_blank" rel="noopener">Chamar no WhatsApp</a>
@@ -530,57 +680,52 @@ h3{font:700 clamp(21px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.015em}
     </div>
 
     <div class="block">
-      <h3>Continuidade da parceria</h3>
+      <h3>Recorrência</h3>
+      <p class="sub">Portal, infraestrutura da parte técnica e suporte da Delumo.</p>
       <div class="offers">
         <article class="offer">
-          <small>Mensalidade da plataforma</small>
-          <span class="val">R$ 890,00 por mês</span>
-          <p>A partir do 13º mês após a assinatura, para até 100 usuários ativos, com reajuste anual pelo IPCA. Inclui hospedagem, segurança dos dados, as APIs e os aplicativos necessários à plataforma e o mesmo suporte técnico do primeiro ano.</p>
+          <small>Meses 1 a 12, a partir da assinatura</small>
+          <span class="val">Sem mensalidade</span>
+          <p>Inclui até 4 horas de suporte por mês, com retorno em até 2 dias úteis, para dúvidas, correções e ajustes de configuração do portal.</p>
         </article>
         <article class="offer">
-          <small>Novos treinamentos</small>
-          <span class="val">R$ 15.000,00 por treinamento</span>
-          <p>Valor médio para um curso no formato do Nível 1, sem cobrança adicional de hospedagem. Varia com a complexidade do conteúdo, as animações 3D, os deslocamentos e a produção de materiais.</p>
+          <small>A partir do 13º mês</small>
+          <span class="val">R$&nbsp;890,00 por mês</span>
+          <p>Mantém o portal no ar, com o mesmo suporte, para até 100 usuários com cadastro ativo. Reajuste anual pelo IPCA. Novas funcionalidades são orçadas à parte.</p>
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 06 · Prazo e condições -->
+<!-- 08 · Condições -->
 <section class="sec noite" id="condicoes" aria-labelledby="t-condicoes">
   <div class="wrap">
-    <p class="kicker">06 / Prazo e condições</p>
-    <h2 id="t-condicoes">12 semanas, da abertura<span class="g">ao relatório final.</span></h2>
-    <p class="lead">Prazo estimado, contado da reunião de abertura.</p>
-    <ol class="steps">
-      <li class="step"><small>Semana 1</small><strong>Abertura e imersão na operação</strong></li>
-      <li class="step"><small>Semanas 2 a 5</small><strong>Plano do curso e roteiros dos módulos</strong></li>
-      <li class="step"><small>Semanas 5 a 9</small><strong>Videoaulas, gravações, animações 3D e casos práticos</strong></li>
-      <li class="step"><small>Semanas 9 a 11</small><strong>Guia de bancada, avaliações, plataforma e aula de aplicação</strong></li>
-      <li class="step"><small>Semana 12</small><strong>Relatório final do piloto e entrega</strong></li>
-    </ol>
-
+    <p class="kicker">08 / Condições</p>
+    <h2 id="t-condicoes">Responsabilidades<span class="g">claras desde o início.</span></h2>
     <div class="grid-2">
       <article class="panel">
         <h3>Cabe à Pioneiro</h3>
         <ul class="list-check">
           <li>Indicar um responsável técnico para acompanhar o projeto</li>
-          <li>Dar acesso à operação, às normas e aos procedimentos de assistência técnica</li>
-          <li>Responder cada entregável em até 5 dias úteis, para manter o prazo; sem retorno, ele é considerado aprovado</li>
+          <li>Autorizar o acesso à distribuidora e à fábrica e orientar a equipe sobre as regras de segurança</li>
+          <li>Fornecer normas, tabela de garantia, valores técnicos de referência e laudos anteriores para os casos práticos</li>
+          <li>Definir a turma piloto e liberar os alunos para o curso e a aula de aplicação</li>
+          <li>Responder cada entrega em até 5 dias úteis, para manter o prazo; sem retorno, ela é considerada aprovada</li>
           <li>Autorizar o uso de imagem de quem aparecer nas gravações</li>
         </ul>
       </article>
       <article class="panel">
-        <h3>Fora desta etapa</h3>
+        <h3>Fora desta proposta</h3>
         <ul class="list-check out">
-          <li>Integração da plataforma com os sistemas da Pioneiro</li>
-          <li>Gravações fora de Erechim-RS</li>
-          <li>Novos módulos ou mudanças de conteúdo depois da aprovação dos roteiros</li>
+          <li>Cursos para outras funções</li>
+          <li>Integração do portal com os sistemas da Pioneiro</li>
+          <li>Gravação de videoaulas fora de Erechim-RS</li>
+          <li>Novos módulos ou alterações no conteúdo dos roteiros já aprovados</li>
         </ul>
       </article>
     </div>
-    <p class="note">Após a quitação da Etapa 1, os materiais do curso são da Pioneiro. A plataforma e as ferramentas de produção são da Delumo. Proposta válida por 15 dias.</p>
+    <p class="note">Após a quitação da implementação, os materiais do curso são da Pioneiro e continuam com ela mesmo que o portal seja encerrado. O portal e as ferramentas de produção são da Delumo. Proposta válida por 15 dias a partir do envio.</p>
   </div>
 </section>
 
