@@ -4,27 +4,18 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import useContactForm from "@/components/forms/useContactForm";
 import Honeypot from "@/components/forms/Honeypot";
 import site from "@/data/site";
-import { form_reasons, form_regimes, lp_service_title } from "@/data/LandingTrocaData";
+import { form_regimes, lp_service_title } from "@/data/LandingTrocaData";
 import { trackEvent } from "@/lib/tracking";
 import { WhatsAppIcon } from "@/components/pages/services/shared/icons";
 import { useCampaign } from "./CampaignContext";
 
 // Formulário curto da landing page. A API exige nome, e-mail, telefone, serviço e mensagem (5+ caracteres):
-// a mensagem é montada a partir das opções marcadas (regime e motivo) e do comentário opcional.
+// a mensagem é montada aqui, com o regime da empresa (único campo opcional).
 // O campo oculto "origem" leva o resumo da campanha (src/lib/campaign.ts), nunca IDs de clique completos.
 
 const buildMensagem = (formData: FormData) => {
    const regime = String(formData.get("regime") || "Não informado");
-   const motivo = String(formData.get("motivo") || "Não informado");
-   const comentario = String(formData.get("comentario") || "").trim();
-   return [
-      "Pedido pela página Troca de Contador em Erechim.",
-      `Regime/porte: ${regime}.`,
-      `Motivo da troca: ${motivo}.`,
-      comentario ? `Comentário: ${comentario}` : "",
-   ]
-      .filter(Boolean)
-      .join("\n");
+   return `Pedido pela página Troca de Contador em Erechim.\nRegime/porte: ${regime}.`;
 };
 
 const LeadForm = ({ headingId = "lp-form-title" }: { headingId?: string }) => {
@@ -77,7 +68,6 @@ const LeadForm = ({ headingId = "lp-form-title" }: { headingId?: string }) => {
       onSubmit(event);
    };
 
-   const isGoogle = campaign.kind === "google";
    const errorMessage = !isPending && state.ts && !state.success ? state.error || "" : "";
    const errorOffersWhatsapp = errorMessage.includes("WhatsApp");
 
@@ -108,8 +98,8 @@ const LeadForm = ({ headingId = "lp-form-title" }: { headingId?: string }) => {
          data-track-location="form"
          style={{ position: "relative" }}
       >
-         <h2 className="lp-form__title" id={headingId}>{isGoogle ? "Peça sua proposta de troca" : "Quero trocar de contador"}</h2>
-         <p className="lp-form__text">Formulário curto: só nome, telefone e e-mail são obrigatórios. A Zambon retorna em horário comercial.</p>
+         <h2 className="lp-form__title" id={headingId}>Peça sua proposta</h2>
+         <p className="lp-form__text">A Zambon retorna em horário comercial.</p>
          <Honeypot />
          <input type="hidden" name="servico" value={lp_service_title} />
          <input type="hidden" name="origem" value={campaign.origem} />
@@ -143,31 +133,14 @@ const LeadForm = ({ headingId = "lp-form-title" }: { headingId?: string }) => {
             </div>
          </div>
 
-         <fieldset className="lp-chips">
-            <legend>Regime da empresa <span className="lp-optional">(opcional)</span></legend>
-            <div className="lp-chips__list">
-               {form_regimes.map((option) => (
-                  <label key={option} className="lp-chip">
-                     <input type="radio" name="regime" value={option} />
-                     <span>{option}</span>
-                  </label>
-               ))}
-            </div>
-         </fieldset>
-
          <div className="lp-field lp-field--full">
-            <label htmlFor={`${id}-motivo`}>Principal motivo da troca <span className="lp-optional">(opcional)</span></label>
-            <select id={`${id}-motivo`} name="motivo" defaultValue="">
+            <label htmlFor={`${id}-regime`}>Regime da empresa <span className="lp-optional">(opcional)</span></label>
+            <select id={`${id}-regime`} name="regime" defaultValue="">
                <option value="">Selecione</option>
-               {form_reasons.map((option) => (
+               {form_regimes.map((option) => (
                   <option key={option} value={option}>{option}</option>
                ))}
             </select>
-         </div>
-
-         <div className="lp-field lp-field--full">
-            <label htmlFor={`${id}-comentario`}>Quer contar mais? <span className="lp-optional">(opcional)</span></label>
-            <textarea id={`${id}-comentario`} name="comentario" rows={2} maxLength={2000}></textarea>
          </div>
 
          {/* Erro do envio visível no próprio formulário (além do aviso no topo da tela) e anunciado por leitores de tela */}
@@ -185,10 +158,10 @@ const LeadForm = ({ headingId = "lp-form-title" }: { headingId?: string }) => {
             )}
          </div>
          <button type="submit" className="tg-btn lp-form__submit" disabled={isPending} aria-busy={isPending}>
-            {isPending ? "Enviando..." : "Quero receber o contato"}
+            {isPending ? "Enviando..." : "Quero trocar de contador"}
          </button>
          <p className="lp-form__privacy">
-            Usamos seus dados só para responder a este pedido. Veja a <Link href="/politica-de-privacidade">Política de Privacidade</Link>.
+            Usamos seus dados só para responder a este pedido. <Link href="/politica-de-privacidade">Política de Privacidade</Link>.
          </p>
       </form>
    );

@@ -5,7 +5,6 @@ import Brand from "./Brand"
 import About from "./About"
 import Counter from "./Counter"
 import Choose from "./Choose"
-import CounterTwo from "./CounterTwo"
 import Team from "./Team"
 import Project from "./Project"
 import MarqueeArea from "./MarqueeArea"
@@ -28,13 +27,6 @@ const HomeOne = () => {
                 <Service />
                 <Process />
                 <Choose />
-                <CounterTwo />
-                <div className="section__line">
-                    <span className="line"></span>
-                    <span className="line"></span>
-                    <span className="line"></span>
-                    <span className="line"></span>
-                </div>
                 <Team />
                 <Project />
                 <MarqueeArea />

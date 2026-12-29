@@ -4,7 +4,7 @@ import site, { whatsappLink } from "@/data/site"
 import EmailText from "@/components/common/EmailText"
 import Image from "next/image"
 
-import map from "@/assets/img/images/map.svg"
+import map from "@/assets/img/images/map.webp"
 
 const Contact = () => {
     return (
@@ -66,7 +66,7 @@ const Contact = () => {
                             </div>
                         </div>
                     </div>
-                    <Image src={map} alt="" aria-hidden="true" className="shape" />
+                    <Image src={map} width={1001} height={501} alt="" aria-hidden="true" className="shape" />
                 </div>
             </div>
         </section>

@@ -7,7 +7,7 @@ import { ArrowIcon, CheckIcon } from "@/components/pages/services/shared/CheckLi
 import img_1 from "@/assets/img/zambon/hero-atendimento-escritorio.jpg"
 import img_2 from "@/assets/img/zambon/sobre-padaria-familia.jpg"
 import shape_1 from "@/assets/img/images/inner_about_shape01.svg"
-import shape_2 from "@/assets/img/images/inner_about_shape02.svg"
+import shape_2 from "@/assets/img/images/inner_about_shape02.webp"
 import EdisonVideo from "@/components/common/EdisonVideo"
 
 // Diferenciais da Zambon: apenas fatos verificáveis (sem superlativos).
@@ -34,7 +34,7 @@ const initialsStyle = (i: number) => ({
     justifyContent: "center",
     fontWeight: 800,
     fontSize: "15px",
-    marginLeft: i === 0 ? 0 : "-20px",
+    marginLeft: i === 0 ? 0 : "-8px",
 });
 
 const AboutArea = () => {
@@ -98,7 +98,7 @@ const AboutArea = () => {
                 </div>
             </div>
             <div className="about__shape">
-                <Image src={shape_2} alt="" aria-hidden="true" className="rotateme rotatemeTwo" />
+                <Image src={shape_2} width={342} height={347} alt="" aria-hidden="true" className="rotateme rotatemeTwo" />
             </div>
         </section>
     )

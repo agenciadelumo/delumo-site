@@ -1,3 +1,4 @@
+import CurrentYear from "@/components/common/CurrentYear"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -107,7 +108,7 @@ const FooterOne = () => {
                   )}
                   <div className={hasSocialProfiles ? "col-sm-6" : "col-12"}>
                      <div className={hasSocialProfiles ? "copyright__text" : "copyright__text copyright__text--center"}>
-                        <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados. <Link href="/politica-de-privacidade" className="zb-copyright-link">Política de Privacidade</Link><CookiePrefsLink /></p>
+                        <p>© <CurrentYear /> {site.name}. Todos os direitos reservados. <Link href="/politica-de-privacidade" className="zb-copyright-link">Política de Privacidade</Link><CookiePrefsLink /></p>
                      </div>
                   </div>
                </div>

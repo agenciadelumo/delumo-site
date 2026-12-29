@@ -11,6 +11,7 @@ interface CtaButtonsProps {
    intent?: string; // complemento da mensagem de WhatsApp (ex.: simulação da nova jornada)
    whatsappLabel?: string;
    showForm?: boolean; // inclui o botão que leva ao formulário
+   only?: "whatsapp"; // só o botão de WhatsApp (blocos com um único convite)
    className?: string;
    dark?: boolean; // fundo escuro: botão secundário branco
 }
@@ -21,7 +22,7 @@ export const PhoneGlyph = () => (
    </svg>
 );
 
-const CtaButtons = ({ intent, whatsappLabel = "Falar no WhatsApp", showForm = false, className = "", dark = false }: CtaButtonsProps) => {
+const CtaButtons = ({ intent, whatsappLabel = "Falar no WhatsApp", showForm = false, only, className = "", dark = false }: CtaButtonsProps) => {
    const campaign = useCampaign();
    const secondary = dark ? "tg-btn white-btn" : "tg-btn black-btn";
 
@@ -36,11 +37,12 @@ const CtaButtons = ({ intent, whatsappLabel = "Falar no WhatsApp", showForm = fa
       </a>
    );
    const form = (
-      <a key="form" href="#formulario" className={secondary}>Pedir proposta pelo formulário</a>
+      <a key="form" href="#formulario" className={secondary}>Pedir proposta</a>
    );
 
    let buttons;
-   if (campaign.kind === "google") buttons = [phone(true), showForm ? form : whatsapp(false)];
+   if (only === "whatsapp") buttons = [whatsapp(true)];
+   else if (campaign.kind === "google") buttons = [phone(true), showForm ? form : whatsapp(false)];
    else if (campaign.kind === "meta") buttons = [whatsapp(true), showForm ? form : phone(false)];
    else buttons = [whatsapp(true), phone(false)];
 

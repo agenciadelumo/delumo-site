@@ -423,8 +423,8 @@ Portal do Cliente). Variante: não se aplica.
 
 #### B1 · Nova jornada (campanha B)
 
-URL final: https://zamboncontabilidade.com.br/troca-de-contador-erechim · Variante: **escala** (título "Nova jornada
-de trabalho: troque de contador em Erechim e ajuste sua folha" e bloco com as datas oficiais).
+URL final: https://zamboncontabilidade.com.br/troca-de-contador-erechim · Variante: **escala** (título "Nova jornada:
+troque de contador e ajuste a sua folha" e bloco com as datas oficiais).
 Teste A/B opcional com a página https://zamboncontabilidade.com.br/escala-6x1-x-4x2, que é mais informativa e
 não personaliza o título.
 
@@ -523,7 +523,7 @@ reprovar algum por "destino duplicado", troque pelo link da página do serviço.
 
 | Texto (máx. 25) | Linha 1 (máx. 35) | Linha 2 (máx. 35) | URL final | Car. |
 | --- | --- | --- | --- | --- |
-| Como Funciona a Troca | Cinco etapas, com datas combinadas | Sem parar a rotina da empresa | https://zamboncontabilidade.com.br/troca-de-contador-erechim#como-funciona | 21 |
+| Como Funciona a Troca | Três passos, com datas combinadas | Sem parar a rotina da empresa | https://zamboncontabilidade.com.br/troca-de-contador-erechim#como-funciona | 21 |
 | Documentos e Acessos | O que vamos pedir na troca | e-CAC, FGTS Digital e Receita RS | https://zamboncontabilidade.com.br/troca-de-contador-erechim#documentos | 20 |
 | Nova Jornada de Trabalho | Duas folgas e até 42h semanais | Datas e fontes oficiais | https://zamboncontabilidade.com.br/escala-6x1-x-4x2 | 24 |
 | Folha de Pagamento | Admissões, férias e rescisões | eSocial e FGTS Digital | https://zamboncontabilidade.com.br/servicos/folha-de-pagamento | 18 |
@@ -610,7 +610,7 @@ utm_source=google&utm_medium=cpc&utm_campaign=zb_b_jornada&utm_term={keyword}&ut
 | `whatsapp_click` | clique em qualquer link wa.me do site | `page_path`, `location`, `event_id` |
 | `phone_click` | clique em qualquer link `tel:` do site | `page_path`, `location`, `event_id` |
 
-`location` diz onde foi o clique: `header`, `hero`, `form`, `escala`, `final-cta`, `location`, `footer` ou
+`location` diz onde foi o clique: `header`, `hero`, `form`, `steps`, `escala`, `final-cta` (com endereço e mapa), `footer` ou
 `sticky-bar`.
 
 **Variáveis de ambiente** (definidas no momento do build; depois de alterar, gere e publique o site de novo):
@@ -912,7 +912,7 @@ utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign={{campaign.n
 | `robots.txt` liberando os robôs de busca e de IA | `src/app/robots.ts` | Libera explicitamente Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, GPTBot, Claude-SearchBot, Claude-User, ClaudeBot, PerplexityBot, Perplexity-User, Google-Extended, Applebot e Applebot-Extended. Com `NEXT_PUBLIC_NOINDEX=1`, bloqueia tudo (ambiente de teste). |
 | `llms.txt` e `llms-full.txt` | `public/` | Resumo do escritório e da base de conhecimento (troca de contador, nova jornada, serviços, contato) em formato fácil para modelos de IA. Nenhum buscador confirmou oficialmente que usa esse arquivo; o custo é baixo. **Atualize à mão** quando os textos mudarem. |
 | Dados estruturados do escritório | `src/app/layout.tsx` | AccountingService com endereço, coordenadas, horário, ano de fundação (2010), área atendida, temas (`knowsAbout`), catálogo dos 10 serviços e Edison Zambon como sócio-proprietário. CNPJ, CRC e redes sociais entram só quando forem preenchidos. |
-| Dados estruturados da landing page | `src/app/troca-de-contador-erechim/page.tsx` | WebPage, Service (área: Erechim e RS), FAQPage com as 12 perguntas visíveis e BreadcrumbList. |
+| Dados estruturados da landing page | `src/app/troca-de-contador-erechim/page.tsx` | WebPage, Service (área: Erechim e RS), FAQPage com as 7 perguntas visíveis e BreadcrumbList. |
 | Página de autoridade da nova jornada | `/escala-6x1-x-4x2` | "Resposta rápida", situação aprovada e pendente, 12 perguntas frequentes, "Fontes oficiais" (Planalto, gov.br/MTE e eSocial), "Última atualização: 16/12/2026" e dados estruturados de Article, FAQPage e BreadcrumbList. |
 | Sitemap com datas reais | `src/app/sitemap.ts` | Inclui a landing page e a página da escala, com prioridade 0,9. |
 | Links internos | rodapés e página do serviço | "Troca de Contador em Erechim" no rodapé de todas as páginas e um destaque na página `/servicos/troca-de-contador`. |
@@ -1082,14 +1082,14 @@ palavras na ordem abaixo. **A primeira que casar vence** (fonte: `src/lib/campai
 
 | Ordem | Variante | Palavras que acionam (trecho) | Título (H1) |
 | --- | --- | --- | --- |
-| 1 | `escala` | 6x1, escala, jornada, 42 horas, 40 horas, 5x2, 4x2, s-2206, folga | Nova jornada de trabalho: troque de contador em Erechim e ajuste sua folha |
-| 2 | `folha` | folha, departamento pessoal, esocial, funcionário, empregado | Trocar de contador em Erechim com a folha e o eSocial em dia |
-| 3 | `insatisfeito` | insatisfeit, não responde, demora, problema, errou, atrasad, multa, pendênc | Pensando em trocar de contador em Erechim? Comece por uma conversa |
-| 4 | `mei` | mei (palavra inteira), microempreendedor, desenquadr | Trocar de contador em Erechim ou deixar o MEI com acompanhamento |
-| 5 | `regime` | simples, regime, presumido, lucro real, imposto alto, pagar menos | Trocar de contador em Erechim e rever o regime tributário da empresa |
+| 1 | `escala` | 6x1, escala, jornada, 42 horas, 40 horas, 5x2, 4x2, s-2206, folga | Nova jornada: troque de contador e ajuste a sua folha |
+| 2 | `folha` | folha, departamento pessoal, esocial, funcionário, empregado | Troque de contador em Erechim com a folha em dia |
+| 3 | `insatisfeito` | insatisfeit, não responde, demora, problema, errou, atrasad, multa, pendênc | Pensando em trocar de contador? Comece por uma conversa |
+| 4 | `mei` | mei (palavra inteira), microempreendedor, desenquadr | Troque de contador ou deixe o MEI com acompanhamento |
+| 5 | `regime` | simples, regime, presumido, lucro real, imposto alto, pagar menos | Troque de contador em Erechim e reveja o regime tributário |
 | 6 | `trocar` | trocar, troca, mudar, mudança, novo contador, transferir, transferência | Trocar de contador em Erechim, sem parar a sua empresa |
-| 7 | `local` | erechim, alto uruguai, perto, região, rs (palavra inteira) | Contador em Erechim para a sua empresa: trocar de contador é com a Zambon |
-| – | `default` | nenhuma das anteriores | Quer trocar de contador em Erechim? A Zambon conduz a transição para você |
+| 7 | `local` | erechim, alto uruguai, perto, região, rs (palavra inteira) | Contador em Erechim para cuidar de perto da sua empresa |
+| – | `default` | nenhuma das anteriores | Troque de contador em Erechim sem parar a sua empresa |
 
 Botões: com origem Google, **Ligar** vem primeiro, depois o formulário. Com origem Meta, **WhatsApp** vem primeiro e o
 subtítulo é mais curto. Em visitas diretas ou orgânicas, WhatsApp e depois Ligar.

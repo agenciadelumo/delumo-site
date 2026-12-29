@@ -13,12 +13,10 @@ const About = () => (
                <EdisonVideo className="lp-video" salDirection="slide-right" />
             </div>
             <div className="col-lg-7">
-               <span className="lp-eyebrow lp-eyebrow--blue">Quem vai cuidar da sua empresa</span>
-               <h2 id="lp-about-title" className="lp-section__title">Um escritório em Erechim desde {site.foundedYear}</h2>
+               <h2 id="lp-about-title" className="lp-section__title">Quem vai cuidar da sua empresa</h2>
                <p>
-                  A equipe da Zambon Contabilidade é liderada pelo sócio-proprietário Edison Zambon. Você fala diretamente com
-                  quem acompanha a sua contabilidade, no escritório da Rua Itália, por telefone, WhatsApp ou e-mail, e acessa
-                  documentos e guias pelo Portal do Cliente.
+                  Edison Zambon, sócio-proprietário, lidera a equipe em Erechim desde {site.foundedYear}. Documentos e guias
+                  ficam no Portal do Cliente.
                </p>
                <div className="lp-quotes">
                   {testimonials.map((item) => (

@@ -76,6 +76,7 @@ export const shareMetadata = (title: string, description: string, url: string) =
    twitter: { card: "summary_large_image" as const, title, description },
 });
 
-export const yearsOfExperience = () => new Date().getFullYear() - site.foundedYear;
+// Ano do build (não o do navegador), para o HTML gerado e a hidratação sempre mostrarem o mesmo número.
+export const yearsOfExperience = () => Number(process.env.NEXT_PUBLIC_BUILD_YEAR) - site.foundedYear;
 
 export default site;

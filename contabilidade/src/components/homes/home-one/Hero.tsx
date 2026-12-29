@@ -9,7 +9,7 @@ import site, { whatsappLink } from "@/data/site"
 import bg_img1 from "@/assets/img/zambon/hero_empreendedora.jpg"
 import bg_img2 from "@/assets/img/zambon/hero-troca-de-contador.jpg"
 import bg_img3 from "@/assets/img/zambon/hero-atendimento-escritorio.jpg"
-import shape from "@/assets/img/slider/slider_shape.svg"
+import shape from "@/assets/img/slider/slider_shape.webp"
 
 interface ButtonType {
     label: string;
@@ -127,7 +127,7 @@ const Hero = () => {
                                 </div>
                             </div>
                             <div className="slider__shape">
-                                <Image src={shape} alt="" aria-hidden="true" />
+                                <Image src={shape} width={315} height={821} alt="" aria-hidden="true" />
                             </div>
                         </div>
                     </SwiperSlide>

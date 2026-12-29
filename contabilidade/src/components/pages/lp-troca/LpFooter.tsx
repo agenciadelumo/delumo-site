@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import site from "@/data/site";
 import { hasTracking } from "@/lib/tracking";
+import CurrentYear from "@/components/common/CurrentYear";
 import { reopenConsent } from "@/components/common/Analytics";
 
 import logo from "@/assets/img/logo/logo-white.webp";
@@ -40,7 +41,7 @@ const LpFooter = () => {
             </div>
             <div className="lp-footer__bottom">
                <p>
-                  © {new Date().getFullYear()} {site.name}.
+                  © <CurrentYear /> {site.name}.
                   {crc && <> Registro CRC: {crc}.</>}
                   {cnpj && <> CNPJ: {cnpj}.</>}
                </p>

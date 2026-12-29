@@ -354,7 +354,7 @@ input[type=text]::placeholder,
 
 /* Marquee de segmentos (Brand.tsx) */
 .brand__segment {
-   color: #9a9ea6;
+   color: #62666e; // contraste mínimo de 4,5:1 sobre o fundo claro
    font-size: clamp(13px, 1.2vw, 17px);
    @media (max-width: 767.98px) {
       font-size: 14px;
@@ -371,6 +371,55 @@ input[type=text]::placeholder,
    }
 }
 
+
+/* Contraste: branco sobre o azul da marca (#3E7CBE) dá 4,34:1, abaixo do mínimo de 4,5:1 para textos.
+   Botões, rótulos e links usam um tom mais escuro do mesmo azul (o da landing); logo, ícones e
+   formas decorativas continuam no azul do manual. */
+.tg-btn,
+.section__title .sub-title,
+.zb-answer,
+.zb-local-callout,
+.services__content > span,
+.services__details-content,
+.satisfaction__wrap,
+.experience__wrap,
+.marquee__area,
+.cta__area-two,
+.testimonial__avatar,
+.faq__wrap,
+.sidebar__cat-list,
+.tgmenu__navbar-wrap,
+.tgmobile__menu,
+main p a {
+   --tg-theme-primary: #326AA6;
+}
+
+/* Links no meio do texto: não dependem só da cor */
+main p:not(.contact__info-item p) > a:not([class]) {
+   text-decoration: underline;
+   text-underline-offset: 3px;
+}
+
+/* Fotos dos profissionais (home): em telas de toque não existe "passar o mouse", então ficam coloridas */
+@media (hover: none) {
+   .team__thumb img {
+      filter: none;
+   }
+}
+
+/* Detalhe do serviço: respiro entre as etapas e o checklist, e entre os botões e as perguntas frequentes */
+.services__details-content ol.list-wrap.mb-40 {
+   margin-bottom: 40px;
+}
+.services__details-wrap .faq__wrap {
+   margin-top: 50px;
+}
+
+/* Quem Somos: a forma decorativa fica na borda, sem passar por cima do texto */
+.about__area-four .about__shape img {
+   opacity: 0.35;
+   right: -230px;
+}
 
 /* Cards sem o link "Saiba mais" (Impactos da escala): sem a linha divisória solta no fim */
 .services__area .services__content > p:last-child {

@@ -4,19 +4,21 @@ import JsonLd from "@/components/common/JsonLd";
 import Analytics from "@/components/common/Analytics";
 import service_data from "@/data/ServiceData";
 import "../styles/index.scss";
-import { Montserrat, Raleway } from "next/font/google";
+import localFont from "next/font/local";
 
-// Tipografia oficial (manual de identidade visual): Raleway (principal) e Montserrat (secundária)
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+// Tipografia oficial (manual de identidade visual): Raleway (principal) e Montserrat (secundária).
+// Arquivos variáveis do Google Fonts (subconjunto latino, licença OFL) guardados no projeto: baixá-los a cada
+// build falhava de vez em quando e derrubava a publicação.
+const raleway = localFont({
+  src: "../assets/fonts/raleway-latin.woff2",
+  weight: "300 800",
   variable: "--font-raleway",
   display: "swap",
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const montserrat = localFont({
+  src: "../assets/fonts/montserrat-latin.woff2",
+  weight: "300 700",
   variable: "--font-montserrat",
   display: "swap",
 });

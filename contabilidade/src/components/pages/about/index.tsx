@@ -4,7 +4,6 @@ import HeaderOne from "@/layouts/headers/HeaderOne"
 import AboutArea from "./AboutArea"
 import Counter from "@/components/homes/home-one/Counter"
 import Service from "./Service"
-import CounterTwo from "@/components/homes/home-one/CounterTwo"
 import Team from "@/components/homes/home-one/Team"
 import MarqueeArea from "@/components/homes/home-one/MarqueeArea"
 import Testimonial from "./Testimonial"
@@ -19,13 +18,6 @@ const About = () => {
                 <AboutArea />
                 <Counter />
                 <Service />
-                <CounterTwo />
-                <div className="section__line">
-                    <span className="line"></span>
-                    <span className="line"></span>
-                    <span className="line"></span>
-                    <span className="line"></span>
-                </div>
                 <Team />
                 <MarqueeArea />
                 <Testimonial />

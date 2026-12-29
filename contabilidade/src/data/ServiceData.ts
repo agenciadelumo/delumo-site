@@ -939,7 +939,7 @@ const service_data: ServiceItem[] = [
          },
          {
             question: "Qual é o limite de faturamento do MEI?",
-            answer: "Em 2026, o limite é de R$ 81 mil por ano (média de R$ 6.750 por mês). A Lei Complementar nº 238/2026 ampliou esse teto: será de R$ 110 mil no ano de 2027 e de R$ 140 mil a partir de 2028. No ano de abertura, o limite é proporcional aos meses de atividade — R$ 6.750 por mês em 2026, R$ 9.166,67 em 2027 e R$ 11.666,67 a partir de 2028. A mesma lei permite que o MEI tenha até dois empregados a partir de 1º de janeiro de 2027.",
+            answer: "R$ 81 mil no ano de 2026 (média de R$ 6.750 por mês), R$ 110 mil no ano de 2027 e R$ 140 mil a partir de 2028. Os novos tetos vêm da Lei Complementar nº 238/2026. No ano de abertura, o limite é proporcional aos meses de atividade — R$ 6.750 por mês em 2026, R$ 9.166,67 em 2027 e R$ 11.666,67 a partir de 2028. A mesma lei permite que o MEI tenha até dois empregados a partir de 1º de janeiro de 2027.",
          },
          {
             question: "O que acontece se eu ultrapassar o limite do MEI?",

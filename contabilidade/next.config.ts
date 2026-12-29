@@ -10,6 +10,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
 
 const nextConfig: NextConfig = {
   basePath,
+  env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()) }, // ver CurrentYear.tsx
   // Raiz fixa: o projeto pode ficar dentro de outro repositório (ex.: delumo-site/contabilidade).
   turbopack: { root: process.cwd() },
   ...(isStatic && {

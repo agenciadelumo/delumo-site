@@ -2,14 +2,12 @@ import { CampaignProvider } from "./CampaignContext";
 import LpHeader from "./LpHeader";
 import Hero from "./Hero";
 import TrustBar from "./TrustBar";
-import Signs from "./Signs";
+import Benefits from "./Benefits";
 import Steps from "./Steps";
-import NoWorries from "./NoWorries";
+import Roles from "./Roles";
 import EscalaBlock from "./EscalaBlock";
-import Segments from "./Segments";
 import About from "./About";
 import Faq from "./Faq";
-import FinalCta from "./FinalCta";
 import Location from "./Location";
 import LpFooter from "./LpFooter";
 import StickyMobileCta from "./StickyMobileCta";
@@ -24,14 +22,12 @@ const LandingTroca = () => (
          <main id="conteudo" className="lp-main">
             <Hero />
             <TrustBar />
-            <Signs />
+            <Benefits />
             <Steps />
-            <NoWorries />
-            <EscalaBlock />
-            <Segments />
+            <Roles />
             <About />
+            <EscalaBlock />
             <Faq />
-            <FinalCta />
             <Location />
          </main>
          <LpFooter />

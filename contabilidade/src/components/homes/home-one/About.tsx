@@ -3,7 +3,7 @@ import Link from "next/link"
 import site, { yearsOfExperience } from "@/data/site"
 
 import img_1 from "@/assets/img/zambon/sobre-padaria-familia.jpg"
-import shape from "@/assets/img/images/about_shape.svg"
+import shape from "@/assets/img/images/about_shape.webp"
 import EdisonVideo from "@/components/common/EdisonVideo"
 
 const About = () => {
@@ -18,7 +18,7 @@ const About = () => {
                                 <h2 className="count">{yearsOfExperience()}</h2>
                                 <span className="text">Anos de <br /> experiência</span>
                             </div>
-                            <Image src={shape} alt="" aria-hidden="true" className="shape rotateme" />
+                            <Image src={shape} width={296} height={300} alt="" aria-hidden="true" className="shape rotateme" />
                         </div>
                     </div>
                     <div className="col-lg-8">

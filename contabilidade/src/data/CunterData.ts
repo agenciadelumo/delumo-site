@@ -3,9 +3,8 @@ import service_data from "./ServiceData";
 
 // Contadores da página inicial (e da página Quem Somos).
 // A Zambon não divulga números de clientes/projetos: usamos apenas fatos verificáveis e sem
-// repetição na mesma página (anos de experiência, soluções = serviços cadastrados em ServiceData,
-// cidades atendidas informadas pelo cliente, ano de fundação, profissões liberais destacadas no site
-// e fim da transição da Reforma Tributária — EC 132/2023).
+// repetição na mesma página (anos de experiência, soluções = serviços cadastrados em ServiceData e
+// cidades atendidas informadas pelo cliente).
 // Nada de percentuais ou "+" que exagerem os números.
 // TODO: pedir ao cliente o número real de empresas atendidas antes de criar um contador de clientes.
 
@@ -37,28 +36,6 @@ const counter_data: CounterDataType[] = [
         page: "home_1",
         count: site.citiesServed, // cidades com empresas atendidas: número informado pelo cliente (dez/2026)
         title: "Cidades atendidas",
-    },
-
-    // home2_1: faixa azul com ícones (3 itens, sem repetir números da faixa home_1)
-    {
-        id: 1,
-        page: "home2_1",
-        count: site.foundedYear,
-        static: true,
-        title: "Ano de fundação",
-    },
-    {
-        id: 2,
-        page: "home2_1",
-        count: 7, // profissões liberais em destaque: Team.tsx (texto) e TeamData.ts (cards)
-        title: "Profissões liberais em destaque",
-    },
-    {
-        id: 4,
-        page: "home2_1",
-        count: 2033,
-        static: true,
-        title: "Fim da transição da Reforma Tributária",
     },
 ];
 

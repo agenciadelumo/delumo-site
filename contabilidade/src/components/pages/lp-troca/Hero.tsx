@@ -47,7 +47,8 @@ const Hero = () => {
                            <li key={item}><CheckIcon /> {item}</li>
                         ))}
                      </ul>
-                     <CtaButtons dark showForm={kind !== "direct" && kind !== "other"} />
+                     {/* No celular os botões somem: o formulário vem logo abaixo e a barra fixa já tem WhatsApp e Ligar */}
+                     <CtaButtons dark showForm={kind !== "direct" && kind !== "other"} className="lp-hero__cta" />
                   </div>
                </div>
                <div className="col-lg-5">

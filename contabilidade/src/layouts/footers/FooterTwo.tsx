@@ -1,10 +1,11 @@
 "use client"
+import CurrentYear from "@/components/common/CurrentYear"
 import Image from "next/image"
 import Link from "next/link"
 
 import logo from "@/assets/img/logo/logo-white.png"
 
-import shape_1 from "@/assets/img/images/footer_shape.svg"
+import shape_1 from "@/assets/img/images/footer_shape.webp"
 import site, { hasSocialProfiles } from "@/data/site"
 import service_data from "@/data/ServiceData"
 import SocialLinks from "@/layouts/SocialLinks"
@@ -121,15 +122,15 @@ const FooterTwo = () => {
                   )}
                   <div className={hasSocialProfiles ? "col-sm-6" : "col-12"}>
                      <div className={hasSocialProfiles ? "copyright__text" : "copyright__text copyright__text--center"}>
-                        <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados. <Link href="/politica-de-privacidade" className="zb-copyright-link">Política de Privacidade</Link><CookiePrefsLink /></p>
+                        <p>© <CurrentYear /> {site.name}. Todos os direitos reservados. <Link href="/politica-de-privacidade" className="zb-copyright-link">Política de Privacidade</Link><CookiePrefsLink /></p>
                      </div>
                   </div>
                </div>
             </div>
          </div>
          <div className="footer__shape">
-            <Image src={shape_1} alt="" className="rotateme rotatemeTwo" />
-            <Image src={shape_1} alt="" className="rotateme rotatemeTwo" />
+            <Image src={shape_1} width={484} height={478} alt="" className="rotateme rotatemeTwo" />
+            <Image src={shape_1} width={484} height={478} alt="" className="rotateme rotatemeTwo" />
          </div>
       </footer>
    )
